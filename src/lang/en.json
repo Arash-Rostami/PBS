@@ -1,0 +1,1072 @@
+{
+  "app": {
+    "dir": "ltr",
+    "brand": "PERSOL BUSINESS",
+    "kernel": "INITIALIZING KERNEL...",
+    "switch_title": "تغییر به فارسی",
+    "switch_label": "فا",
+    "boot": "SYSTEM BOOT",
+    "boot_modules": "[OK] Mounting core modules...",
+    "boot_agents": "[OK] Initializing AI agents...",
+    "boot_telemetry": "[OK] Establishing secure telemetry...",
+    "boot_ui": "[OK] Verifying UI components...",
+    "boot_ready": "[SYSTEM READY] Welcome.",
+    "reload": "Reload Active Tab Content",
+    "resync": "RE-SYNCING SIGNAL...",
+    "routes": {
+      "home": "SYSTEM DASHBOARD",
+      "ai-solutions": "AI SOLUTIONS ENGINE",
+      "bi-solutions": "BI ANALYTICS ENGINE",
+      "web-apps": "ENTERPRISE WEB APPS",
+      "bpm-solutions": "BPM WORKFLOW ARCHITECTURE",
+      "projects": "PROJECT PORTFOLIO",
+      "blog": "INSIGHTS & KNOWLEDGE",
+      "about": "ORGANIZATION PROFILE",
+      "contact": "COMMUNICATION CENTER"
+    },
+    "title": "Persol Business Solutions",
+    "description": "Next-generation AI product experience & futuristic business dashboard for Persol Business Solutions"
+  },
+  "assistant": {
+    "greeting": "Welcome to Persol AI Assistant Portal! We are here to streamline your enterprise management with AI agents, data analytics, and custom web applications. How can we assist you today?",
+    "now": "Just now",
+    "no_reply": "No response received.",
+    "error": "Connection error to AI assistant. Please try again.",
+    "title": "Persol Smart AI Portal",
+    "subtitle": "AI Solutions, Data Analytics & Enterprise Systems",
+    "prompts": "Quick Prompts:",
+    "ask_ai": "What are Persol AI Solutions?",
+    "label_ai": "AI Solutions",
+    "ask_bi": "How to build a BI Dashboard?",
+    "label_bi": "BI Dashboards",
+    "ask_contact": "Persol contact info & address",
+    "label_contact": "Address & Phone",
+    "thinking": "Thinking & analyzing query...",
+    "placeholder": "Type your message for Persol AI Assistant...",
+    "you": "You"
+  },
+  "catalog": {
+    "send_failed": "Could not send the catalog.",
+    "title": "Download Complete Catalog",
+    "subtitle": "AI, BI, Web Apps & BPM overview",
+    "ready_title": "Catalog Link Ready!",
+    "ready_body": "The complete catalog PDF link has been sent to your email.",
+    "downloading": "Downloading PDF Catalog...",
+    "download_direct": "Download Catalog PDF Direct",
+    "body": "The PDF catalog includes full breakdown of AI agents, BI dashboard samples, and case studies.",
+    "email_label": "Your Email Address",
+    "submit": "Get Catalog PDF"
+  },
+  "clock": {
+    "locale": "en-US",
+    "dir": "ltr"
+  },
+  "ring": {
+    "processing": "Processing...",
+    "ready": "AI Core Ready",
+    "inference_speed": "Inference Speed",
+    "active_agents": "Active Enterprise Agents"
+  },
+  "badge": {
+    "rescan": "Rescan Biometric Auth",
+    "title": "BIOMETRIC SECURE NODE",
+    "verified": "Encrypted Handshake Verified"
+  },
+  "dock": {
+    "undock": "Undock Sidebar",
+    "dock": "Dock Sidebar",
+    "pinned": "DOCK",
+    "floating": "PIN",
+    "tip_side": "left-full ml-3 -translate-x-2 group-hover:translate-x-0"
+  },
+  "shortcuts": {
+    "title": "OS Keyboard Shortcuts",
+    "subtitle": "Navigate panes, modules, and overlays without leaving the keyboard",
+    "close": "Close",
+    "pane_heading": "Pane & Window Controls",
+    "modules_heading": "Direct Module Jump (Keys 1–9)",
+    "modules_hint": "Click or press key",
+    "panes": [
+      {
+        "keys": [
+          "↑",
+          "↓"
+        ],
+        "text": "Navigate between carousel panes"
+      },
+      {
+        "keys": [
+          "PgUp",
+          "PgDn"
+        ],
+        "text": "Step to previous / next pane"
+      },
+      {
+        "keys": [
+          "Home",
+          "End"
+        ],
+        "text": "Jump to first or last pane"
+      },
+      {
+        "keys": [
+          "1",
+          "–",
+          "9"
+        ],
+        "text": "Switch directly between sidebar modules"
+      },
+      {
+        "keys": [
+          "?"
+        ],
+        "text": "Toggle this shortcuts cheat sheet"
+      },
+      {
+        "keys": [
+          "Esc"
+        ],
+        "text": "Close active modal or drawer"
+      }
+    ]
+  },
+  "webapps": {
+    "chip": "PERSOL ENTERPRISE WEB APPS",
+    "title": "Modern, Secure & Scalable Enterprise Web Applications Built for Growth.",
+    "body": "We architect and build tailored web applications, customer portals, and internal enterprise platforms engineered for speed, high security, and seamless user experience.",
+    "order": "Order Custom Web App",
+    "catalog": "Software Solutions Catalog",
+    "stack_chip": "TECHNOLOGY STACK & ARCHITECTURE",
+    "stack_title": "Modern & Enterprise-Compliant Tech Stack",
+    "stack_front": "Frontend & interface",
+    "stack_back": "Backend & database",
+    "stack_ops": "DevOps & security",
+    "types": {
+      "portals": {
+        "title": "Enterprise Portals & Executive Dashboards",
+        "body": "Custom customer portals, vendor management systems, internal ERP extensions, and executive control panels."
+      },
+      "microservices": {
+        "title": "Scalable Microservices Architecture",
+        "body": "High-throughput Node.js / Go backend microservices designed for zero downtime and heavy concurrent enterprise traffic."
+      },
+      "security": {
+        "title": "Advanced Enterprise Security & RBAC",
+        "body": "Multi-factor authentication (MFA), role-based access control, encrypted payload pipelines, and complete audit logging."
+      },
+      "api": {
+        "title": "Enterprise APIs & Service Mesh",
+        "body": "RESTful & GraphQL API architecture with full OpenAPI/Swagger documentation to interconnect legacy software."
+      }
+    }
+  },
+  "proposal": {
+    "send_failed": "Could not send the proposal.",
+    "title": "Request Project Proposal",
+    "subtitle": "Free consultation & timeline estimation",
+    "success_title": "Proposal Request Submitted!",
+    "success_body": "Our digital transformation experts will reach out to you shortly.",
+    "reference": "Request Reference Code:",
+    "close": "Close Window",
+    "name": "Full Name",
+    "name_placeholder": "e.g. John Doe",
+    "company": "Company Name",
+    "company_placeholder": "Company Name",
+    "email": "Business Email",
+    "phone": "Phone Number",
+    "service": "Requested Service",
+    "service_ai": "AI Solutions & Enterprise Agents",
+    "service_bi": "Business Intelligence (BI) Dashboards",
+    "service_web": "Enterprise Web Applications",
+    "service_bpm": "Business Process Management (BPM)",
+    "details": "Project Summary & Needs",
+    "details_placeholder": "Brief description of your requirements...",
+    "submitting": "Submitting...",
+    "submit": "Submit Proposal Request"
+  },
+  "about": {
+    "chip": "About Persol Business",
+    "title": "About Persol Business Solutions",
+    "body": "Persol Business Solutions specializes in management consulting, system deployment, software solutions, AI, and Business Intelligence (BI). Our holistic multidisciplinary approach drives sustainable digital transformation for Iranian enterprises.",
+    "proposal": "Request Proposal",
+    "values_title": "Core Values & Strategic Approaches"
+  },
+  "prompt": {
+    "title": "Persol Smart AI Input",
+    "placeholder": "Ask AI assistant anything about Persol digital transformation...",
+    "send": "Send",
+    "suggestions": [
+      "How does a BI dashboard improve executive decisions?",
+      "How do AI Agents reduce enterprise operational costs?",
+      "What are the 4 implementation steps for AI deployment?",
+      "Request a proposal for Enterprise Web Apps"
+    ]
+  },
+  "content": {
+    "metrics": {
+      "users": {
+        "label": "Active System Users",
+        "change": "+100%",
+        "subtext": "Active users on digital portal"
+      },
+      "projects": {
+        "label": "Completed Projects",
+        "change": "Ready for phase 2",
+        "subtext": "Deployed enterprise projects"
+      },
+      "dashboards": {
+        "label": "Active BI Dashboards",
+        "change": "+200%",
+        "subtext": "Live executive BI dashboards"
+      },
+      "services": {
+        "label": "Running AI Services",
+        "change": "99.9% uptime",
+        "subtext": "Operational AI cloud services"
+      }
+    },
+    "clients": {
+      "SZB": {
+        "name": "Saziba"
+      },
+      "SSZ": {
+        "name": "Sazeh Sazan"
+      },
+      "PSR": {
+        "name": "Persore"
+      },
+      "ADM": {
+        "name": "Admont"
+      },
+      "SNP": {
+        "name": "Sinap"
+      },
+      "ZRN": {
+        "name": "Zarin"
+      },
+      "GSH": {
+        "name": "Goosh"
+      },
+      "NKH": {
+        "name": "Nakhdeh"
+      }
+    },
+    "values": {
+      "1": {
+        "title": "Tailored Solutions",
+        "desc": "Solutions customized specifically to each organization’s true structure and operational needs"
+      },
+      "2": {
+        "title": "End-to-End Adoption",
+        "desc": "Deployment is not the end; we stand by you until full organizational integration."
+      },
+      "3": {
+        "title": "Holistic & Multidisciplinary",
+        "desc": "Providing integrated, actionable solutions with a comprehensive cross-functional perspective."
+      },
+      "4": {
+        "title": "Global Standards, Localized Execution",
+        "desc": "Adapting world-class benchmarks seamlessly to Iranian enterprise and market realities."
+      }
+    },
+    "services": {
+      "ai-solutions": {
+        "title": "Artificial Intelligence (AI Solutions)",
+        "subtitle": "Make processes intelligent with AI and build the future today.",
+        "shortDesc": "Our AI services go beyond applying algorithms. We build solutions that enable faster decisions through intelligent automation, natural language processing, predictive analytics, and machine learning.",
+        "fullDesc": "In AI projects we do more than develop models. Solution design matched to business needs, continuous training and improvement, integration with existing systems, and a simple, smooth user experience are our priorities, so we deliver intelligent, scalable, decision-ready solutions.",
+        "highlights": [
+          "24/7 intelligent agents for response and support",
+          "Natural language processing (NLP) and knowledge extraction",
+          "Predictive analytics and enterprise machine learning",
+          "Intelligent automation of repetitive routines"
+        ]
+      },
+      "bi-solutions": {
+        "title": "Business Intelligence (BI)",
+        "subtitle": "Turn data into opportunity, decide, and move forward.",
+        "shortDesc": "Our BI services ease your decision-making with professional interactive dashboards and precise analysis, delivering information that creates opportunity.",
+        "fullDesc": "Our BI services go beyond data visualization. We build reports and dashboards that empower decision makers at every level with operational and strategic insight, with interaction standards such as Slice, Dice, and filters at the center.",
+        "highlights": [
+          "Live management and operational dashboards",
+          "Advanced Slice & Dice and range filtering",
+          "Data storytelling",
+          "Operational and strategic insights"
+        ]
+      },
+      "web-apps": {
+        "title": "Enterprise Web Applications",
+        "subtitle": "Smart web applications built on experience and process.",
+        "shortDesc": "We start enterprise web applications from a precise understanding of business processes and, focused on user experience, build solutions that are efficient and well adopted.",
+        "fullDesc": "We carefully analyze data flow and information exchange between people and teams, understand work challenges in depth, and design features such as filtering, fast reporting, shortcuts, and AI that reduces manual data entry.",
+        "highlights": [
+          "Deep analysis of data flow and business process",
+          "Less manual data entry with smart algorithms",
+          "Modern, smooth, responsive interface",
+          "Fast reporting and efficient shortcuts"
+        ]
+      },
+      "bpm-solutions": {
+        "title": "Business Process Management (BPM)",
+        "subtitle": "Enterprise process management built on architecture and agility.",
+        "shortDesc": "Discovering and optimizing processes from daily operations, benchmarking them against best practices, and standardizing to build an agile organization.",
+        "fullDesc": "By documenting and modeling activity flows and hand-offs between units, we create full transparency. Removing redundant work and designing a continuous improvement cycle prepares your organization for sustainable digital transformation.",
+        "highlights": [
+          "Discovery and modeling of real processes",
+          "Removal of redundant work and bottlenecks",
+          "Continuous process improvement cycles",
+          "Transparent, traceable information flow"
+        ]
+      }
+    },
+    "benefits": {
+      "1": {
+        "title": "Time Savings",
+        "desc": "Drastic time reduction through instant responses and workflow automation"
+      },
+      "2": {
+        "title": "User Satisfaction",
+        "desc": "Reliable, instant, and frictionless interactive user experience"
+      },
+      "3": {
+        "title": "Cost Reduction",
+        "desc": "Cut operational overhead by automating repetitive support tasks"
+      },
+      "4": {
+        "title": "Productivity Boost",
+        "desc": "Elevate workforce efficiency by redirecting focus to high-value tasks"
+      }
+    },
+    "advantages": {
+      "1": {
+        "title": "Smart Savings",
+        "desc": "Cost reduction through rapid, precise process automation"
+      },
+      "2": {
+        "title": "24/7 Availability",
+        "desc": "Always-on chatbot for immediate customer interaction"
+      },
+      "3": {
+        "title": "Maximum Productivity",
+        "desc": "Enterprise assistant for fast internal knowledge access"
+      },
+      "4": {
+        "title": "Targeted Sales",
+        "desc": "Personalized recommendations to boost conversion rates"
+      },
+      "5": {
+        "title": "Data-Driven Decisions",
+        "desc": "Data analytics revealing hidden management patterns"
+      },
+      "6": {
+        "title": "Unlimited Scalability",
+        "desc": "Seamless scaling as customer volume grows"
+      },
+      "7": {
+        "title": "Continuous Learning",
+        "desc": "System becomes smarter as new data flows in"
+      },
+      "8": {
+        "title": "Full Localization",
+        "desc": "100% adapted for Persian language and business culture"
+      },
+      "9": {
+        "title": "Seamless Integration",
+        "desc": "Direct integration with existing CRM, ERP, and databases"
+      },
+      "10": {
+        "title": "Advanced Security",
+        "desc": "Data protection aligned with global enterprise standards"
+      },
+      "11": {
+        "title": "Flexible Customization",
+        "desc": "Tailored specifically to unique organizational workflows"
+      },
+      "12": {
+        "title": "Real-Time Analytics",
+        "desc": "Live metrics empowering fast leadership decisions"
+      },
+      "13": {
+        "title": "Dedicated Support",
+        "desc": "In-house expert technical team ready to assist"
+      },
+      "14": {
+        "title": "Continuous Improvement",
+        "desc": "Ongoing enhancement and tuning of AI models"
+      }
+    },
+    "steps": {
+      "1": {
+        "title": "Design & Planning",
+        "desc": "Goal alignment, user needs analysis, and AI architecture specification",
+        "subItems": [
+          "Define precise objectives and audience",
+          "Identify enterprise user pain points",
+          "Select optimal AI stack and models",
+          "Design system integration architecture",
+          "Gather and clean initial datasets"
+        ]
+      },
+      "2": {
+        "title": "Development & Training",
+        "desc": "Core AI engine build, UI craft, and model fine-tuning",
+        "subItems": [
+          "Develop core AI logic",
+          "Craft responsive intuitive UI",
+          "Integrate with existing CRM/ERP",
+          "Train & fine-tune custom model",
+          "Initial debugging and unit testing"
+        ]
+      },
+      "3": {
+        "title": "Testing & Evaluation",
+        "desc": "Comprehensive functional, performance, and accuracy benchmarks",
+        "subItems": [
+          "Stress and performance test",
+          "Real-world usability test",
+          "Evaluate response accuracy",
+          "Collect pilot group feedback",
+          "Algorithm fine-tuning"
+        ]
+      },
+      "4": {
+        "title": "Deployment & Maintenance",
+        "desc": "Full deployment, continuous monitoring, and ongoing updates",
+        "subItems": [
+          "Secure server deployment",
+          "Live uptime monitoring",
+          "Continuous model updates",
+          "24/7 technical and security support"
+        ]
+      }
+    },
+    "posts": {
+      "post-1": {
+        "title": "From Metrics to Key Performance Indicators (KPI)",
+        "readTime": "1 min read",
+        "category": "BI & Data Analytics",
+        "date": "Aug 10, 2026",
+        "summary": "Understanding the essential difference between simple data metrics and strategic KPIs for business growth.",
+        "content": "\n### From Metrics to Key Performance Indicators (KPI)\n\nIn data analytics, one common mistake is confusing simple metrics with true Key Performance Indicators (KPIs).\n\nA **Metric** is any quantifiable value measured over time (e.g. daily pageviews, raw ticket count).\nA **KPI** is a critical metric directly linked to a core strategic business objective.\n\nIn Persol Business BI solutions, we synthesize raw organizational data streams into actionable executive KPIs that directly guide leadership decisions.\n"
+      },
+      "post-2": {
+        "title": "Introduction to Data & Databases",
+        "readTime": "1 min read",
+        "category": "Knowledge Base & DB",
+        "date": "Aug 08, 2026",
+        "summary": "Exploring core data structures, relational vs NoSQL databases, and enterprise data hygiene.",
+        "content": "\n### Introduction to Data & Databases\n\nData is the lifeblood of modern enterprise. Unprocessed data is like crude oil—it requires structured refining to deliver actionable value.\n\nPersol Business architects scalable relational (SQL) and analytical (Data Warehouse) databases ensuring seamless query performance and BI readiness.\n"
+      },
+      "post-3": {
+        "title": "Overview of Data Analytics Roles & Skills Roadmap",
+        "readTime": "1 min read",
+        "category": "Data Career & Roadmap",
+        "date": "Aug 05, 2026",
+        "summary": "Detailed guide to data positions including Data Analyst, Data Engineer, BI Developer, Data Scientist, and Power BI & SQL skillsets.",
+        "content": "\n### Overview of Data Analytics Roles & Skills Roadmap\n\nData analytics positions are pivotal in modern digital transformation.\n\nCommon Industry Roles:\n1. Data Analyst\n2. Data Engineer\n3. DW Expert\n4. BI Developer\n5. Database Designer\n6. Database Administrator\n7. Data Scientist\n8. Data Visualizer\n\nEssential tools: SQL, Power BI, Python, and dimensional modeling. Persol Business BAPractices initiative supports training and framework establishment.\n"
+      }
+    },
+    "projects": {
+      "proj-1": {
+        "title": "Saziba Enterprise BI & Digital Transformation",
+        "client": "Saziba Co.",
+        "category": "BI & Enterprise Systems",
+        "status": "Operational / Live",
+        "desc": "Deployment of live BI dashboards, data warehouse integration, and sales process modeling."
+      },
+      "proj-2": {
+        "title": "Sazeh Sazan Enterprise AI Agent",
+        "client": "Sazeh Sazan",
+        "category": "AI Solutions",
+        "status": "In Final Tuning",
+        "desc": "24/7 AI customer agent and construction inquiry automation."
+      },
+      "proj-3": {
+        "title": "Persore Process Management App",
+        "client": "Persore",
+        "category": "Organizational Web App",
+        "status": "Operational / Live",
+        "desc": "Enterprise web application featuring AI auto-fill and agile reporting."
+      },
+      "proj-4": {
+        "title": "Sinap Smart Data Portal",
+        "client": "Sinap",
+        "category": "BI & AI Integration",
+        "status": "Phase 2 Live",
+        "desc": "Database consolidation with real-time analytical alert triggers."
+      }
+    },
+    "bi": {
+      "finance": {
+        "title": "Financial & Profitability Analytics",
+        "desc": "Real-time cashflow analysis, consolidated financial statements, break-even metrics, and automated budget forecasting.",
+        "metrics": [
+          {
+            "label": "Reporting error reduction",
+            "value": "99.4%"
+          },
+          {
+            "label": "Statement close speed",
+            "value": "3.5x"
+          }
+        ]
+      },
+      "sales": {
+        "title": "Sales & Marketing Intelligence",
+        "desc": "Sales funnel tracking, conversion rate analytics, branch performance comparison, and Customer Lifetime Value (CLV).",
+        "metrics": [
+          {
+            "label": "Targeted sales growth",
+            "value": "28%"
+          },
+          {
+            "label": "Live branch monitoring",
+            "value": "24/7"
+          }
+        ]
+      },
+      "hr": {
+        "title": "HR & Workforce Analytics",
+        "desc": "Human capital KPIs, turnover rate prediction, shift productivity metrics, and objective data-driven appraisals.",
+        "metrics": [
+          {
+            "label": "Retention improvement",
+            "value": "34%"
+          },
+          {
+            "label": "Hiring time reduction",
+            "value": "45%"
+          }
+        ]
+      },
+      "supply": {
+        "title": "Supply Chain & Inventory BI",
+        "desc": "Inventory turnover analytics, reorder point automation, warehouse optimization, and supplier SLA tracking.",
+        "metrics": [
+          {
+            "label": "Inventory capital reduction",
+            "value": "42%"
+          },
+          {
+            "label": "Stock-count accuracy",
+            "value": "99.8%"
+          }
+        ]
+      }
+    },
+    "nav": {
+      "home": {
+        "label": "Terminal Dashboard"
+      },
+      "ai-solutions": {
+        "label": "AI Agents & Engine"
+      },
+      "bi-solutions": {
+        "label": "BI & Business Intelligence"
+      },
+      "web-apps": {
+        "label": "Organizational Web Apps"
+      },
+      "bpm-solutions": {
+        "label": "Business Process Mgmt"
+      },
+      "projects": {
+        "label": "Enterprise Projects"
+      },
+      "blog": {
+        "label": "Articles & Insights"
+      },
+      "about": {
+        "label": "About Organization"
+      },
+      "contact": {
+        "label": "Contact Center"
+      }
+    },
+    "themes": {
+      "navy": {
+        "name": "Platinum Navy"
+      },
+      "cyan": {
+        "name": "Cyber Cyan"
+      },
+      "indigo": {
+        "name": "Royal Indigo"
+      },
+      "emerald": {
+        "name": "Emerald Matrix"
+      },
+      "amber": {
+        "name": "Solar Amber"
+      },
+      "crimson": {
+        "name": "Crimson Core"
+      }
+    },
+    "patterns": {
+      "matrix-grid": {
+        "name": "System Matrix",
+        "desc": "Precision coordinate grid & dot matrix"
+      },
+      "circuit-topology": {
+        "name": "Circuit Topology",
+        "desc": "Data bus traces & PCB node vias"
+      },
+      "iso-blueprint": {
+        "name": "CAD Blueprint",
+        "desc": "Isometric drafting & precision crosshairs"
+      },
+      "telemetry-horizon": {
+        "name": "Telemetry Radar",
+        "desc": "Concentric coordinate rings & signal horizon"
+      },
+      "waveform-spectrum": {
+        "name": "Signal Harmonics",
+        "desc": "Precision telemetry sine waves & frequency baseline"
+      }
+    },
+    "roles": {
+      "data-analyst": {
+        "title": "Data Analyst",
+        "focus": "Trends & Operational Insights",
+        "desc": "Examines structured organizational datasets, detects seasonal patterns, and translates raw operational figures into clear executive recommendations.",
+        "deliverables": [
+          "Sales trend & customer behavior analysis",
+          "Budget vs. actual variance tracking",
+          "Recurring decision-ready management briefs"
+        ]
+      },
+      "bi-developer": {
+        "title": "BI Developer",
+        "focus": "Interactive Dashboards & DAX",
+        "desc": "Designs interactive Power BI semantic models, KPI scorecards, and row-level security layers for multi-level leadership teams.",
+        "deliverables": [
+          "Interactive Slice & Dice executive dashboards",
+          "Dimensional Star Schema modeling",
+          "Row-Level Security (RLS) governance"
+        ]
+      },
+      "data-engineer": {
+        "title": "Data Engineer",
+        "focus": "ETL Pipelines & Integration",
+        "desc": "Builds automated extraction, transformation, and loading pipelines unifying ERP, CRM, and cloud APIs into clean analytical repositories.",
+        "deliverables": [
+          "Cross-system ERP/CRM pipeline consolidation",
+          "Automated data quality & freshness checks",
+          "High-throughput ingestion optimization"
+        ]
+      },
+      "data-scientist": {
+        "title": "Data Scientist",
+        "focus": "Forecasting & Machine Learning",
+        "desc": "Applies statistical modeling, demand forecasting, and churn prediction algorithms to turn historical data into forward-looking intelligence.",
+        "deliverables": [
+          "Demand & revenue time-series forecasting",
+          "Anomaly & risk detection models",
+          "Predictive customer segmentation"
+        ]
+      },
+      "dw-expert": {
+        "title": "DW Expert",
+        "focus": "Enterprise Data Warehousing",
+        "desc": "Architects normalized staging zones, Slowly Changing Dimensions (SCD), and enterprise-wide analytical single sources of truth.",
+        "deliverables": [
+          "Separating analytical load from OLTP",
+          "Historical Slowly Changing Dimensions",
+          "Standardized enterprise fact & dim tables"
+        ]
+      },
+      "db-designer": {
+        "title": "Database Designer",
+        "focus": "Relational Schema & Integrity",
+        "desc": "Models entities, cardinalities, constraints, and indexing strategies so core enterprise web applications scale without bottlenecks.",
+        "deliverables": [
+          "Normalized entity-relationship blueprints",
+          "Referential integrity constraints",
+          "High-concurrency schema design"
+        ]
+      },
+      "db-admin": {
+        "title": "Database Admin",
+        "focus": "Security, Backup & Tuning",
+        "desc": "Maintains high availability, automated disaster recovery, access auditing, and sub-second query tuning across production databases.",
+        "deliverables": [
+          "Role-based access & encryption hardening",
+          "Automated backup & disaster recovery drills",
+          "Real-time index & lock profiling"
+        ]
+      },
+      "data-visualizer": {
+        "title": "Data Visualizer",
+        "focus": "Data Storytelling & Clarity",
+        "desc": "Transforms complex multidimensional tables into clean visual narratives aligned with cognitive ergonomics and executive scannability.",
+        "deliverables": [
+          "Metric-matched visual chart selection",
+          "High signal-to-noise executive layouts",
+          "Instant visual anomaly highlighting"
+        ]
+      }
+    },
+    "pillars": {
+      "01": {
+        "title": "Business Analysis Foundation",
+        "desc": "Before writing queries or designing visuals, strategic goals and operational bottlenecks are translated into measurable KPIs."
+      },
+      "02": {
+        "title": "Data Architecture & Hygiene",
+        "desc": "Fragmented ERP, CRM, and spreadsheet records are consolidated into a validated, high-speed analytical warehouse."
+      },
+      "03": {
+        "title": "Predictive BI & AI Decisions",
+        "desc": "Static historical reporting evolves into live interactive BI dashboards and AI-powered forward-looking recommendations."
+      }
+    },
+    "processSteps": [
+      {
+        "title": "Process Discovery & Diagnostics",
+        "desc": "Analyzing organizational process matrices, detecting operational bottlenecks, and modeling AS-IS states."
+      },
+      {
+        "title": "Process Redesign & Optimization",
+        "desc": "Eliminating non-value-added activities, standardizing workflows with BPMN 2.0, and engineering TO-BE models."
+      },
+      {
+        "title": "BPMS Engine Deployment",
+        "desc": "Deploying workflows on the BPMS engine, building dynamic forms, setting up approval matrices, and decision rules."
+      },
+      {
+        "title": "Online Monitoring & SLA Continuous Improvement",
+        "desc": "Monitoring process cycle times, analyzing SLA deviation rates, and executing agile process refinements."
+      }
+    ],
+    "bpmBenefits": [
+      {
+        "title": "65% Reduction in Cycle Time",
+        "desc": "Automated routing eliminates manual handoffs and paper trails to accelerate completion."
+      },
+      {
+        "title": "Total Transparency & Accountability",
+        "desc": "Every request is tracked live in user tasklists with complete history and zero document loss."
+      },
+      {
+        "title": "Precision SLA & Bottleneck Analysis",
+        "desc": "Live telemetry pinpoints units or steps causing process delays before they impact delivery."
+      },
+      {
+        "title": "Agile Business Rules Flexibility",
+        "desc": "Modify approval routing and forms swiftly via low-code rule engines without breaking production."
+      }
+    ],
+    "topics": {
+      "ai": {
+        "label": "AI Agents"
+      },
+      "bi": {
+        "label": "BI Dashboards"
+      },
+      "web": {
+        "label": "Web Apps"
+      },
+      "bpm": {
+        "label": "BPM Systems"
+      }
+    }
+  },
+  "home": {
+    "pioneering_digital_transformation_enterprise": "Pioneering Digital Transformation & Enterprise AI",
+    "ai_solutions": "AI Solutions",
+    "web_applications": "Web Applications",
+    "bi_intelligence": "BI Intelligence",
+    "process_systems": "Process Systems",
+    "key_enterprise_metrics_telemetry": "Key Enterprise Metrics & Telemetry",
+    "live_uptime_monitor": "Live Uptime Monitor",
+    "core_values_approach": "CORE VALUES & APPROACH",
+    "services_along_digital_transformation": "Services Along Digital Transformation with Valued Approaches",
+    "making_change_meaningful_through": "Making change meaningful through deep understanding of value and tech.",
+    "core_service_modules": "CORE SERVICE MODULES",
+    "web_solutions_bpm": "Web Solutions & BPM",
+    "view_full_service_specs": "View Full Service Specs",
+    "get_proposal": "Get Proposal",
+    "smart_service_modules": "SMART SERVICE MODULES",
+    "artificial_business_intelligence": "Artificial & Business Intelligence",
+    "partner_organizations_clients": "PARTNER ORGANIZATIONS & CLIENTS",
+    "proudly_partner_of_enterprise": "Proudly partner of enterprise leaders",
+    "knowledge_base_blog": "KNOWLEDGE BASE & BLOG",
+    "latest_insights_learning_articles": "Latest Insights & Learning Articles",
+    "view_all_articles": "View All Articles",
+    "read_full_article": "Read Full Article",
+    "hero_title": "Empowering Enterprise with",
+    "hero_highlight": "Digital Transformation",
+    "hero_subtitle": "Your Trusted Partner in the Digital Transformation Journey",
+    "hero_desc": "Persol Business Solutions standardizes processes and delivers cutting-edge solutions across AI, Business Intelligence (BI), enterprise web applications, and BPM systems to ensure intelligent decision-making and sustainable growth."
+  },
+  "ai": {
+    "persol_enterprise_ai_agents": "Persol Enterprise AI Agents",
+    "experience_smarter_decision_making": "Experience smarter decision-making, higher speed, and superior productivity with Persol AI Agents.",
+    "our_ai_solutions_go": "Our AI solutions go beyond generic models. We design dedicated enterprise agents that automate workflows, ensure 24/7 engagement, and deliver predictive analytics.",
+    "test_live_ai_agent": "Test Live AI Agent",
+    "request_agent_deployment": "Request Agent Deployment",
+    "smart_agent_core_benefits": "SMART AGENT CORE BENEFITS",
+    "primary_benefits_of_enterprise": "Primary Benefits of Enterprise AI Agents",
+    "14_key_ai_advantages": "14 KEY AI ADVANTAGES (PART 1)",
+    "14_strategic_advantages_of": "14 Strategic Advantages of Persol AI",
+    "all": "All",
+    "speed": "Speed",
+    "cost": "Cost",
+    "quality": "Quality",
+    "security": "Security",
+    "14_key_ai_advantages_2": "14 KEY AI ADVANTAGES (PART 2)",
+    "continued": "Continued...",
+    "implementation_roadmap": "IMPLEMENTATION ROADMAP",
+    "4_step_ai_implementation": "4-Step AI Implementation Methodology",
+    "hero_title": "Experience smarter decision-making, higher speed, and superior productivity with Persol AI Agents."
+  },
+  "bi": {
+    "persol_enterprise_bi_engine": "PERSOL ENTERPRISE BI ENGINE",
+    "persol_bi_system_seamlessly": "Persol BI System seamlessly connects to your ERP and databases to deliver real-time executive dashboards, OLAP analytics, and automated decision alerts.",
+    "request_bi_demo_proposal": "Request BI Demo & Proposal",
+    "download_bi_catalog": "Download BI Catalog",
+    "live_dashboard_preview": "LIVE DASHBOARD PREVIEW",
+    "live_analytics_enterprise_trends": "Live Analytics & Enterprise Trends",
+    "bi_domain_modules": "BI DOMAIN MODULES",
+    "tailored_bi_solutions_across": "Tailored BI Solutions Across Enterprise Departments",
+    "bi_domain_modules_cont": "BI DOMAIN MODULES (CONT.)",
+    "data_integration_warehouse_architecture": "Data Integration & Warehouse Architecture",
+    "seamless_etl_pipeline_connecting": "Seamless ETL pipeline connecting SQL, Oracle, SAP, Excel & API sources.",
+    "data_architecture_consultation": "Data Architecture Consultation",
+    "hero_title": "Transform raw enterprise data into strategic & profitable decisions.",
+    "source_databases": "Direct database connections",
+    "source_files": "Manual and Excel data input",
+    "source_apis": "Cloud web service calls",
+    "source_outputs": "Output to global platforms"
+  },
+  "bpm": {
+    "persol_business_process_management": "PERSOL BUSINESS PROCESS MANAGEMENT",
+    "streamline_automate_optimize_your": "Streamline, Automate & Optimize Your Enterprise Workflows End-to-End.",
+    "our_bpm_bpms_solutions": "Our BPM & BPMS solutions model, automate, and continuously optimize cross-departmental business workflows, eliminating operational friction and paper-based delays.",
+    "request_bpm_deployment": "Request BPM Deployment",
+    "download_bpm_manual": "Download BPM Manual",
+    "bpm_deployment_lifecycle": "BPM DEPLOYMENT LIFECYCLE",
+    "4_steps_to_complete": "4 Steps to Complete Organizational Process Transformation"
+  },
+  "blog": {
+    "persol_business_knowledge_insights": "Persol Business Knowledge & Insights Hub",
+    "from_core_data_architecture": "From Core Data Architecture & SQL to Strategic KPI Design and BI",
+    "curated_articles_career_matrices": "Curated articles, career matrices, and practical methodologies from Persol BAPractices—empowering analysts, engineers, and leadership teams.",
+    "search_insights_e_g": "Search insights (e.g. KPI, Databases, SQL)...",
+    "no_matches_clear_search": "No matches · Clear search",
+    "featured_insight": "Featured Insight",
+    "read": "Read",
+    "core_guides": "Core Guides",
+    "data_roles": "Data Roles",
+    "practices": "Practices",
+    "knowledge_library": "KNOWLEDGE LIBRARY",
+    "applied_articles_practical_guides": "Applied Articles & Practical Guides",
+    "no_matching_insights_found": "No matching insights found",
+    "clear_the_active_search": "Clear the active search term or category filter to view all available articles.",
+    "reset_filters": "Reset Filters",
+    "read_article": "Read Article",
+    "bapractices_data_career_matrix": "BAPRACTICES DATA CAREER MATRIX",
+    "8_core_roles_in": "8 Core Roles in Enterprise Data & BI Teams",
+    "open_roles_article": "Open Roles Article",
+    "bapractices_maturity_pathway": "BAPRACTICES MATURITY PATHWAY",
+    "from_business_analysis_to": "From Business Analysis to Business Analytics",
+    "ready_to_upskill_your": "Ready to Upskill Your Enterprise Data Team?",
+    "request_tailored_power_bi": "Request tailored Power BI workshops, KPI frameworks, or data architecture advisory.",
+    "request_advisory": "Request Advisory",
+    "close_article": "Close article",
+    "previous": "Previous",
+    "next": "Next",
+    "back_to_hub": "Back to Hub",
+    "hero_title": "Actionable Insights for",
+    "hero_highlight": "Intelligent Decisions",
+    "categories": {
+      "all": "All",
+      "post-1": "BI & KPI",
+      "post-2": "Databases",
+      "post-3": "Career Roadmap"
+    }
+  },
+  "contact": {
+    "contact_persol_business": "Contact Persol Business",
+    "contact_us_digital_transformation": "Contact Us & Digital Transformation Hub",
+    "get_in_touch_with": "Get in touch with Persol Business experts for AI, BI, and ERP consulting, or book a discovery session directly.",
+    "book_a_30_min": "Book a 30-Min Discovery Consultation",
+    "sat_wed_08_30": "Sat–Wed · 08:30–17:00",
+    "discovery_meeting_reserved": "Discovery Meeting Reserved",
+    "a_calendar_invite_and": "A calendar invite and meeting details will be sent shortly.",
+    "date_time": "Date & Time",
+    "topic_format": "Topic & Format",
+    "online": "Online",
+    "in_office": "In-Office",
+    "attendee": "Attendee",
+    "contact": "Contact",
+    "reschedule_book_another": "Reschedule / Book Another",
+    "submit_project_brief": "Submit Project Brief",
+    "1_select_working_day": "1. Select Working Day:",
+    "2_select_time_slot": "2. Select Time Slot (Tehran Time):",
+    "already_booked": "Already booked",
+    "3_consultation_topic": "3. Consultation Topic:",
+    "format": "Format:",
+    "office": "Office",
+    "your_full_name": "Your full name *",
+    "email_or_phone_number": "Email or phone number *",
+    "contact_details": "Contact Details",
+    "direct_channels": "Direct Channels",
+    "main_office_address": "Main Office Address",
+    "tehran_elahiyeh_bidar_st": "Tehran, Elahiyeh, Bidar St, No. 5",
+    "phone_line": "Phone Line",
+    "021_79885_ext_106": "021-79885 (Ext. 106)",
+    "official_email": "Official Email",
+    "working_hours": "Working Hours",
+    "sat_wed_08_30_2": "Sat - Wed: 08:30 - 17:00",
+    "request_project_proposal": "Request Project Proposal",
+    "send_direct_message": "Send Direct Message",
+    "message_sent_successfully": "Message Sent Successfully!",
+    "we_will_respond_to": "We will respond to your query promptly.",
+    "send_another_message": "Send Another Message",
+    "your_name": "Your Name",
+    "full_name": "Full name",
+    "email": "Email",
+    "subject": "Subject",
+    "subject_2": "Subject",
+    "message": "Message",
+    "write_your_message": "Write your message...",
+    "send_message": "Send Message",
+    "confirm_call": "Confirm Discovery Call",
+    "time_joiner": "·"
+  },
+  "projects": {
+    "persol_business_portfolio": "Persol Business Portfolio",
+    "active_completed_enterprise_projects": "Active & Completed Enterprise Projects",
+    "explore_our_track_record": "Explore our track record of successfully deployed enterprise AI models, BI dashboards, and web applications.",
+    "request_new_project_deployment": "Request New Project Deployment",
+    "filter_by_tech_stack": "Filter by Tech Stack:",
+    "all_projects": "All Projects",
+    "client": "Client:",
+    "deployment_phase_progress": "Deployment Phase Progress"
+  },
+  "header": {
+    "persol_business": "PERSOL BUSINESS",
+    "mobile_screen_app_frame": "Mobile Screen App Frame View",
+    "expanded_dashboard_view": "Expanded Dashboard View",
+    "switch_language": "Switch Language",
+    "light": "Light",
+    "dark": "Dark",
+    "select_site_color_theme": "Select Site Color Theme",
+    "theme": "Theme",
+    "system_color_palette": "SYSTEM COLOR PALETTE",
+    "select_system_canvas_background": "Select System Canvas Background",
+    "canvas": "Canvas",
+    "system_canvas_pattern": "SYSTEM CANVAS PATTERN",
+    "ai_portal": "AI Portal",
+    "theme_to_light": "Switch to Light Mode",
+    "theme_to_dark": "Switch to Dark Mode"
+  },
+  "charts": {
+    "live_bi_data_analytics": "Live BI Data Analytics Dashboard",
+    "interactive_kpi_data_visualization": "Interactive KPI data visualization, agile processing & Slice & Dice filters",
+    "today": "Today",
+    "7d": "7D",
+    "30d": "30D",
+    "1y": "1Y",
+    "enterprise_bi_queries": "Enterprise BI Queries",
+    "ai_agent_inferences": "AI Agent Inferences",
+    "bi_query": "BI Query",
+    "ai_inference": "AI Inference",
+    "area": "Area Chart",
+    "bar": "Bar Chart",
+    "periods": {
+      "7d": [
+        "Sat",
+        "Sun",
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri"
+      ],
+      "30d": [
+        "Week 1",
+        "Week 2",
+        "Week 3",
+        "Week 4"
+      ],
+      "1y": [
+        "Spring",
+        "Summer",
+        "Autumn",
+        "Winter"
+      ]
+    }
+  },
+  "footer": {
+    "persol_business": "PERSOL BUSINESS",
+    "enterprise_ai_agents_bi": "Enterprise AI Agents, BI Dashboards, and Process Digitalization for modern organizations.",
+    "quick_actions": "Quick Actions",
+    "request_proposal": "Request Proposal",
+    "download_catalog": "Download Catalog",
+    "contact_center": "Contact Center",
+    "tehran_elahiyeh_bidar_st": "Tehran, Elahiyeh, Bidar St.",
+    "terminal_telemetry": "Terminal Telemetry",
+    "keyboard_shortcuts": "Keyboard Shortcuts (?)",
+    "keyboard_shortcuts_2": "Keyboard Shortcuts",
+    "persol_group": "Persol Group",
+    "proposal": "Proposal",
+    "catalog": "Catalog"
+  },
+  "monitor": {
+    "inspect_client_os_geoip": "Inspect Client OS, GeoIP & Server Telemetry",
+    "sys_info": "SYS INFO",
+    "offline": "OFFLINE",
+    "public_geoip_api_unreachable": "Public GeoIP API unreachable (blocked by ad-blocker or network policy).",
+    "client_environment_geoip_server": "Client Environment, GeoIP & Server Inspector",
+    "real_time_client_os": "Real-time client OS, browser telemetry, public GeoIP, and host server diagnostics",
+    "refresh_diagnostics": "Refresh diagnostics",
+    "refresh": "Refresh",
+    "close": "Close",
+    "your_device_os": "Your Device & OS",
+    "operating_system": "Operating System:",
+    "browser_engine": "Browser Engine:",
+    "cpu_device_ram": "CPU / Device RAM:",
+    "cores": "Cores",
+    "display_viewport": "Display / Viewport:",
+    "locale_os_theme": "Locale & OS Theme:",
+    "your_location_isp": "Your Location & ISP",
+    "resolving_public_ip_geolocation": "Resolving public IP & geolocation...",
+    "public_ip": "Public IP:",
+    "show_ip": "Show IP",
+    "mask_ip": "Mask IP",
+    "location": "Location:",
+    "isp_provider": "ISP / Provider:",
+    "timezone": "Timezone:",
+    "approx_coords": "Approx. Coords:",
+    "browser_timezone": "Browser Timezone:",
+    "host_server_location": "Host Server & Location",
+    "querying_host_server_diagnostics": "Querying host server diagnostics...",
+    "server_location": "Server Location:",
+    "edge_local_node": "Edge / Local Node",
+    "cloud_isp": "Cloud / ISP:",
+    "server_runtime": "Server Runtime:",
+    "server_capacity": "Server Capacity:",
+    "endpoint_latency": "Endpoint / Latency:",
+    "host_domain": "Host Domain:",
+    "protocol": "Protocol:",
+    "live_client_performance": "Live Client Performance",
+    "browser_js_heap": "Browser JS Heap:",
+    "active_dom_nodes": "Active DOM Nodes:",
+    "session": "Session:"
+  },
+  "api": {
+    "catalog_sent": "The complete Persol Business catalog download link has been sent to your email.",
+    "proposal_sent": "Your proposal request was submitted. Persol Business experts will contact you shortly."
+  },
+  "fallback": {
+    "ai": "Persol Business AI solutions include enterprise AI agents, process automation, natural language processing (NLP), and predictive analytics. With 24/7 agents we reduce costs and raise productivity for your organization.",
+    "bi": "Persol Business BI services include interactive dashboard design and development, Slice & Dice, data storytelling, and KPI analysis, so strategic decisions rest on accurate live data.",
+    "contact": "Persol Business contact information:\n📍 Address: No. 5, Bidar St, Elahiyeh, Tehran\n📞 Phone: 02179885 (ext. 106)\n✉️ Email: info@persolbs.com",
+    "webapps": "For enterprise web applications we start with deep analysis of data flow and user needs, then design agile systems with a smooth user experience and AI-assisted data entry.",
+    "bpm": "Persol Business BPM services cover identifying, modeling, removing redundant work, and standardizing processes to reach an agile, traceable organization.",
+    "welcome": "Welcome to the Persol Business AI assistant portal. We can guide you on digital transformation, AI solutions, BI dashboards, enterprise systems, and BPM. Ask your question or use the suggested buttons."
+  }
+}
