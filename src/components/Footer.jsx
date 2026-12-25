@@ -66,7 +66,7 @@ const Footer = ({
       onOpenProposalModal();
       setIsExpanded(false);
     }}
-    className={`py-2 px-3 rounded-xl border text-xs flex items-center gap-2 transition-colors cursor-pointer ${isLight ? "bg-slate-200 hover:bg-slate-300 text-slate-900 border-slate-300 font-medium" : "bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700"}`}
+    className={`py-2 px-3 rounded-lg border text-xs flex items-center gap-2 transition-colors cursor-pointer ${isLight ? "bg-slate-200 hover:bg-slate-300 text-slate-900 border-slate-300 font-medium" : "bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700"}`}
   >
                   <Send className={`w-3.5 h-3.5 ${isLight ? "text-slate-700" : "text-slate-300"}`} />
                   <span>{t(lang, "footer.request_proposal")}</span>
@@ -76,7 +76,7 @@ const Footer = ({
       onOpenCatalogModal();
       setIsExpanded(false);
     }}
-    className={`py-2 px-3 rounded-xl border text-xs flex items-center gap-2 transition-colors cursor-pointer ${isLight ? "bg-white hover:bg-slate-200 text-slate-800 border-slate-300" : "bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-800"}`}
+    className={`py-2 px-3 rounded-lg border text-xs flex items-center gap-2 transition-colors cursor-pointer ${isLight ? "bg-white hover:bg-slate-200 text-slate-800 border-slate-300" : "bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-800"}`}
   >
                   <Download className={`w-3.5 h-3.5 ${isLight ? "text-slate-700" : "text-slate-300"}`} />
                   <span>{t(lang, "footer.download_catalog")}</span>
@@ -110,7 +110,7 @@ const Footer = ({
               <h4 className={`font-bold ${pickLang(lang, "border-r-2 pr-2", "border-l-2 pl-2")} ${isLight ? "text-slate-900 border-slate-400" : "text-slate-200 border-slate-500"}`}>
                 {t(lang, "footer.terminal_telemetry")}
               </h4>
-              <div className={`p-2.5 rounded-xl border text-[11px] font-mono space-y-1 ${isLight ? "bg-white border-slate-300 text-slate-600 shadow-sm" : "bg-slate-950 border-slate-800 text-slate-400"}`}>
+              <div className={`p-2.5 rounded-lg border text-[11px] font-mono space-y-1 ${isLight ? "bg-white border-slate-300 text-slate-600 shadow-sm" : "bg-slate-950 border-slate-800 text-slate-400"}`}>
                 <div className="flex justify-between">
                   <span>SSL STATUS:</span>
                   <span className={`font-bold ${isLight ? "text-slate-900" : "text-slate-300"}`}>256-BIT ENCRYPTED</span>
@@ -139,7 +139,7 @@ const Footer = ({
       setIsExpanded(!isExpanded);
       setIsInspectorOpen(false);
     }}
-    className={`flex items-center gap-1.5 px-2.5 py-1 rounded-xl border text-[11px] transition-colors cursor-pointer ${isLight ? "bg-white hover:bg-slate-200 border-slate-300 text-slate-800 hover:text-slate-950 shadow-xs" : "bg-slate-900 hover:bg-slate-800 border-slate-700 text-slate-300 hover:text-white"}`}
+    className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[11px] transition-colors cursor-pointer ${isLight ? "bg-white hover:bg-slate-200 border-slate-300 text-slate-800 hover:text-slate-950 shadow-xs" : "bg-slate-900 hover:bg-slate-800 border-slate-700 text-slate-300 hover:text-white"}`}
   >
             <span className="font-bold">PERSOL TERMINAL</span>
             {isExpanded ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronUp className="w-3.5 h-3.5" />}
@@ -165,7 +165,7 @@ const Footer = ({
     }}
     title={t(lang, "footer.keyboard_shortcuts")}
     aria-label={t(lang, "footer.keyboard_shortcuts_2")}
-    className={`hidden sm:flex items-center gap-1 px-2 py-1 rounded-xl border text-[11px] font-mono transition-colors cursor-pointer ${isLight ? "bg-white/90 hover:bg-slate-200 border-slate-300 text-slate-700 hover:text-slate-950 shadow-xs" : "bg-slate-900/90 hover:bg-slate-800 border-slate-800 text-slate-300 hover:text-white"}`}
+    className={`hidden sm:flex items-center gap-1 px-2 py-1 rounded-lg border text-[11px] font-mono transition-colors cursor-pointer ${isLight ? "bg-white/90 hover:bg-slate-200 border-slate-300 text-slate-700 hover:text-slate-950 shadow-xs" : "bg-slate-900/90 hover:bg-slate-800 border-slate-800 text-slate-300 hover:text-white"}`}
   >
                 <Keyboard className="w-3.5 h-3.5 shrink-0" />
                 <span className="font-bold">?</span>
@@ -181,7 +181,7 @@ const Footer = ({
         <div className="flex items-center gap-2">
           <button
     onClick={onOpenProposalModal}
-    className={`py-1 px-2.5 rounded-xl border font-bold text-[11px] flex items-center gap-1 transition-colors cursor-pointer ${isLight ? "bg-slate-200 hover:bg-slate-300 border-slate-300 text-slate-900" : "bg-slate-800 hover:bg-slate-700 border-slate-700 text-slate-200"}`}
+    className={`py-1 px-2.5 rounded-lg border font-bold text-[11px] flex items-center gap-1 transition-colors cursor-pointer ${isLight ? "bg-slate-200 hover:bg-slate-300 border-slate-300 text-slate-900" : "bg-slate-800 hover:bg-slate-700 border-slate-700 text-slate-200"}`}
   >
             <Send className={`w-3 h-3 ${isLight ? "text-slate-700" : "text-slate-300"}`} />
             <span className="hidden sm:inline">{t(lang, "footer.proposal")}</span>
@@ -189,7 +189,7 @@ const Footer = ({
 
           <button
     onClick={onOpenCatalogModal}
-    className={`py-1 px-2.5 rounded-xl border text-[11px] flex items-center gap-1 transition-colors cursor-pointer ${isLight ? "bg-white hover:bg-slate-200 border-slate-300 text-slate-800" : "bg-slate-900 hover:bg-slate-800 border-slate-800 text-slate-300"}`}
+    className={`py-1 px-2.5 rounded-lg border text-[11px] flex items-center gap-1 transition-colors cursor-pointer ${isLight ? "bg-white hover:bg-slate-200 border-slate-300 text-slate-800" : "bg-slate-900 hover:bg-slate-800 border-slate-800 text-slate-300"}`}
   >
             <Download className={`w-3 h-3 ${isLight ? "text-slate-600" : "text-slate-400"}`} />
             <span className="hidden sm:inline">{t(lang, "footer.catalog")}</span>

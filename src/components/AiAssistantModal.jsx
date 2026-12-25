@@ -15,7 +15,9 @@ import { ModalFrame } from "./ModalFrame";
 const AiAssistantModal = ({
   isOpen,
   onClose,
-  lang
+  lang,
+  prompt,
+  onPromptSent
 }) => {
   const [messages, setMessages] = useState(() => [{
     id: "msg-1",
@@ -56,7 +58,7 @@ const AiAssistantModal = ({
         sender: "assistant",
         text: replyText,
         timestamp: ( new Date()).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-        source: data.source || "gemini"
+        source: data.source || "ai"
       };
       setMessages((prev) => [...prev, assistantMsg]);
     } catch (err) {
@@ -72,21 +74,23 @@ const AiAssistantModal = ({
       setIsLoading(false);
     }
   };
-  const handlePresetPrompt = (promptText) => {
-    handleSendMessage(promptText);
-  };
+  useEffect(() => {
+    if (!prompt || isLoading) return;
+    handleSendMessage(prompt);
+    onPromptSent();
+  }, [prompt, isLoading]);
   return (
     <ModalFrame
       isOpen={isOpen}
       onClose={onClose}
       backdropClassName="p-3 sm:p-6"
-      panelClassName="w-full max-w-3xl h-[85vh] flex flex-col glass-panel rounded-xl border border-slate-300/40 shadow-[0_0_50px_rgba(255,255,255,0.25)] overflow-hidden relative"
+      panelClassName="w-full max-w-3xl h-[85vh] flex flex-col glass-panel rounded-lg border border-slate-300/40 shadow-[0_0_50px_rgba(255,255,255,0.25)] overflow-hidden relative"
     >
         
 
         <div className="p-4 bg-slate-900/90 border-b border-slate-600/30 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-xl bg-slate-600/20 text-slate-200 border border-slate-300/50 shadow-[0_0_12px_rgba(255,255,255,0.4)]">
+            <div className="p-2 rounded-lg bg-slate-600/20 text-slate-200 border border-slate-300/50 shadow-[0_0_12px_rgba(255,255,255,0.4)]">
               <Bot className="w-6 h-6 animate-pulse" />
             </div>
 
@@ -109,7 +113,7 @@ const AiAssistantModal = ({
           <div className="flex items-center gap-2">
             <button
     onClick={() => setIsMuted(!isMuted)}
-    className="p-2 rounded-xl bg-slate-800 text-slate-300 hover:text-slate-200 border border-slate-700 cursor-pointer"
+    className="p-2 rounded-lg bg-slate-800 text-slate-300 hover:text-slate-200 border border-slate-700 cursor-pointer"
     title={isMuted ? "Muted" : "Sound On"}
   >
               {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4 text-slate-300" />}
@@ -117,7 +121,7 @@ const AiAssistantModal = ({
 
             <button
     onClick={onClose}
-    className="p-2 rounded-xl bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-500/20 hover:border-slate-500/40 border border-slate-700 transition-colors cursor-pointer"
+    className="p-2 rounded-lg bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-500/20 hover:border-slate-500/40 border border-slate-700 transition-colors cursor-pointer"
   >
               <X className="w-5 h-5" />
             </button>
@@ -132,22 +136,22 @@ const AiAssistantModal = ({
           </span>
 
           <button
-    onClick={() => handlePresetPrompt(t(lang, "assistant.ask_ai"))}
-    className="px-3 py-1 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 hover:border-slate-600 whitespace-nowrap cursor-pointer transition-all"
+    onClick={() => handleSendMessage(t(lang, "assistant.ask_ai"))}
+    className="px-3 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 hover:border-slate-600 whitespace-nowrap cursor-pointer transition-all"
   >
             {t(lang, "assistant.label_ai")}
           </button>
 
           <button
-    onClick={() => handlePresetPrompt(t(lang, "assistant.ask_bi"))}
-    className="px-3 py-1 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 hover:border-slate-600 whitespace-nowrap cursor-pointer transition-all"
+    onClick={() => handleSendMessage(t(lang, "assistant.ask_bi"))}
+    className="px-3 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 hover:border-slate-600 whitespace-nowrap cursor-pointer transition-all"
   >
             {t(lang, "assistant.label_bi")}
           </button>
 
           <button
-    onClick={() => handlePresetPrompt(t(lang, "assistant.ask_contact"))}
-    className="px-3 py-1 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 hover:border-slate-600 whitespace-nowrap cursor-pointer transition-all"
+    onClick={() => handleSendMessage(t(lang, "assistant.ask_contact"))}
+    className="px-3 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 hover:border-slate-600 whitespace-nowrap cursor-pointer transition-all"
   >
             {t(lang, "assistant.label_contact")}
           </button>
@@ -161,14 +165,14 @@ const AiAssistantModal = ({
   >
 
               <div
-    className={`p-2 rounded-xl text-xs font-bold shrink-0 ${msg.sender === "user" ? "bg-slate-700/40 text-slate-200 border border-slate-600/50" : "bg-slate-600/20 text-slate-200 border border-slate-300/40 shadow-[0_0_10px_rgba(255,255,255,0.3)]"}`}
+    className={`p-2 rounded-lg text-xs font-bold shrink-0 ${msg.sender === "user" ? "bg-slate-700/40 text-slate-200 border border-slate-600/50" : "bg-slate-600/20 text-slate-200 border border-slate-300/40 shadow-[0_0_10px_rgba(255,255,255,0.3)]"}`}
   >
                 {msg.sender === "user" ? t(lang, "assistant.you") : <Bot className="w-5 h-5 text-slate-300" />}
               </div>
 
 
               <div
-    className={`max-w-[85%] p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed hover-electric-vibrate ${msg.sender === "user" ? "bg-slate-800/60 border border-slate-600/40 text-slate-200" : "glass-panel border-slate-600/30 text-slate-100 shadow-[0_4px_20px_rgba(0,0,0,0.4)]"}`}
+    className={`max-w-[85%] p-3.5 rounded-lg text-xs sm:text-sm leading-relaxed hover-electric-vibrate ${msg.sender === "user" ? "bg-slate-800/60 border border-slate-600/40 text-slate-200" : "glass-panel border-slate-600/30 text-slate-100 shadow-[0_4px_20px_rgba(0,0,0,0.4)]"}`}
   >
                 <p className="whitespace-pre-line font-sans">{msg.text}</p>
                 <div className="flex items-center justify-between gap-2 mt-2 pt-1 border-t border-slate-800/60 text-[10px] font-mono text-slate-400">
@@ -180,10 +184,10 @@ const AiAssistantModal = ({
 
 
           {isLoading && <div className="flex items-center gap-3 os-packet-in">
-              <div className="p-2 rounded-xl bg-slate-600/20 border border-slate-300/40">
+              <div className="p-2 rounded-lg bg-slate-600/20 border border-slate-300/40">
                 <Bot className="w-5 h-5 text-slate-300 animate-spin" />
               </div>
-              <div className="glass-panel p-3 rounded-xl border-slate-600/30 text-xs text-slate-200 font-mono flex items-center gap-2">
+              <div className="glass-panel p-3 rounded-lg border-slate-600/30 text-xs text-slate-200 font-mono flex items-center gap-2">
                 <RefreshCw className="w-3.5 h-3.5 animate-spin text-slate-300" />
                 <span>{t(lang, "assistant.thinking")}</span>
               </div>
@@ -207,13 +211,13 @@ const AiAssistantModal = ({
     maxLength={MAX_MESSAGE_CHARS}
     onChange={(e) => setInputVal(e.target.value)}
     placeholder={t(lang, "assistant.placeholder")}
-    className="flex-1 py-3 px-4 rounded-xl bg-slate-950 text-white placeholder-slate-500 border border-slate-600/30 focus:border-slate-300 focus:outline-none text-xs sm:text-sm font-sans"
+    className="flex-1 py-3 px-4 rounded-lg bg-slate-950 text-white placeholder-slate-500 border border-slate-600/30 focus:border-slate-300 focus:outline-none text-xs sm:text-sm font-sans"
   />
 
             <button
     type="submit"
     disabled={!inputVal.trim() || isLoading}
-    className="py-3 px-5 rounded-xl bg-slate-200 hover:bg-white text-slate-950 font-bold text-xs sm:text-sm flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed shadow-[0_0_15px_rgba(255,255,255,0.3)] cursor-pointer shrink-0"
+    className="py-3 px-5 rounded-lg bg-slate-200 hover:bg-white text-slate-950 font-bold text-xs sm:text-sm flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed shadow-[0_0_15px_rgba(255,255,255,0.3)] cursor-pointer shrink-0"
   >
               <span>{t(lang, "prompt.send")}</span>
               <Send className="w-4 h-4 text-slate-950" />

@@ -18,7 +18,7 @@ One file per area. Assert what would break the product or leak a secret. Query U
 
 ## Required when a route or service changed
 
-- Missing body returns 400 and does not call Gemini.
+- Missing body returns 400 and does not call the AI endpoint.
 - Oversized text is rejected before any outbound call.
 - Response JSON never contains `GEMINI_API_KEY`, `process.env`, a stack, or a filesystem path.
 - `GET /api/system-info` JSON has no key, env dump, or absolute path.

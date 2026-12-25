@@ -121,7 +121,7 @@ const SystemResourceMonitor = ({
     onClick={onToggle}
     aria-expanded={isOpen}
     title={t(lang, "monitor.inspect_client_os_geoip")}
-    className={`flex items-center gap-2 px-2.5 py-1 rounded-xl border text-[11px] font-mono tabular-nums transition-colors cursor-pointer ${isOpen ? isLight ? "bg-slate-200 border-slate-400 text-slate-950 font-bold shadow-xs" : "bg-slate-800 border-slate-500 text-white font-bold" : isLight ? "bg-white/90 hover:bg-slate-200 border-slate-300 text-slate-700 hover:text-slate-950 shadow-xs" : "bg-slate-900/90 hover:bg-slate-800 border-slate-800 text-slate-300 hover:text-white"}`}
+    className={`flex items-center gap-2 px-2.5 py-1 rounded-lg border text-[11px] font-mono tabular-nums transition-colors cursor-pointer ${isOpen ? isLight ? "bg-slate-200 border-slate-400 text-slate-950 font-bold shadow-xs" : "bg-slate-800 border-slate-500 text-white font-bold" : isLight ? "bg-white/90 hover:bg-slate-200 border-slate-300 text-slate-700 hover:text-slate-950 shadow-xs" : "bg-slate-900/90 hover:bg-slate-800 border-slate-800 text-slate-300 hover:text-white"}`}
   >
       <Activity className="w-3.5 h-3.5 shrink-0" style={{ color: "var(--theme-accent)" }} />
       <span dir="ltr" className="font-semibold">
@@ -324,12 +324,12 @@ const SystemInspectorModal = ({
     className={`fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 ${isClosing ? "os-backdrop-out" : "os-backdrop-in"}`}
   >
       <div
-    className={`w-full max-w-3xl max-h-[88vh] overflow-y-auto custom-scrollbar glass-panel p-5 sm:p-6 rounded-xl border border-slate-600/40 relative ${isClosing ? "os-window-out" : "os-window-in"}`}
+    className={`w-full max-w-3xl max-h-[88vh] overflow-y-auto custom-scrollbar glass-panel p-5 sm:p-6 rounded-lg border border-slate-600/40 relative ${isClosing ? "os-window-out" : "os-window-in"}`}
   >
 
         <div className="flex items-center justify-between pb-3.5 border-b border-slate-700/70 mb-4 gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="p-2 rounded-xl bg-slate-600/20 border border-slate-600/40 shrink-0">
+            <div className="p-2 rounded-lg bg-slate-600/20 border border-slate-600/40 shrink-0">
               <Activity className="w-5 h-5" style={{ color: "var(--theme-accent)" }} />
             </div>
             <div className="min-w-0">
@@ -348,7 +348,7 @@ const SystemInspectorModal = ({
     onClick={fetchDiagnostics}
     disabled={geoLoading || serverLoading}
     title={t(lang, "monitor.refresh_diagnostics")}
-    className={`py-1.5 px-2.5 rounded-xl border text-xs font-medium flex items-center gap-1.5 cursor-pointer transition-colors ${isLight ? "bg-white hover:bg-slate-200 border-slate-300 text-slate-800" : "bg-slate-900 hover:bg-slate-800 border-slate-700 text-slate-200"}`}
+    className={`py-1.5 px-2.5 rounded-lg border text-xs font-medium flex items-center gap-1.5 cursor-pointer transition-colors ${isLight ? "bg-white hover:bg-slate-200 border-slate-300 text-slate-800" : "bg-slate-900 hover:bg-slate-800 border-slate-700 text-slate-200"}`}
   >
               <RefreshCw className={`w-3.5 h-3.5 ${geoLoading || serverLoading ? "animate-spin" : ""}`} />
               <span className="hidden sm:inline">{t(lang, "monitor.refresh")}</span>
@@ -358,7 +358,7 @@ const SystemInspectorModal = ({
     type="button"
     onClick={onClose}
     aria-label={t(lang, "monitor.close")}
-    className="p-1.5 rounded-xl bg-slate-800 text-slate-300 hover:text-white border border-slate-700 cursor-pointer"
+    className="p-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white border border-slate-700 cursor-pointer"
   >
               <X className="w-4 h-4" />
             </button>
@@ -368,7 +368,7 @@ const SystemInspectorModal = ({
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs">
 
-          <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-700/80 space-y-2.5">
+          <div className="p-4 rounded-lg bg-slate-950/60 border border-slate-700/80 space-y-2.5">
             <div className="flex items-center justify-between pb-2 border-b border-slate-700/70">
               <span className="font-bold text-white flex items-center gap-1.5">
                 <Laptop className="w-4 h-4 shrink-0" style={{ color: "var(--theme-accent)" }} />
@@ -411,7 +411,7 @@ const SystemInspectorModal = ({
           </div>
 
 
-          <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-700/80 space-y-2.5">
+          <div className="p-4 rounded-lg bg-slate-950/60 border border-slate-700/80 space-y-2.5">
             <div className="flex items-center justify-between pb-2 border-b border-slate-700/70">
               <span className="font-bold text-white flex items-center gap-1.5">
                 <MapPin className="w-4 h-4 shrink-0" style={{ color: "var(--theme-accent)" }} />
@@ -471,7 +471,7 @@ const SystemInspectorModal = ({
           </div>
 
 
-          <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-700/80 space-y-2.5">
+          <div className="p-4 rounded-lg bg-slate-950/60 border border-slate-700/80 space-y-2.5">
             <div className="flex items-center justify-between pb-2 border-b border-slate-700/70">
               <span className="font-bold text-white flex items-center gap-1.5">
                 <Server className="w-4 h-4 shrink-0" style={{ color: "var(--theme-accent)" }} />
@@ -529,7 +529,7 @@ const SystemInspectorModal = ({
           </div>
 
 
-          <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-700/80 space-y-2.5">
+          <div className="p-4 rounded-lg bg-slate-950/60 border border-slate-700/80 space-y-2.5">
             <div className="flex items-center justify-between pb-2 border-b border-slate-700/70">
               <span className="font-bold text-white flex items-center gap-1.5">
                 <Monitor className="w-4 h-4 shrink-0" style={{ color: "var(--theme-accent)" }} />

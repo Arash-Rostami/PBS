@@ -23,3 +23,5 @@ if (!window.matchMedia) {
   });
 }
 global.fetch = () => Promise.resolve({ ok: false, status: 503, json: () => Promise.resolve({}) });
+
+Element.prototype.scrollIntoView = () => {};

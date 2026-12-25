@@ -29,7 +29,7 @@ const SystemClock = ({ lang, theme }) => {
   return <div
     dir="ltr"
     title={fullTitle}
-    className={`flex items-center gap-2 px-2.5 py-1 rounded-xl border text-[11px] font-mono tabular-nums transition-colors select-none shrink-0 ${theme === "light" ? "bg-white/90 border-slate-300 text-slate-800 shadow-xs" : "bg-slate-950/70 border-slate-700/80 text-slate-200"}`}
+    className={`flex items-center gap-2 px-2.5 py-1 rounded-lg border text-[11px] font-mono tabular-nums transition-colors select-none shrink-0 ${theme === "light" ? "bg-white/90 border-slate-300 text-slate-800 shadow-xs" : "bg-slate-950/70 border-slate-700/80 text-slate-200"}`}
   >
       <div className="hidden sm:flex items-center gap-1.5">
         <Calendar className={`w-3 h-3 shrink-0 ${theme === "light" ? "text-slate-600" : "text-slate-400"}`} />

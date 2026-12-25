@@ -6,7 +6,7 @@ The customer-facing web portal of [Persol Business Solutions](https://persolbs.c
 
 - **Next.js 16** (App Router) · **React 19**
 - **Tailwind CSS 4** · **Motion** · **Recharts** · **lucide-react**
-- **Google Gemini** (`@google/genai`) for the AI assistant (server-side, with a local knowledge-base fallback)
+- **OpenAI-compatible AI endpoint** for the AI assistant (server-side, with a local knowledge-base fallback)
 - Plain JavaScript — no TypeScript
 
 ## Getting Started
@@ -17,14 +17,14 @@ The customer-facing web portal of [Persol Business Solutions](https://persolbs.c
 # 1. Install dependencies
 npm install
 
-# 2. (Optional) add your Gemini API key
-echo GEMINI_API_KEY="your-key" > .env.local
+# 2. (Optional) add your AI key, model and endpoint
+cp .env.example .env.local   # then fill in all three values
 
 # 3. Start the dev server
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). Without a `GEMINI_API_KEY`, the AI assistant automatically answers from a built-in Persian knowledge base.
+Open [http://localhost:3000](http://localhost:3000). Without all three values, the AI assistant automatically answers from a built-in Persian knowledge base.
 
 ## Available Scripts
 
@@ -62,7 +62,7 @@ src/
 
 | Method | Route | Description |
 |---|---|---|
-| POST | `/api/chat` | AI assistant chat (Gemini + fallback) |
+| POST | `/api/chat` | AI assistant chat (AI + fallback) |
 | POST | `/api/proposal` | Register a proposal request |
 | POST | `/api/catalog` | Send catalog download link |
 | GET | `/api/system-info` | Non-sensitive server telemetry |

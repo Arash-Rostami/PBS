@@ -11,7 +11,7 @@ const BiometricSecurityBadge = ({ lang }) => {
       setVerified(true);
     }, 1500);
   };
-  return <div className="glass-panel p-2.5 sm:p-3 rounded-xl border border-slate-700 relative overflow-hidden group">
+  return <div className="glass-panel p-2.5 sm:p-3 rounded-lg border border-slate-700 relative overflow-hidden group">
 
       {isScanning && <div className="absolute inset-0 bg-slate-400/10 pointer-events-none animate-pulse" />}
 
@@ -21,7 +21,7 @@ const BiometricSecurityBadge = ({ lang }) => {
           <button
     onClick={handleReScan}
     title={t(lang, "badge.rescan")}
-    className="relative p-2 rounded-xl bg-slate-900/90 border border-slate-600 text-slate-200 hover:border-slate-400 hover:shadow-[0_0_15px_rgba(226,232,240,0.3)] transition-all cursor-pointer shrink-0"
+    className="relative p-2 rounded-lg bg-slate-900/90 border border-slate-600 text-slate-200 hover:border-slate-400 hover:shadow-[0_0_15px_rgba(226,232,240,0.3)] transition-all cursor-pointer shrink-0"
   >
             <Fingerprint className={`w-5 h-5 ${isScanning ? "animate-bounce text-white" : "text-slate-200"}`} />
             <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-slate-300 animate-ping" />
@@ -46,7 +46,7 @@ const BiometricSecurityBadge = ({ lang }) => {
         </div>
 
 
-        <div className="hidden sm:flex items-center gap-2 text-right dir-ltr font-mono text-[10px] text-slate-400 bg-slate-950/60 px-2.5 py-1 rounded-xl border border-slate-800 shrink-0">
+        <div className="hidden sm:flex items-center gap-2 text-right dir-ltr font-mono text-[10px] text-slate-400 bg-slate-950/60 px-2.5 py-1 rounded-lg border border-slate-800 shrink-0">
           <div className="flex flex-col items-end">
             <span className="text-slate-300 font-bold flex items-center gap-1">
               <Radio className="w-3 h-3 animate-pulse text-slate-300" />

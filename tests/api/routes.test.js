@@ -152,7 +152,7 @@ describe('adversarial: hostile direct requests', () => {
     expect((await res.json()).reply).toMatch(/خوش آمدید/);
   });
 
-  it('chat returns 400 for an oversized message before any Gemini call', async () => {
+  it('chat returns 400 for an oversized message before any AI call', async () => {
     const res = await chatPOST(
       jsonRequest('http://localhost/api/chat', { message: 'x'.repeat(4001) })
     );

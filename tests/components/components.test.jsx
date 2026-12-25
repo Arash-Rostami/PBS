@@ -146,6 +146,17 @@ describe('modals render when open (and stay closed otherwise)', () => {
     expect(screen.getByRole('textbox')).toBeTruthy();
   });
 
+  it('AiAssistantModal sends a prompt handed to it', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(Response.json({ reply: 'ok', source: 'ai' }));
+    vi.stubGlobal('fetch', fetchMock);
+    const onPromptSent = vi.fn();
+    render(<AiAssistantModal isOpen onClose={noop} lang="fa" prompt="سؤال من" onPromptSent={onPromptSent} />);
+    expect(await screen.findByText('ok')).toBeTruthy();
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({ message: 'سؤال من' });
+    expect(onPromptSent).toHaveBeenCalled();
+    vi.unstubAllGlobals();
+  });
+
   it('ProposalModal opens with the form fields', () => {
     const { rerender, container } = render(<ProposalModal isOpen={false} onClose={noop} lang="fa" />);
     expect(screen.queryAllByRole('textbox').length).toBe(0);

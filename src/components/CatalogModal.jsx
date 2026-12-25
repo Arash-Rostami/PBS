@@ -31,11 +31,11 @@ const CatalogModal = ({ isOpen, onClose, lang }) => {
     <ModalFrame
       isOpen={isOpen}
       onClose={onClose}
-      panelClassName="w-full max-w-md glass-panel p-6 rounded-xl border border-slate-600/40 shadow-[0_0_50px_rgba(255,255,255,0.25)] relative overflow-hidden text-xs"
+      panelClassName="w-full max-w-md glass-panel p-6 rounded-lg border border-slate-600/40 shadow-[0_0_50px_rgba(255,255,255,0.25)] relative overflow-hidden text-xs"
     >
       <div className="flex items-center justify-between pb-3 border-b border-slate-600/20 mb-4">
         <div className="flex items-center gap-2">
-          <div className="p-2 rounded-xl bg-slate-600/20 text-slate-200 border border-slate-600/40">
+          <div className="p-2 rounded-lg bg-slate-600/20 text-slate-200 border border-slate-600/40">
             <Download className="w-5 h-5 text-slate-300" />
           </div>
           <div>
@@ -47,7 +47,7 @@ const CatalogModal = ({ isOpen, onClose, lang }) => {
             </p>
           </div>
         </div>
-        <button onClick={onClose} className="p-1.5 rounded-xl bg-slate-800 text-slate-300 hover:text-white border border-slate-700 cursor-pointer">
+        <button onClick={onClose} className="p-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white border border-slate-700 cursor-pointer">
           <X className="w-4 h-4" />
         </button>
       </div>
@@ -66,7 +66,7 @@ const CatalogModal = ({ isOpen, onClose, lang }) => {
               e.preventDefault();
               alert(t(lang, "catalog.downloading"));
             }}
-            className="inline-flex items-center gap-2 py-2.5 px-5 rounded-xl bg-slate-200 text-slate-950 font-bold hover:bg-white transition-all cursor-pointer shadow-[0_0_15px_rgba(255,255,255,0.3)]"
+            className="inline-flex items-center gap-2 py-2.5 px-5 rounded-lg bg-slate-200 text-slate-950 font-bold hover:bg-white transition-all cursor-pointer shadow-[0_0_15px_rgba(255,255,255,0.3)]"
           >
             <Download className="w-4 h-4 text-slate-950" />
             <span>{t(lang, "catalog.download_direct")}</span>
@@ -74,7 +74,7 @@ const CatalogModal = ({ isOpen, onClose, lang }) => {
         </div>
       ) : (
         <form onSubmit={handleDownload} className="space-y-4">
-          <div className="p-3 rounded-xl bg-slate-900/80 border border-slate-800 leading-relaxed hover-electric-vibrate text-slate-300 text-[11px]">
+          <div className="p-3 rounded-lg bg-slate-900/80 border border-slate-800 leading-relaxed hover-electric-vibrate text-slate-300 text-[11px]">
             {t(lang, "catalog.body")}
           </div>
           <div>
@@ -86,7 +86,7 @@ const CatalogModal = ({ isOpen, onClose, lang }) => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@company.com"
-                className="w-full py-2.5 px-3 pr-9 rounded-xl bg-slate-950 text-white border border-slate-800 focus:border-slate-300 focus:outline-none"
+                className="w-full py-2.5 px-3 pr-9 rounded-lg bg-slate-950 text-white border border-slate-800 focus:border-slate-300 focus:outline-none"
               />
               <Mail className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             </div>
@@ -94,7 +94,7 @@ const CatalogModal = ({ isOpen, onClose, lang }) => {
           {error ? <p className="text-slate-300 text-[11px]">{error}</p> : null}
           <button
             type="submit"
-            className="w-full py-2.5 rounded-xl bg-slate-200 hover:bg-white text-slate-950 font-bold flex items-center justify-center gap-2 cursor-pointer shadow-[0_0_15px_rgba(255,255,255,0.3)]"
+            className="w-full py-2.5 rounded-lg bg-slate-200 hover:bg-white text-slate-950 font-bold flex items-center justify-center gap-2 cursor-pointer shadow-[0_0_15px_rgba(255,255,255,0.3)]"
           >
             <Download className="w-4 h-4 text-slate-950" />
             <span>{t(lang, "catalog.submit")}</span>

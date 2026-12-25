@@ -2,10 +2,13 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
 beforeEach(() => {
   delete process.env.GEMINI_API_KEY;
+  process.env.GEMINI_MODEL = 'test-model';
 });
 
 afterEach(() => {
   delete process.env.GEMINI_API_KEY;
+  delete process.env.GEMINI_MODEL;
+  delete process.env.GEMINI_BASE_URL;
   vi.resetModules();
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
@@ -29,32 +32,24 @@ describe('ChatService (knowledge-base fallback)', () => {
     }
   });
 
-  it('uses Gemini when an API key is set and returns its text', async () => {
-    vi.doMock('@google/genai', () => ({
-      GoogleGenAI: class {
-        constructor(opts) {
-          this.apiKey = opts.apiKey;
-        }
-        models = {
-          generateContent: vi.fn().mockResolvedValue({ text: 'پاسخ جمنی' }),
-        };
-      },
-    }));
+  it('sends the configured model to the configured endpoint and returns its text', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(Response.json({ choices: [{ message: { content: 'پاسخ مدل' } }] }));
+    vi.stubGlobal('fetch', fetchMock);
     process.env.GEMINI_API_KEY = 'test-key';
+    process.env.GEMINI_BASE_URL = 'https://ai.test/v1/';
     const { ChatService } = await import('../../src/services/ChatService');
     const result = await ChatService.generateReply('hello');
-    expect(result).toEqual({ reply: 'پاسخ جمنی', source: 'gemini' });
+    expect(result).toEqual({ reply: 'پاسخ مدل', source: 'ai' });
+    const [url, options] = fetchMock.mock.calls[0];
+    expect(url).toBe('https://ai.test/v1/chat/completions');
+    expect(options.headers.authorization).toBe('Bearer test-key');
+    expect(JSON.parse(options.body).model).toBe('test-model');
   });
 
-  it('falls back to the knowledge base when the Gemini call throws', async () => {
-    vi.doMock('@google/genai', () => ({
-      GoogleGenAI: class {
-        models = {
-          generateContent: vi.fn().mockRejectedValue(new Error('quota exceeded')),
-        };
-      },
-    }));
+  it('falls back to the knowledge base when the AI endpoint fails', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('quota exceeded', { status: 429 })));
     process.env.GEMINI_API_KEY = 'test-key';
+    process.env.GEMINI_BASE_URL = 'https://ai.test/v1';
     const errSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
     const { ChatService } = await import('../../src/services/ChatService');
     const result = await ChatService.generateReply('ai');

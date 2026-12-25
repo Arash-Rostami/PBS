@@ -96,7 +96,7 @@ function renderFormattedArticle(content) {
       <ul key={`${keyPrefix}-list`} className="space-y-2.5 my-3">
         {listItems.map((item, idx) => <li
         key={idx}
-        className="flex items-start gap-2.5 p-3 rounded-xl bg-slate-950/60 border border-slate-800/80 text-xs sm:text-sm text-slate-300 leading-relaxed"
+        className="flex items-start gap-2.5 p-3 rounded-lg bg-slate-950/60 border border-slate-800/80 text-xs sm:text-sm text-slate-300 leading-relaxed"
       >
             {isOrdered ? <span className="w-6 h-6 rounded-lg bg-slate-600/20 border border-slate-600/40 text-slate-200 font-mono text-[11px] font-bold flex items-center justify-center shrink-0 tabular-nums">
                 {item.num}
@@ -196,7 +196,7 @@ const BlogView = ({ lang, selectedArticleId, onOpenProposalModal }) => {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-5 lg:gap-7 items-center">
 
             <div className="md:col-span-7 space-y-3.5 sm:space-y-4">
-              <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-slate-800/80 border border-slate-600 text-slate-200 text-[11px] font-mono">
+              <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-slate-800/80 border border-slate-600 text-slate-200 text-[11px] font-mono">
                 <BookOpen className="w-3.5 h-3.5 text-slate-300" />
                 <span>{t(lang, "blog.persol_business_knowledge_insights")}</span>
               </div>
@@ -221,7 +221,7 @@ const BlogView = ({ lang, selectedArticleId, onOpenProposalModal }) => {
     value={searchTerm}
     onChange={(e) => setSearchTerm(e.target.value)}
     placeholder={t(lang, "blog.search_insights_e_g")}
-    className={`w-full py-2.5 px-4 rounded-xl bg-slate-950/80 text-white placeholder-slate-500 border border-slate-700 focus:border-slate-300 focus:outline-none text-xs ${pickLang(lang, "pr-10", "pl-10")}`}
+    className={`w-full py-2.5 px-4 rounded-lg bg-slate-950/80 text-white placeholder-slate-500 border border-slate-700 focus:border-slate-300 focus:outline-none text-xs ${pickLang(lang, "pr-10", "pl-10")}`}
   />
                   <Search
     className={`w-4 h-4 text-slate-400 absolute top-1/2 -translate-y-1/2 pointer-events-none ${pickLang(lang, "right-3.5", "left-3.5")}`}
@@ -233,7 +233,7 @@ const BlogView = ({ lang, selectedArticleId, onOpenProposalModal }) => {
     key={post.id}
     type="button"
     onClick={() => setActiveArticleId(post.id)}
-    className="px-2.5 py-1 rounded-xl bg-slate-900/80 hover:bg-slate-800 text-slate-200 border border-slate-700 hover:border-slate-400 transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0"
+    className="px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-slate-800 text-slate-200 border border-slate-700 hover:border-slate-400 transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0"
   >
                         <span>{post.category}</span>
                         <DirectionalArrow className="w-3 h-3 text-slate-300" />
@@ -243,7 +243,7 @@ const BlogView = ({ lang, selectedArticleId, onOpenProposalModal }) => {
       setSearchTerm("");
       setCategoryFilter("all");
     }}
-    className="px-2.5 py-1 rounded-xl bg-slate-900/80 text-slate-300 border border-slate-700 hover:border-slate-400 cursor-pointer"
+    className="px-2.5 py-1 rounded-lg bg-slate-900/80 text-slate-300 border border-slate-700 hover:border-slate-400 cursor-pointer"
   >
                       {t(lang, "blog.no_matches_clear_search")}
                     </button>}
@@ -255,7 +255,7 @@ const BlogView = ({ lang, selectedArticleId, onOpenProposalModal }) => {
             <div className="md:col-span-5 space-y-2.5">
               <div
     onClick={() => setActiveArticleId(featuredPost.id)}
-    className="relative glass-panel p-5 rounded-xl border border-slate-600/30 hover:border-slate-300/60 transition-all cursor-pointer group overflow-hidden space-y-3"
+    className="relative glass-panel p-5 rounded-lg border border-slate-600/30 hover:border-slate-300/60 transition-all cursor-pointer group overflow-hidden space-y-3"
   >
                 <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-slate-200 via-slate-400 to-slate-600" />
 
@@ -289,19 +289,19 @@ const BlogView = ({ lang, selectedArticleId, onOpenProposalModal }) => {
               </div>
 
               <div className="grid grid-cols-3 gap-2.5 text-center">
-                <div className="glass-panel p-2.5 rounded-xl border border-slate-700/80">
+                <div className="glass-panel p-2.5 rounded-lg border border-slate-700/80">
                   <span className="text-base sm:text-lg font-black text-white font-mono tabular-nums block">03</span>
                   <span className="text-[10px] text-slate-400 block">
                     {t(lang, "blog.core_guides")}
                   </span>
                 </div>
-                <div className="glass-panel p-2.5 rounded-xl border border-slate-700/80">
+                <div className="glass-panel p-2.5 rounded-lg border border-slate-700/80">
                   <span className="text-base sm:text-lg font-black text-white font-mono tabular-nums block">08</span>
                   <span className="text-[10px] text-slate-400 block">
                     {t(lang, "blog.data_roles")}
                   </span>
                 </div>
-                <div className="glass-panel p-2.5 rounded-xl border border-slate-700/80">
+                <div className="glass-panel p-2.5 rounded-lg border border-slate-700/80">
                   <span className="text-base sm:text-lg font-black text-white font-mono block">BAP</span>
                   <span className="text-[10px] text-slate-400 block">
                     {t(lang, "blog.practices")}
@@ -325,7 +325,7 @@ const BlogView = ({ lang, selectedArticleId, onOpenProposalModal }) => {
             </div>
 
 
-            <div className="flex flex-wrap items-center gap-1.5 bg-slate-900/90 p-1 rounded-xl border border-slate-800 text-xs font-mono">
+            <div className="flex flex-wrap items-center gap-1.5 bg-slate-900/90 p-1 rounded-lg border border-slate-800 text-xs font-mono">
               {["all", ...posts.map((post) => post.id)].map((id) => <button
     key={id}
     type="button"
@@ -337,7 +337,7 @@ const BlogView = ({ lang, selectedArticleId, onOpenProposalModal }) => {
             </div>
           </div>
 
-          {filteredPosts.length === 0 ? <div className="glass-panel p-8 rounded-xl border border-slate-700/80 text-center space-y-3">
+          {filteredPosts.length === 0 ? <div className="glass-panel p-8 rounded-lg border border-slate-700/80 text-center space-y-3">
               <Search className="w-8 h-8 text-slate-400 mx-auto" />
               <h4 className="text-base font-bold text-white">
                 {t(lang, "blog.no_matching_insights_found")}
@@ -351,7 +351,7 @@ const BlogView = ({ lang, selectedArticleId, onOpenProposalModal }) => {
       setSearchTerm("");
       setCategoryFilter("all");
     }}
-    className="py-2 px-4 rounded-xl bg-slate-200 hover:bg-white text-slate-950 font-bold text-xs cursor-pointer"
+    className="py-2 px-4 rounded-lg bg-slate-200 hover:bg-white text-slate-950 font-bold text-xs cursor-pointer"
   >
                 {t(lang, "blog.reset_filters")}
               </button>
@@ -359,7 +359,7 @@ const BlogView = ({ lang, selectedArticleId, onOpenProposalModal }) => {
               {filteredPosts.map((post, idx) => <div
     key={post.id}
     onClick={() => setActiveArticleId(post.id)}
-    className="relative glass-panel p-5 sm:p-6 rounded-xl border border-slate-600/25 hover:border-slate-300/60 transition-all hover:shadow-[0_10px_30px_rgba(255,255,255,0.12)] cursor-pointer flex flex-col justify-between group overflow-hidden min-h-[270px]"
+    className="relative glass-panel p-5 sm:p-6 rounded-lg border border-slate-600/25 hover:border-slate-300/60 transition-all hover:shadow-[0_10px_30px_rgba(255,255,255,0.12)] cursor-pointer flex flex-col justify-between group overflow-hidden min-h-[270px]"
   >
                   <div className="absolute top-0 left-0 w-full h-0.5 bg-gradient-to-r from-slate-600 via-slate-300 to-slate-600 opacity-60 group-hover:opacity-100 transition-opacity" />
 
@@ -402,7 +402,7 @@ const BlogView = ({ lang, selectedArticleId, onOpenProposalModal }) => {
         </section>
 
 
-        <section className="glass-panel p-5 sm:p-7 rounded-xl border border-slate-600/30 space-y-5 w-full">
+        <section className="glass-panel p-5 sm:p-7 rounded-lg border border-slate-600/30 space-y-5 w-full">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
               <span className="text-xs font-mono text-slate-300 uppercase tracking-widest font-bold">
@@ -416,7 +416,7 @@ const BlogView = ({ lang, selectedArticleId, onOpenProposalModal }) => {
             <button
     type="button"
     onClick={() => setActiveArticleId("post-3")}
-    className="py-2 px-4 rounded-xl bg-slate-900 border border-slate-700 hover:border-slate-400 text-slate-200 hover:text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
+    className="py-2 px-4 rounded-lg bg-slate-900 border border-slate-700 hover:border-slate-400 text-slate-200 hover:text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
   >
               <BookOpen className="w-3.5 h-3.5 text-slate-300" />
               <span>{t(lang, "blog.open_roles_article")}</span>
@@ -431,7 +431,7 @@ const BlogView = ({ lang, selectedArticleId, onOpenProposalModal }) => {
       key={role.id}
       type="button"
       onClick={() => setActiveRoleId(role.id)}
-      className={`p-3 rounded-xl border transition-all cursor-pointer ${pickLang(lang, "text-right", "text-left")} ${isSelected ? "bg-slate-200 text-slate-950 border-white font-bold shadow-[0_0_15px_rgba(255,255,255,0.2)]" : "bg-slate-950/60 border-slate-800 text-slate-300 hover:border-slate-500 hover:text-white"}`}
+      className={`p-3 rounded-lg border transition-all cursor-pointer ${pickLang(lang, "text-right", "text-left")} ${isSelected ? "bg-slate-200 text-slate-950 border-white font-bold shadow-[0_0_15px_rgba(255,255,255,0.2)]" : "bg-slate-950/60 border-slate-800 text-slate-300 hover:border-slate-500 hover:text-white"}`}
     >
                   <div className="text-xs font-bold truncate">
                     {role.title}
@@ -444,10 +444,10 @@ const BlogView = ({ lang, selectedArticleId, onOpenProposalModal }) => {
           </div>
 
 
-          <div className="bg-slate-950/80 p-5 rounded-xl border border-slate-700/80 space-y-4">
+          <div className="bg-slate-950/80 p-5 rounded-lg border border-slate-700/80 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-slate-600/20 border border-slate-600/40 text-slate-200 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-lg bg-slate-600/20 border border-slate-600/40 text-slate-200 flex items-center justify-center shrink-0">
                   <Database className="w-5 h-5" />
                 </div>
                 <div>
@@ -497,11 +497,11 @@ const BlogView = ({ lang, selectedArticleId, onOpenProposalModal }) => {
     const Icon = pillar.icon;
     return <div
       key={pillar.step}
-      className="glass-panel p-5 sm:p-6 rounded-xl border border-slate-600/25 hover:border-slate-300/50 transition-all space-y-3 flex flex-col justify-between"
+      className="glass-panel p-5 sm:p-6 rounded-lg border border-slate-600/25 hover:border-slate-300/50 transition-all space-y-3 flex flex-col justify-between"
     >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <div className="p-2.5 rounded-xl bg-slate-600/20 border border-slate-600/40 text-slate-200">
+                      <div className="p-2.5 rounded-lg bg-slate-600/20 border border-slate-600/40 text-slate-200">
                         <Icon className="w-5 h-5" />
                       </div>
                       <span className="font-mono text-sm font-black text-slate-400 tabular-nums">
@@ -521,9 +521,9 @@ const BlogView = ({ lang, selectedArticleId, onOpenProposalModal }) => {
   })}
           </div>
 
-          <div className="glass-panel p-5 rounded-xl border border-slate-600/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="glass-panel p-5 rounded-lg border border-slate-600/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-slate-600/20 border border-slate-600/40 text-slate-200 shrink-0">
+              <div className="p-2.5 rounded-lg bg-slate-600/20 border border-slate-600/40 text-slate-200 shrink-0">
                 <Layers className="w-5 h-5" />
               </div>
               <div>
@@ -539,7 +539,7 @@ const BlogView = ({ lang, selectedArticleId, onOpenProposalModal }) => {
             {onOpenProposalModal && <button
     type="button"
     onClick={onOpenProposalModal}
-    className="py-2.5 px-5 rounded-xl bg-slate-200 hover:bg-white text-slate-950 font-bold text-xs flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap shrink-0 shadow-[0_0_15px_rgba(255,255,255,0.25)]"
+    className="py-2.5 px-5 rounded-lg bg-slate-200 hover:bg-white text-slate-950 font-bold text-xs flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap shrink-0 shadow-[0_0_15px_rgba(255,255,255,0.25)]"
   >
                 <Send className="w-3.5 h-3.5 text-slate-950" />
                 <span>{t(lang, "blog.request_advisory")}</span>
@@ -559,7 +559,7 @@ const BlogView = ({ lang, selectedArticleId, onOpenProposalModal }) => {
     className={`fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/80 ${isReaderClosing ? "os-backdrop-out" : "os-backdrop-in"}`}
   >
           <article
-    className={`w-full max-w-3xl max-h-[86vh] glass-panel-dense rounded-xl border border-slate-600/40 shadow-[0_0_50px_rgba(255,255,255,0.2)] flex flex-col overflow-hidden ${isReaderClosing ? "os-window-out" : "os-window-in"}`}
+    className={`w-full max-w-3xl max-h-[86vh] glass-panel-dense rounded-lg border border-slate-600/40 shadow-[0_0_50px_rgba(255,255,255,0.2)] flex flex-col overflow-hidden ${isReaderClosing ? "os-window-out" : "os-window-in"}`}
   >
 
             <div className="p-4 sm:p-5 bg-slate-900/90 border-b border-slate-700/70 flex items-center justify-between gap-4 shrink-0">
@@ -583,7 +583,7 @@ const BlogView = ({ lang, selectedArticleId, onOpenProposalModal }) => {
     type="button"
     onClick={() => setActiveArticleId(null)}
     aria-label={t(lang, "blog.close_article")}
-    className="p-1.5 rounded-xl bg-slate-800 text-slate-300 hover:text-white border border-slate-700 cursor-pointer shrink-0"
+    className="p-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white border border-slate-700 cursor-pointer shrink-0"
   >
                 <X className="w-4 h-4" />
               </button>
@@ -613,7 +613,7 @@ const BlogView = ({ lang, selectedArticleId, onOpenProposalModal }) => {
       const prevIdx = (currentPostIndex - 1 + posts.length) % posts.length;
       setActiveArticleId(posts[prevIdx].id);
     }}
-    className="py-1.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+    className="py-1.5 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
   >
                   {pickLang(lang, <ArrowRight className="w-3.5 h-3.5" />, <ArrowLeft className="w-3.5 h-3.5" />)}
                   <span>{t(lang, "blog.previous")}</span>
@@ -625,7 +625,7 @@ const BlogView = ({ lang, selectedArticleId, onOpenProposalModal }) => {
       const nextIdx = (currentPostIndex + 1) % posts.length;
       setActiveArticleId(posts[nextIdx].id);
     }}
-    className="py-1.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+    className="py-1.5 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
   >
                   <span>{t(lang, "blog.next")}</span>
                   {pickLang(lang, <ArrowLeft className="w-3.5 h-3.5" />, <ArrowRight className="w-3.5 h-3.5" />)}
@@ -635,7 +635,7 @@ const BlogView = ({ lang, selectedArticleId, onOpenProposalModal }) => {
               <button
     type="button"
     onClick={() => setActiveArticleId(null)}
-    className="py-1.5 px-4 rounded-xl bg-slate-200 hover:bg-white text-slate-950 font-bold cursor-pointer whitespace-nowrap"
+    className="py-1.5 px-4 rounded-lg bg-slate-200 hover:bg-white text-slate-950 font-bold cursor-pointer whitespace-nowrap"
   >
                 {t(lang, "blog.back_to_hub")}
               </button>

@@ -1,4 +1,3 @@
-import { GoogleGenAI } from '@google/genai';
 import { t } from '../lib/lang';
 
 const PERSOL_SYSTEM_INSTRUCTION = `
@@ -22,20 +21,23 @@ When asked about services, process, or contact info, reference the official deta
 Keep responses clear, structured, and helpful.
 `;
 
-let genAIInstance = null;
-function getGenAI() {
-  if (!genAIInstance && process.env.GEMINI_API_KEY) {
-    genAIInstance = new GoogleGenAI({
-      apiKey: process.env.GEMINI_API_KEY,
-      httpOptions: {
-        timeout: 20000,
-        headers: {
-          'User-Agent': 'aistudio-build'
-        }
-      }
-    });
-  }
-  return genAIInstance;
+async function askModel(message) {
+  const { GEMINI_BASE_URL, GEMINI_API_KEY, GEMINI_MODEL } = process.env;
+  const res = await fetch(`${GEMINI_BASE_URL.replace(/\/+$/, '')}/chat/completions`, {
+    method: 'POST',
+    headers: { authorization: `Bearer ${GEMINI_API_KEY}`, 'content-type': 'application/json' },
+    body: JSON.stringify({
+      model: GEMINI_MODEL,
+      messages: [
+        { role: 'system', content: PERSOL_SYSTEM_INSTRUCTION },
+        { role: 'user', content: message }
+      ]
+    }),
+    signal: AbortSignal.timeout(20000)
+  });
+  if (!res.ok) throw new Error(`AI endpoint returned ${res.status}`);
+  const data = await res.json();
+  return data.choices?.[0]?.message?.content;
 }
 
 function getFallbackReply(message) {
@@ -61,18 +63,13 @@ function getFallbackReply(message) {
 
 export const ChatService = {
   async generateReply(message) {
-    const ai = getGenAI();
+    const { GEMINI_BASE_URL, GEMINI_API_KEY, GEMINI_MODEL } = process.env;
 
-    if (ai) {
+    if (GEMINI_BASE_URL && GEMINI_API_KEY && GEMINI_MODEL) {
       try {
-        const response = await ai.models.generateContent({
-          model: 'gemini-3.6-flash',
-          config: { systemInstruction: PERSOL_SYSTEM_INSTRUCTION },
-          contents: message
-        });
-        return { reply: response.text || t('fa', 'assistant.no_reply'), source: 'gemini' };
+        return { reply: (await askModel(message)) || t('fa', 'assistant.no_reply'), source: 'ai' };
       } catch (err) {
-        console.error('Gemini API error, falling back to local assistant engine:', err);
+        console.error('AI API error, falling back to local assistant engine:', err.message);
       }
     }
 

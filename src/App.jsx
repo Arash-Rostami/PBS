@@ -104,6 +104,7 @@ function App() {
   const [isStabilizing, setIsStabilizing] = useState(false);
   const [stageRefreshKey, setStageRefreshKey] = useState(0);
   const [isAiPortalOpen, setIsAiPortalOpen] = useState(false);
+  const [aiPrompt, setAiPrompt] = useState("");
   const [isProposalOpen, setIsProposalOpen] = useState(false);
   const [isCatalogOpen, setIsCatalogOpen] = useState(false);
   const [isShortcutsOpen, setIsShortcutsOpen] = useState(false);
@@ -180,7 +181,7 @@ function App() {
         <div className="w-full max-w-md space-y-6 os-packet-in">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-slate-900 flex items-center justify-center border border-slate-700 animate-pulse">
+              <div className="w-10 h-10 rounded-lg bg-slate-900 flex items-center justify-center border border-slate-700 animate-pulse">
                 <Cpu className="w-6 h-6 text-slate-300" />
               </div>
               <div className="space-y-1">
@@ -196,7 +197,7 @@ function App() {
             <button
       type="button"
       onClick={() => setLang(lang === "fa" ? "en" : "fa")}
-      className="px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white text-xs font-mono transition-colors cursor-pointer flex items-center gap-1.5"
+      className="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white text-xs font-mono transition-colors cursor-pointer flex items-center gap-1.5"
       title={t(lang, "app.switch_title")}
     >
               <Globe className="w-3.5 h-3.5 text-slate-400" />
@@ -237,7 +238,10 @@ function App() {
         </div>
       </div>;
   }
-  const openAiPortal = () => setIsAiPortalOpen(true);
+  const openAiPortal = (prompt) => {
+    if (typeof prompt === "string") setAiPrompt(prompt);
+    setIsAiPortalOpen(true);
+  };
   const openProposal = () => setIsProposalOpen(true);
   const openCatalog = () => setIsCatalogOpen(true);
   const solutionProps = { lang, onOpenProposalModal: openProposal, onOpenCatalogModal: openCatalog };
@@ -350,7 +354,7 @@ function App() {
     type="button"
     onClick={handleRefreshCurrentTab}
     disabled={isGlitching}
-    className="p-1.5 rounded-xl hover:bg-slate-500/20 transition-colors cursor-pointer"
+    className="p-1.5 rounded-lg hover:bg-slate-500/20 transition-colors cursor-pointer"
     title={t(lang, "app.reload")}
   >
                 <RefreshCw className={`w-3.5 h-3.5 ${isGlitching ? "animate-spin" : ""}`} />
@@ -364,7 +368,7 @@ function App() {
             
 
             {isGlitching && <div className="absolute inset-0 z-50 pointer-events-none terminal-scanlines bg-slate-950/40 backdrop-blur-[2px] flex items-center justify-center">
-                <div className="bg-slate-900/90 border border-slate-700 px-4 py-2 rounded-xl text-slate-200 font-mono text-xs shadow-2xl flex items-center gap-2 animate-pulse">
+                <div className="bg-slate-900/90 border border-slate-700 px-4 py-2 rounded-lg text-slate-200 font-mono text-xs shadow-2xl flex items-center gap-2 animate-pulse">
                   <Activity className="w-4 h-4 text-slate-300 animate-spin" />
                   <span>{t(lang, "app.resync")}</span>
                 </div>
@@ -375,7 +379,7 @@ function App() {
                 <div className="max-w-md w-full my-auto transition-all duration-300 h-full max-h-[820px]">
                   <div className={`relative h-full rounded-[40px] border-[6px] p-2.5 sm:p-3.5 overflow-hidden transition-all duration-300 flex flex-col ${theme === "light" ? "border-slate-300 bg-[#f8fafc] shadow-2xl ring-1 ring-slate-300" : "border-slate-800 bg-[#12151c] shadow-[0_0_50px_rgba(226,232,240,0.12)] ring-1 ring-slate-700/60"}`}>
 
-                    <div className={`flex items-center justify-between px-3.5 pt-1 pb-2.5 text-[11px] font-mono border-b mb-2.5 rounded-xl transition-colors shrink-0 ${theme === "light" ? "text-slate-700 border-slate-200 bg-slate-200/70" : "text-slate-300 border-slate-800 bg-slate-900/80"}`}>
+                    <div className={`flex items-center justify-between px-3.5 pt-1 pb-2.5 text-[11px] font-mono border-b mb-2.5 rounded-lg transition-colors shrink-0 ${theme === "light" ? "text-slate-700 border-slate-200 bg-slate-200/70" : "text-slate-300 border-slate-800 bg-slate-900/80"}`}>
                       <div className="flex items-center gap-1.5 font-bold">
                         <span>PERSOL AI</span>
                         <span className="w-2 h-2 rounded-full bg-slate-300 animate-ping inline-block" />
@@ -435,6 +439,8 @@ function App() {
     isOpen={isAiPortalOpen}
     onClose={() => setIsAiPortalOpen(false)}
     lang={lang}
+    prompt={aiPrompt}
+    onPromptSent={() => setAiPrompt("")}
   />
 
       <ProposalModal

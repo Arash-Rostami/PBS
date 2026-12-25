@@ -10,7 +10,7 @@ PBS is Next.js 16 App Router, plain JavaScript, Tailwind CSS 4 (`@import "tailwi
 1. One page: `src/app/page.js` mounts `App`. Views switch inside `src/App.jsx`. Do not add `app/` routes for views, and do not add `features/`, `lib/server/`, or a types folder.
 2. API routes stay thin. `src/app/api/*/route.js` parses, rejects a bad body, and calls `src/services/`. That services folder is the data layer. Do not add Server Actions, `proxy.ts`, `middleware.ts`, or `import 'server-only'` unless the task asks for them.
 3. `"use client"` stays at the top of `App.jsx` only. Do not split islands. This repo chose one client root on purpose.
-4. Client code never imports `src/services/` or `@google/genai`. Server code never imports a view. Pass only the fields the client needs. Never pass the Gemini client, env, or a raw third-party object into a component.
+4. Client code never imports `src/services/` or call the AI endpoint. Server code never imports a view. Pass only the fields the client needs. Never pass the AI key, env, or a raw third-party object into a component.
 5. `window`, `document`, `navigator`, `localStorage`, and `performance` are render-unsafe. Touch them inside `useEffect`, or guard with `typeof x !== "undefined"`. No side effects during render.
 6. A server function calls `src/services/` directly. It does not HTTP-call this app's own `/api/*` routes.
 7. Independent server work runs together (`Promise.all`). Await in sequence only when the next call needs the previous result.

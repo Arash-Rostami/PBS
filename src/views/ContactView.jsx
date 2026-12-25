@@ -63,9 +63,9 @@ const ContactView = ({ lang, onOpenProposalModal }) => {
   return <SlideCarousel>
       
 
-      <div className="relative glass-panel p-6 sm:p-8 rounded-xl border border-slate-600/30 overflow-hidden space-y-3 w-full">
+      <div className="relative glass-panel p-6 sm:p-8 rounded-lg border border-slate-600/30 overflow-hidden space-y-3 w-full">
         <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-slate-200 via-slate-400 to-slate-600" />
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-600/15 text-slate-200 text-xs font-mono border border-slate-300/30">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-slate-600/15 text-slate-200 text-xs font-mono border border-slate-300/30">
           <PhoneCall className="w-4 h-4 text-slate-300" />
           <span>{t(lang, "contact.contact_persol_business")}</span>
         </div>
@@ -81,7 +81,7 @@ const ContactView = ({ lang, onOpenProposalModal }) => {
 
 
       <div className="w-full max-w-3xl mx-auto">
-        <div className="glass-panel p-5 sm:p-6 rounded-xl border border-slate-600/30 space-y-3.5">
+        <div className="glass-panel p-5 sm:p-6 rounded-lg border border-slate-600/30 space-y-3.5">
           <div className="flex items-center justify-between pb-3 border-b border-slate-700/70 gap-2">
             <h3 className="text-base font-bold text-white flex items-center gap-2">
               <Calendar className="w-4 h-4 text-slate-300 shrink-0" />
@@ -103,7 +103,7 @@ const ContactView = ({ lang, onOpenProposalModal }) => {
                 </p>
               </div>
 
-              <div className="max-w-md mx-auto p-3.5 rounded-xl bg-slate-950/70 border border-slate-700/80 grid grid-cols-2 gap-2.5 text-xs text-start">
+              <div className="max-w-md mx-auto p-3.5 rounded-lg bg-slate-950/70 border border-slate-700/80 grid grid-cols-2 gap-2.5 text-xs text-start">
                 <div>
                   <span className="text-[10px] text-slate-400 block">{t(lang, "contact.date_time")}</span>
                   <span className="font-bold text-white font-mono">
@@ -134,14 +134,14 @@ const ContactView = ({ lang, onOpenProposalModal }) => {
       setBookingConfirmed(false);
       setBookingGuest({ name: "", contact: "" });
     }}
-    className="py-2 px-4 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 hover:text-white text-xs font-semibold cursor-pointer"
+    className="py-2 px-4 rounded-lg bg-slate-900 border border-slate-700 text-slate-200 hover:text-white text-xs font-semibold cursor-pointer"
   >
                   {t(lang, "contact.reschedule_book_another")}
                 </button>
                 <button
     type="button"
     onClick={onOpenProposalModal}
-    className="py-2 px-4 rounded-xl bg-slate-200 hover:bg-white text-slate-950 font-bold text-xs cursor-pointer"
+    className="py-2 px-4 rounded-lg bg-slate-200 hover:bg-white text-slate-950 font-bold text-xs cursor-pointer"
   >
                   {t(lang, "contact.submit_project_brief")}
                 </button>
@@ -162,7 +162,7 @@ const ContactView = ({ lang, onOpenProposalModal }) => {
       key={idx}
       type="button"
       onClick={() => handleSelectDay(idx)}
-      className={`py-2 px-1.5 rounded-xl border text-center transition-all cursor-pointer ${isSelected ? "bg-slate-200 text-slate-950 border-white font-bold shadow-[0_0_12px_rgba(255,255,255,0.2)]" : "bg-slate-950/60 border-slate-700/80 text-white hover:border-slate-500"}`}
+      className={`py-2 px-1.5 rounded-lg border text-center transition-all cursor-pointer ${isSelected ? "bg-slate-200 text-slate-950 border-white font-bold shadow-[0_0_12px_rgba(255,255,255,0.2)]" : "bg-slate-950/60 border-slate-700/80 text-white hover:border-slate-500"}`}
     >
                         <span className={`block text-[10px] ${isSelected ? "opacity-80" : "text-slate-400"}`}>
                           {weekday}
@@ -193,7 +193,7 @@ const ContactView = ({ lang, onOpenProposalModal }) => {
       type="button"
       disabled={isBooked}
       onClick={() => setSelectedTime(slot)}
-      className={`py-1.5 px-2 rounded-xl border text-xs transition-all ${isBooked ? "bg-slate-900/60 border-slate-800/60 text-slate-500 opacity-45 cursor-not-allowed line-through" : isSelected ? "bg-slate-200 text-slate-950 border-white font-bold cursor-pointer" : "bg-slate-950/60 border-slate-700/80 text-white hover:border-slate-500 cursor-pointer"}`}
+      className={`py-1.5 px-2 rounded-lg border text-xs transition-all ${isBooked ? "bg-slate-900/60 border-slate-800/60 text-slate-500 opacity-45 cursor-not-allowed line-through" : isSelected ? "bg-slate-200 text-slate-950 border-white font-bold cursor-pointer" : "bg-slate-950/60 border-slate-700/80 text-white hover:border-slate-500 cursor-pointer"}`}
       title={isBooked ? t(lang, "contact.already_booked"): displaySlot}
     >
                         {displaySlot}
@@ -215,7 +215,7 @@ const ContactView = ({ lang, onOpenProposalModal }) => {
       key={topic.id}
       type="button"
       onClick={() => setSelectedTopic(topic.id)}
-      className={`py-1.5 px-2 rounded-xl border text-[11px] transition-all cursor-pointer truncate ${active ? "bg-slate-200 text-slate-950 border-white font-bold" : "bg-slate-950/60 border-slate-700/80 text-white hover:border-slate-500"}`}
+      className={`py-1.5 px-2 rounded-lg border text-[11px] transition-all cursor-pointer truncate ${active ? "bg-slate-200 text-slate-950 border-white font-bold" : "bg-slate-950/60 border-slate-700/80 text-white hover:border-slate-500"}`}
     >
                           {topic.label}
                         </button>;
@@ -231,7 +231,7 @@ const ContactView = ({ lang, onOpenProposalModal }) => {
                     <button
     type="button"
     onClick={() => setMeetingFormat("online")}
-    className={`py-1.5 px-2 rounded-xl border text-[11px] flex items-center justify-center gap-1 transition-all cursor-pointer ${meetingFormat === "online" ? "bg-slate-200 text-slate-950 border-white font-bold" : "bg-slate-950/60 border-slate-700/80 text-white hover:border-slate-500"}`}
+    className={`py-1.5 px-2 rounded-lg border text-[11px] flex items-center justify-center gap-1 transition-all cursor-pointer ${meetingFormat === "online" ? "bg-slate-200 text-slate-950 border-white font-bold" : "bg-slate-950/60 border-slate-700/80 text-white hover:border-slate-500"}`}
   >
                       <Video className="w-3.5 h-3.5 shrink-0" />
                       <span>{t(lang, "contact.online")}</span>
@@ -239,7 +239,7 @@ const ContactView = ({ lang, onOpenProposalModal }) => {
                     <button
     type="button"
     onClick={() => setMeetingFormat("office")}
-    className={`py-1.5 px-2 rounded-xl border text-[11px] flex items-center justify-center gap-1 transition-all cursor-pointer ${meetingFormat === "office" ? "bg-slate-200 text-slate-950 border-white font-bold" : "bg-slate-950/60 border-slate-700/80 text-white hover:border-slate-500"}`}
+    className={`py-1.5 px-2 rounded-lg border text-[11px] flex items-center justify-center gap-1 transition-all cursor-pointer ${meetingFormat === "office" ? "bg-slate-200 text-slate-950 border-white font-bold" : "bg-slate-950/60 border-slate-700/80 text-white hover:border-slate-500"}`}
   >
                       <Building2 className="w-3.5 h-3.5 shrink-0" />
                       <span>{t(lang, "contact.office")}</span>
@@ -256,7 +256,7 @@ const ContactView = ({ lang, onOpenProposalModal }) => {
     value={bookingGuest.name}
     onChange={(e) => setBookingGuest({ ...bookingGuest, name: e.target.value })}
     placeholder={t(lang, "contact.your_full_name")}
-    className="w-full py-2 px-3 rounded-xl bg-slate-950 text-white border border-slate-700 focus:border-slate-300 focus:outline-none"
+    className="w-full py-2 px-3 rounded-lg bg-slate-950 text-white border border-slate-700 focus:border-slate-300 focus:outline-none"
   />
                 <input
     required
@@ -264,13 +264,13 @@ const ContactView = ({ lang, onOpenProposalModal }) => {
     value={bookingGuest.contact}
     onChange={(e) => setBookingGuest({ ...bookingGuest, contact: e.target.value })}
     placeholder={t(lang, "contact.email_or_phone_number")}
-    className="w-full py-2 px-3 rounded-xl bg-slate-950 text-white border border-slate-700 focus:border-slate-300 focus:outline-none"
+    className="w-full py-2 px-3 rounded-lg bg-slate-950 text-white border border-slate-700 focus:border-slate-300 focus:outline-none"
   />
               </div>
 
               <button
     type="submit"
-    className="w-full py-2.5 rounded-xl bg-slate-200 hover:bg-white text-slate-950 font-bold flex items-center justify-center gap-2 cursor-pointer shadow-[0_0_15px_rgba(255,255,255,0.25)] transition-all"
+    className="w-full py-2.5 rounded-lg bg-slate-200 hover:bg-white text-slate-950 font-bold flex items-center justify-center gap-2 cursor-pointer shadow-[0_0_15px_rgba(255,255,255,0.25)] transition-all"
   >
                 <Calendar className="w-4 h-4 text-slate-950" />
                 <span>
@@ -283,7 +283,7 @@ const ContactView = ({ lang, onOpenProposalModal }) => {
 
 
       <div className="w-full max-w-3xl mx-auto">
-        <div className="glass-panel p-5 sm:p-6 rounded-xl border border-slate-600/30 space-y-4">
+        <div className="glass-panel p-5 sm:p-6 rounded-lg border border-slate-600/30 space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-slate-700/70">
             <h3 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
               <PhoneCall className="w-4 h-4 text-slate-300 shrink-0" />
@@ -295,8 +295,8 @@ const ContactView = ({ lang, onOpenProposalModal }) => {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-sans">
-            <div className="flex items-start gap-3 p-4 rounded-xl bg-slate-950/60 border border-slate-700/80 hover:border-slate-500 transition-colors">
-              <div className="p-2.5 rounded-xl bg-slate-600/20 text-slate-200 border border-slate-600/40 shrink-0">
+            <div className="flex items-start gap-3 p-4 rounded-lg bg-slate-950/60 border border-slate-700/80 hover:border-slate-500 transition-colors">
+              <div className="p-2.5 rounded-lg bg-slate-600/20 text-slate-200 border border-slate-600/40 shrink-0">
                 <MapPin className="w-4 h-4" />
               </div>
               <div className="min-w-0">
@@ -309,8 +309,8 @@ const ContactView = ({ lang, onOpenProposalModal }) => {
               </div>
             </div>
 
-            <div className="flex items-start gap-3 p-4 rounded-xl bg-slate-950/60 border border-slate-700/80 hover:border-slate-500 transition-colors">
-              <div className="p-2.5 rounded-xl bg-slate-600/20 text-slate-200 border border-slate-600/40 shrink-0">
+            <div className="flex items-start gap-3 p-4 rounded-lg bg-slate-950/60 border border-slate-700/80 hover:border-slate-500 transition-colors">
+              <div className="p-2.5 rounded-lg bg-slate-600/20 text-slate-200 border border-slate-600/40 shrink-0">
                 <PhoneCall className="w-4 h-4" />
               </div>
               <div className="min-w-0">
@@ -323,8 +323,8 @@ const ContactView = ({ lang, onOpenProposalModal }) => {
               </div>
             </div>
 
-            <div className="flex items-start gap-3 p-4 rounded-xl bg-slate-950/60 border border-slate-700/80 hover:border-slate-500 transition-colors">
-              <div className="p-2.5 rounded-xl bg-slate-600/20 text-slate-200 border border-slate-600/40 shrink-0">
+            <div className="flex items-start gap-3 p-4 rounded-lg bg-slate-950/60 border border-slate-700/80 hover:border-slate-500 transition-colors">
+              <div className="p-2.5 rounded-lg bg-slate-600/20 text-slate-200 border border-slate-600/40 shrink-0">
                 <Mail className="w-4 h-4" />
               </div>
               <div className="min-w-0">
@@ -337,8 +337,8 @@ const ContactView = ({ lang, onOpenProposalModal }) => {
               </div>
             </div>
 
-            <div className="flex items-start gap-3 p-4 rounded-xl bg-slate-950/60 border border-slate-700/80 hover:border-slate-500 transition-colors">
-              <div className="p-2.5 rounded-xl bg-slate-600/20 text-slate-200 border border-slate-600/40 shrink-0">
+            <div className="flex items-start gap-3 p-4 rounded-lg bg-slate-950/60 border border-slate-700/80 hover:border-slate-500 transition-colors">
+              <div className="p-2.5 rounded-lg bg-slate-600/20 text-slate-200 border border-slate-600/40 shrink-0">
                 <Clock className="w-4 h-4" />
               </div>
               <div className="min-w-0">
@@ -355,7 +355,7 @@ const ContactView = ({ lang, onOpenProposalModal }) => {
           <div className="pt-1">
             <button
     onClick={onOpenProposalModal}
-    className="w-full py-2.5 rounded-xl bg-slate-200 hover:bg-white text-slate-950 font-bold text-xs flex items-center justify-center gap-2 cursor-pointer shadow-[0_0_15px_rgba(255,255,255,0.25)] transition-all"
+    className="w-full py-2.5 rounded-lg bg-slate-200 hover:bg-white text-slate-950 font-bold text-xs flex items-center justify-center gap-2 cursor-pointer shadow-[0_0_15px_rgba(255,255,255,0.25)] transition-all"
   >
               <Send className="w-4 h-4 text-slate-950" />
               <span>{t(lang, "contact.request_project_proposal")}</span>
@@ -366,7 +366,7 @@ const ContactView = ({ lang, onOpenProposalModal }) => {
 
 
       <div className="w-full max-w-2xl mx-auto">
-        <div className="glass-panel p-5 sm:p-6 rounded-xl border border-slate-600/30">
+        <div className="glass-panel p-5 sm:p-6 rounded-lg border border-slate-600/30">
           <div className="flex items-center justify-between pb-3 mb-3.5 border-b border-slate-700/70">
             <h3 className="text-base font-bold text-white flex items-center gap-2">
               <Send className="w-4 h-4 text-slate-300 shrink-0" />
@@ -388,7 +388,7 @@ const ContactView = ({ lang, onOpenProposalModal }) => {
       setMsgSent(false);
       setFormData({ name: "", email: "", subject: "", message: "" });
     }}
-    className="mt-2 py-2 px-4 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 hover:text-white text-xs font-semibold cursor-pointer"
+    className="mt-2 py-2 px-4 rounded-lg bg-slate-900 border border-slate-700 text-slate-200 hover:text-white text-xs font-semibold cursor-pointer"
   >
                 {t(lang, "contact.send_another_message")}
               </button>
@@ -402,7 +402,7 @@ const ContactView = ({ lang, onOpenProposalModal }) => {
     value={formData.name}
     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
     placeholder={t(lang, "contact.full_name")}
-    className="w-full py-2 px-3 rounded-xl bg-slate-950 text-white border border-slate-700 focus:border-slate-300 focus:outline-none"
+    className="w-full py-2 px-3 rounded-lg bg-slate-950 text-white border border-slate-700 focus:border-slate-300 focus:outline-none"
   />
                 </div>
 
@@ -414,7 +414,7 @@ const ContactView = ({ lang, onOpenProposalModal }) => {
     value={formData.email}
     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
     placeholder="email@example.com"
-    className="w-full py-2 px-3 rounded-xl bg-slate-950 text-white border border-slate-700 focus:border-slate-300 focus:outline-none"
+    className="w-full py-2 px-3 rounded-lg bg-slate-950 text-white border border-slate-700 focus:border-slate-300 focus:outline-none"
   />
                 </div>
               </div>
@@ -427,7 +427,7 @@ const ContactView = ({ lang, onOpenProposalModal }) => {
     value={formData.subject}
     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
     placeholder={t(lang, "contact.subject_2")}
-    className="w-full py-2 px-3 rounded-xl bg-slate-950 text-white border border-slate-700 focus:border-slate-300 focus:outline-none"
+    className="w-full py-2 px-3 rounded-lg bg-slate-950 text-white border border-slate-700 focus:border-slate-300 focus:outline-none"
   />
               </div>
 
@@ -439,13 +439,13 @@ const ContactView = ({ lang, onOpenProposalModal }) => {
     value={formData.message}
     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
     placeholder={t(lang, "contact.write_your_message")}
-    className="w-full py-2 px-3 rounded-xl bg-slate-950 text-white border border-slate-700 focus:border-slate-300 focus:outline-none resize-none"
+    className="w-full py-2 px-3 rounded-lg bg-slate-950 text-white border border-slate-700 focus:border-slate-300 focus:outline-none resize-none"
   />
               </div>
 
               <button
     type="submit"
-    className="w-full py-2.5 rounded-xl bg-slate-200 hover:bg-white text-slate-950 font-bold flex items-center justify-center gap-2 cursor-pointer shadow-[0_0_15px_rgba(255,255,255,0.25)] transition-all"
+    className="w-full py-2.5 rounded-lg bg-slate-200 hover:bg-white text-slate-950 font-bold flex items-center justify-center gap-2 cursor-pointer shadow-[0_0_15px_rgba(255,255,255,0.25)] transition-all"
   >
                 <Send className="w-4 h-4 text-slate-950" />
                 <span>{t(lang, "contact.send_message")}</span>

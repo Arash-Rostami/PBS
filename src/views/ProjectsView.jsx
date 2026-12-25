@@ -18,8 +18,8 @@ const ProjectsView = ({ lang, onOpenProposalModal }) => {
       
 
       <div className="w-full space-y-6">
-        <div className="glass-panel p-6 sm:p-8 rounded-xl border border-slate-600/30 space-y-3 w-full">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-600/15 text-slate-200 text-xs font-mono border border-slate-300/30">
+        <div className="glass-panel p-6 sm:p-8 rounded-lg border border-slate-600/30 space-y-3 w-full">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-slate-600/15 text-slate-200 text-xs font-mono border border-slate-300/30">
             <FolderCheck className="w-4 h-4 text-slate-300" />
             <span>{t(lang, "projects.persol_business_portfolio")}</span>
           </div>
@@ -35,7 +35,7 @@ const ProjectsView = ({ lang, onOpenProposalModal }) => {
           <div className="pt-2 flex flex-wrap gap-2">
             <button
     onClick={onOpenProposalModal}
-    className="py-2.5 px-5 rounded-xl bg-slate-200 hover:bg-white text-slate-950 font-bold text-xs flex items-center gap-2 shadow-[0_0_15px_rgba(255,255,255,0.3)] cursor-pointer"
+    className="py-2.5 px-5 rounded-lg bg-slate-200 hover:bg-white text-slate-950 font-bold text-xs flex items-center gap-2 shadow-[0_0_15px_rgba(255,255,255,0.3)] cursor-pointer"
   >
               <Send className="w-3.5 h-3.5 text-slate-950" />
               <span>{t(lang, "projects.request_new_project_deployment")}</span>
@@ -53,7 +53,7 @@ const ProjectsView = ({ lang, onOpenProposalModal }) => {
           {["all", "Power BI", "Gemini AI", "React", "BPM"].map((tag) => <button
     key={tag}
     onClick={() => setFilterTag(tag)}
-    className={`px-3 py-1 rounded-xl transition-all cursor-pointer ${filterTag === tag ? "bg-slate-200 text-slate-950 font-bold shadow-[0_0_10px_rgba(255,255,255,0.4)]" : "bg-slate-900 border border-slate-800 text-slate-400 hover:text-white"}`}
+    className={`px-3 py-1 rounded-lg transition-all cursor-pointer ${filterTag === tag ? "bg-slate-200 text-slate-950 font-bold shadow-[0_0_10px_rgba(255,255,255,0.4)]" : "bg-slate-900 border border-slate-800 text-slate-400 hover:text-white"}`}
   >
               {tag === "all" ? t(lang, "projects.all_projects"): tag}
             </button>)}
@@ -64,7 +64,7 @@ const ProjectsView = ({ lang, onOpenProposalModal }) => {
       {projectChunks.map((chunk, chunkIdx) => <div key={chunkIdx} className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
           {chunk.map((proj) => <div
     key={proj.id}
-    className="glass-panel p-6 rounded-xl border border-slate-600/25 hover:border-slate-300/50 transition-all flex flex-col justify-between space-y-4 group"
+    className="glass-panel p-6 rounded-lg border border-slate-600/25 hover:border-slate-300/50 transition-all flex flex-col justify-between space-y-4 group"
   >
               <div className="space-y-3">
                 <div className="flex items-center justify-between text-xs font-mono">

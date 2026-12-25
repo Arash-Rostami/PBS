@@ -17,7 +17,7 @@ import { BACKGROUND_PATTERNS } from "../data/backgroundPatterns";
 const PatternPreviewGlyph = ({ id }) => {
   return <svg
     viewBox="0 0 24 24"
-    className="w-5 h-5 rounded-md border border-slate-500/30 shrink-0 p-0.5"
+    className="w-5 h-5 rounded-lg border border-slate-500/30 shrink-0 p-0.5"
     aria-hidden="true"
   >
       {id === "matrix-grid" && <g stroke="currentColor" strokeWidth="1" opacity="0.85">
@@ -122,7 +122,7 @@ const Header = ({
               <button
     type="button"
     onClick={() => setDeviceMode("mobile")}
-    className={`h-full min-w-[54px] px-2 rounded-md flex items-center justify-center gap-1 transition-all cursor-pointer ${deviceMode === "mobile" ? theme === "light" ? "bg-slate-300 text-slate-900 font-bold border border-slate-400" : "bg-slate-700 text-white border border-slate-500 font-bold" : theme === "light" ? "text-slate-600 hover:text-slate-900" : "text-slate-400 hover:text-white"}`}
+    className={`h-full min-w-[54px] px-2 rounded-lg flex items-center justify-center gap-1 transition-all cursor-pointer ${deviceMode === "mobile" ? theme === "light" ? "bg-slate-300 text-slate-900 font-bold border border-slate-400" : "bg-slate-700 text-white border border-slate-500 font-bold" : theme === "light" ? "text-slate-600 hover:text-slate-900" : "text-slate-400 hover:text-white"}`}
     title={t(lang, "header.mobile_screen_app_frame")}
   >
                 <Smartphone className="w-3.5 h-3.5 shrink-0" />
@@ -132,7 +132,7 @@ const Header = ({
               <button
     type="button"
     onClick={() => setDeviceMode("expanded")}
-    className={`h-full min-w-[56px] px-2 rounded-md flex items-center justify-center gap-1 transition-all cursor-pointer ${deviceMode === "expanded" ? theme === "light" ? "bg-slate-300 text-slate-900 font-bold border border-slate-400" : "bg-slate-700 text-white border border-slate-500 font-bold" : theme === "light" ? "text-slate-600 hover:text-slate-900" : "text-slate-400 hover:text-white"}`}
+    className={`h-full min-w-[56px] px-2 rounded-lg flex items-center justify-center gap-1 transition-all cursor-pointer ${deviceMode === "expanded" ? theme === "light" ? "bg-slate-300 text-slate-900 font-bold border border-slate-400" : "bg-slate-700 text-white border border-slate-500 font-bold" : theme === "light" ? "text-slate-600 hover:text-slate-900" : "text-slate-400 hover:text-white"}`}
     title={t(lang, "header.expanded_dashboard_view")}
   >
                 <Monitor className="w-3.5 h-3.5 shrink-0" />
@@ -186,7 +186,7 @@ const Header = ({
               </button>
 
               {isThemeMenuOpen && <div
-    className={`absolute top-full mt-2 w-56 rounded-xl border p-2 z-50 backdrop-blur-xl shadow-2xl os-packet-in ${pickLang(lang, "left-0", "right-0")} ${theme === "light" ? "bg-white/95 border-slate-300 text-slate-900" : "bg-slate-950/95 border-slate-700 text-slate-100"}`}
+    className={`absolute top-full mt-2 w-56 rounded-lg border p-2 z-50 backdrop-blur-xl shadow-2xl os-packet-in ${pickLang(lang, "left-0", "right-0")} ${theme === "light" ? "bg-white/95 border-slate-300 text-slate-900" : "bg-slate-950/95 border-slate-700 text-slate-100"}`}
   >
                   <div className={`px-2 py-1.5 mb-1 border-b text-[10px] font-mono uppercase tracking-wider flex items-center justify-between ${theme === "light" ? "border-slate-200 text-slate-500" : "border-slate-800 text-slate-400"}`}>
                     <span>{t(lang, "header.system_color_palette")}</span>
@@ -203,7 +203,7 @@ const Header = ({
         setColorTheme(option.id);
         setIsThemeMenuOpen(false);
       }}
-      className={`w-full px-2.5 py-2 rounded-xl text-xs flex items-center justify-between gap-2 transition-all cursor-pointer ${isSelected ? theme === "light" ? "bg-slate-100 font-bold border border-slate-300" : "bg-slate-800/80 font-bold border border-slate-600" : theme === "light" ? "hover:bg-slate-100 border border-transparent" : "hover:bg-slate-900 border border-transparent"}`}
+      className={`w-full px-2.5 py-2 rounded-lg text-xs flex items-center justify-between gap-2 transition-all cursor-pointer ${isSelected ? theme === "light" ? "bg-slate-100 font-bold border border-slate-300" : "bg-slate-800/80 font-bold border border-slate-600" : theme === "light" ? "hover:bg-slate-100 border border-transparent" : "hover:bg-slate-900 border border-transparent"}`}
     >
                           <div className="flex items-center gap-2.5">
                             <span
@@ -241,7 +241,7 @@ const Header = ({
               </button>
 
               {isBgMenuOpen && <div
-    className={`absolute top-full mt-2 w-64 rounded-xl border p-2 z-50 backdrop-blur-xl shadow-2xl os-packet-in ${pickLang(lang, "left-0", "right-0")} ${theme === "light" ? "bg-white/95 border-slate-300 text-slate-900" : "bg-slate-950/95 border-slate-700 text-slate-100"}`}
+    className={`absolute top-full mt-2 w-64 rounded-lg border p-2 z-50 backdrop-blur-xl shadow-2xl os-packet-in ${pickLang(lang, "left-0", "right-0")} ${theme === "light" ? "bg-white/95 border-slate-300 text-slate-900" : "bg-slate-950/95 border-slate-700 text-slate-100"}`}
   >
                   <div className={`px-2 py-1.5 mb-1 border-b text-[10px] font-mono uppercase tracking-wider flex items-center justify-between ${theme === "light" ? "border-slate-200 text-slate-500" : "border-slate-800 text-slate-400"}`}>
                     <span>{t(lang, "header.system_canvas_pattern")}</span>
@@ -258,7 +258,7 @@ const Header = ({
         setBgPattern(item.id);
         setIsBgMenuOpen(false);
       }}
-      className={`w-full px-2.5 py-2 rounded-xl text-xs flex items-center justify-between gap-2 text-start transition-all cursor-pointer ${isSelected ? theme === "light" ? "bg-slate-100 font-bold border border-slate-300" : "bg-slate-800/80 font-bold border border-slate-600" : theme === "light" ? "hover:bg-slate-100 border border-transparent" : "hover:bg-slate-900 border border-transparent"}`}
+      className={`w-full px-2.5 py-2 rounded-lg text-xs flex items-center justify-between gap-2 text-start transition-all cursor-pointer ${isSelected ? theme === "light" ? "bg-slate-100 font-bold border border-slate-300" : "bg-slate-800/80 font-bold border border-slate-600" : theme === "light" ? "hover:bg-slate-100 border border-transparent" : "hover:bg-slate-900 border border-transparent"}`}
     >
                           <div className="flex items-center gap-2.5 min-w-0">
                             <PatternPreviewGlyph id={item.id} />

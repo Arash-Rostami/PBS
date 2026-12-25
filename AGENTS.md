@@ -30,7 +30,7 @@ PBS is the customer-facing web experience of **Persol Business Solutions** (pers
 |---|---|
 | Framework | Next.js 16 (App Router, Turbopack) |
 | UI | React 19, Tailwind CSS 4, lucide-react, Motion, Recharts |
-| AI | Google Gemini via `@google/genai` (server-side only) |
+| AI | OpenAI-compatible endpoint from `.env.local` (server-side only) |
 | Language | Plain JS (`.js` / `.jsx`) — no TypeScript anywhere |
 
 ## Map — where things live
@@ -41,7 +41,7 @@ src/
 │   ├── layout.js             # Root layout: lang=fa dir=rtl, fonts, metadata
 │   ├── page.js               # Mounts the SPA (<App />)
 │   └── api/                  # Backend — one folder per endpoint
-│       ├── chat/route.js         # POST  Gemini chat (falls back to knowledge base)
+│       ├── chat/route.js         # POST  AI chat (falls back to knowledge base)
 │       ├── proposal/route.js     # POST  Proposal request
 │       ├── catalog/route.js      # POST  Catalog download
 │       └── system-info/route.js  # GET   Server telemetry
@@ -54,7 +54,7 @@ src/
 ├── lang/                     # All fa/en text (fa.json, en.json)
 ├── lib/                      # Shared helpers: lang (t, digits), option
 ├── services/                 # Server-side logic used by app/api routes
-│   ├── ChatService.js        # Gemini call + Persian fallback answers
+│   ├── ChatService.js        # AI call + Persian fallback answers
 │   ├── RequestService.js     # JSON body parsing and size limit for POST routes
 │   └── TelemetryService.js   # OS metrics + cached geo lookup
 └── styles/globals.css        # Global styles + theme variables ([data-color-theme], light/dark)
@@ -96,6 +96,8 @@ npm run clean    # rm -rf .next
 
 ```
 GEMINI_API_KEY="..."   # without it, /api/chat answers from the local knowledge base
+GEMINI_MODEL="..."     # all three are needed, no built-in defaults
+GEMINI_BASE_URL="..."  # OpenAI-compatible endpoint, e.g. .../v1
 ```
 
 ## Verification before you report done

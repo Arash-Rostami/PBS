@@ -6,8 +6,8 @@ const AboutView = ({ lang, onOpenProposalModal }) => {
   return <SlideCarousel>
       
 
-      <div className="glass-panel p-6 sm:p-10 rounded-xl border border-slate-600/30 space-y-4">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-600/15 text-slate-200 text-xs font-mono border border-slate-300/30">
+      <div className="glass-panel p-6 sm:p-10 rounded-lg border border-slate-600/30 space-y-4">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-slate-600/15 text-slate-200 text-xs font-mono border border-slate-300/30">
           <Info className="w-4 h-4 text-slate-300" />
           <span>{t(lang, "about.chip")}</span>
         </div>
@@ -23,7 +23,7 @@ const AboutView = ({ lang, onOpenProposalModal }) => {
         <div className="pt-2">
           <button
     onClick={onOpenProposalModal}
-    className="py-2.5 px-5 rounded-xl bg-slate-200 hover:bg-white text-slate-950 font-bold text-xs flex items-center gap-2 shadow-[0_0_15px_rgba(255,255,255,0.3)] cursor-pointer"
+    className="py-2.5 px-5 rounded-lg bg-slate-200 hover:bg-white text-slate-950 font-bold text-xs flex items-center gap-2 shadow-[0_0_15px_rgba(255,255,255,0.3)] cursor-pointer"
   >
             <Send className="w-3.5 h-3.5 text-slate-950" />
             <span>{t(lang, "about.proposal")}</span>
@@ -38,7 +38,7 @@ const AboutView = ({ lang, onOpenProposalModal }) => {
         </h3>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {withText(lang, "content.values", CORE_VALUES).map((val) => <div key={val.id} className="glass-panel p-5 rounded-xl border border-slate-600/20 space-y-2">
+          {withText(lang, "content.values", CORE_VALUES).map((val) => <div key={val.id} className="glass-panel p-5 rounded-lg border border-slate-600/20 space-y-2">
               <h4 className="text-sm font-bold text-slate-200">
                 {val.title}
               </h4>

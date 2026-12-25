@@ -68,7 +68,7 @@ const DataCharts = ({ lang }) => {
   const secondaryChartColor = themeColors.secondaryHex;
   const labels = t(lang, "charts.periods")[timeframe];
   const currentData = labels ? MOCK_TIME_DATA[timeframe].map((point, i) => ({ time: labels[i], ...point })) : MOCK_TIME_DATA[timeframe];
-  return <div className="glass-panel p-5 rounded-xl border border-slate-600/25 relative overflow-hidden">
+  return <div className="glass-panel p-5 rounded-lg border border-slate-600/25 relative overflow-hidden">
 
       <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-5 pb-4 border-b border-slate-600/20">
         <div>
@@ -89,7 +89,7 @@ const DataCharts = ({ lang }) => {
 
         <div className="flex flex-wrap items-center gap-2">
 
-          <div className="flex items-center p-1 rounded-xl bg-slate-900/90 border border-slate-800 text-xs">
+          <div className="flex items-center p-1 rounded-lg bg-slate-900/90 border border-slate-800 text-xs">
             {["today", "7d", "30d", "1y"].map((tf) => <button
     key={tf}
     onClick={() => setTimeframe(tf)}
@@ -103,7 +103,7 @@ const DataCharts = ({ lang }) => {
           </div>
 
 
-          <div className="flex items-center p-1 rounded-xl bg-slate-900/90 border border-slate-800">
+          <div className="flex items-center p-1 rounded-lg bg-slate-900/90 border border-slate-800">
             <button
     onClick={() => setChartType("area")}
     className={`p-1.5 rounded-lg transition-all cursor-pointer ${chartType === "area" ? "bg-slate-600/20 text-slate-200 border border-slate-600/40" : "text-slate-400"}`}
@@ -126,7 +126,7 @@ const DataCharts = ({ lang }) => {
       <div className="flex items-center gap-4 text-xs mb-4 font-mono">
         <button
     onClick={() => setShowBiSeries(!showBiSeries)}
-    className={`flex items-center gap-2 px-3 py-1.5 rounded-xl border transition-all cursor-pointer ${showBiSeries ? "bg-slate-600/10 border-slate-300 text-slate-200" : "bg-slate-900 border-slate-800 text-slate-500"}`}
+    className={`flex items-center gap-2 px-3 py-1.5 rounded-lg border transition-all cursor-pointer ${showBiSeries ? "bg-slate-600/10 border-slate-300 text-slate-200" : "bg-slate-900 border-slate-800 text-slate-500"}`}
   >
           <span className="w-2.5 h-2.5 rounded-full bg-slate-300 shadow-[0_0_8px_rgba(255,255,255,0.8)]" />
           {t(lang, "charts.enterprise_bi_queries")}
@@ -134,7 +134,7 @@ const DataCharts = ({ lang }) => {
 
         <button
     onClick={() => setShowAiSeries(!showAiSeries)}
-    className={`flex items-center gap-2 px-3 py-1.5 rounded-xl border transition-all cursor-pointer ${showAiSeries ? "bg-slate-600/10 border-slate-300 text-slate-200" : "bg-slate-900 border-slate-800 text-slate-500"}`}
+    className={`flex items-center gap-2 px-3 py-1.5 rounded-lg border transition-all cursor-pointer ${showAiSeries ? "bg-slate-600/10 border-slate-300 text-slate-200" : "bg-slate-900 border-slate-800 text-slate-500"}`}
   >
           <span
     className="w-2.5 h-2.5 rounded-full"

@@ -17,7 +17,7 @@ const AiInteractionRing = ({
   }, []);
   return <div
     onClick={onRingClick}
-    className="relative flex flex-col items-center justify-center p-3.5 sm:p-4 rounded-xl glass-panel border border-slate-700 overflow-hidden cursor-pointer group transition-all duration-500 hover:border-slate-300/50 hover:shadow-[0_0_30px_rgba(255,255,255,0.15)]"
+    className="relative flex flex-col items-center justify-center p-3.5 sm:p-4 rounded-lg glass-panel border border-slate-700 overflow-hidden cursor-pointer group transition-all duration-500 hover:border-slate-300/50 hover:shadow-[0_0_30px_rgba(255,255,255,0.15)]"
   >
 
       <div className="absolute w-52 h-52 bg-slate-600/10 rounded-full blur-3xl group-hover:bg-slate-600/20 transition-all pointer-events-none" />
@@ -52,20 +52,20 @@ const AiInteractionRing = ({
         </div>
 
 
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1.5 px-1.5 py-0.5 rounded-full bg-slate-900 border border-slate-600/50 text-slate-200 text-[9px] font-mono shadow-[0_0_10px_rgba(255,255,255,0.3)]">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1.5 px-1.5 py-0.5 rounded-lg bg-slate-900 border border-slate-600/50 text-slate-200 text-[9px] font-mono shadow-[0_0_10px_rgba(255,255,255,0.3)]">
           99.8% ACC
         </div>
-        <div className="absolute bottom-1 right-0 px-1.5 py-0.5 rounded-full bg-slate-900 border border-slate-600/50 text-slate-200 text-[9px] font-mono shadow-[0_0_10px_rgba(255,255,255,0.3)]">
+        <div className="absolute bottom-1 right-0 px-1.5 py-0.5 rounded-lg bg-slate-900 border border-slate-600/50 text-slate-200 text-[9px] font-mono shadow-[0_0_10px_rgba(255,255,255,0.3)]">
           {throughput} MB/s
         </div>
-        <div className="absolute bottom-1 left-0 px-1.5 py-0.5 rounded-full bg-slate-900 border border-slate-600/50 text-slate-200 text-[9px] font-mono shadow-[0_0_10px_rgba(255,255,255,0.3)]">
+        <div className="absolute bottom-1 left-0 px-1.5 py-0.5 rounded-lg bg-slate-900 border border-slate-600/50 text-slate-200 text-[9px] font-mono shadow-[0_0_10px_rgba(255,255,255,0.3)]">
           {agentLoad}% LOAD
         </div>
       </div>
 
 
       <div className="w-full mt-2 grid grid-cols-2 gap-2 text-center pt-2 border-t border-slate-800 font-mono text-[11px]">
-        <div className="bg-slate-900/60 p-1.5 sm:p-2 rounded-xl border border-slate-800">
+        <div className="bg-slate-900/60 p-1.5 sm:p-2 rounded-lg border border-slate-800">
           <span className="text-[10px] text-slate-400 block font-sans">
             {t(lang, "ring.inference_speed")}
           </span>
@@ -75,7 +75,7 @@ const AiInteractionRing = ({
           </span>
         </div>
 
-        <div className="bg-slate-900/60 p-1.5 sm:p-2 rounded-xl border border-slate-800">
+        <div className="bg-slate-900/60 p-1.5 sm:p-2 rounded-lg border border-slate-800">
           <span className="text-[10px] text-slate-400 block font-sans">
             {t(lang, "ring.active_agents")}
           </span>

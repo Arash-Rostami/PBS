@@ -101,7 +101,7 @@ const SlideCarousel = ({ children, theme }) => {
     disabled={safeIndex === 0}
     aria-label="Previous slide (ArrowUp)"
     title="Previous (↑)"
-    className={`relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center transition-all duration-200 cursor-pointer group ${safeIndex === 0 ? "opacity-30 cursor-not-allowed animate-none" : "hover:scale-105 animate-pulse"} ${theme === "light" ? "bg-white/80 hover:bg-slate-200 border border-slate-300 text-slate-700 hover:text-slate-950 shadow-sm" : "bg-slate-200 hover:bg-white text-slate-950 font-bold border border-white shadow-[0_0_15px_rgba(255,255,255,0.3)]"}`}
+    className={`relative w-10 h-10 sm:w-11 sm:h-11 rounded-lg flex items-center justify-center transition-all duration-200 cursor-pointer group ${safeIndex === 0 ? "opacity-30 cursor-not-allowed animate-none" : "hover:scale-105 animate-pulse"} ${theme === "light" ? "bg-white/80 hover:bg-slate-200 border border-slate-300 text-slate-700 hover:text-slate-950 shadow-sm" : "bg-slate-200 hover:bg-white text-slate-950 font-bold border border-white shadow-[0_0_15px_rgba(255,255,255,0.3)]"}`}
   >
             <ChevronUp className={`w-5 h-5 transition-transform ${safeIndex !== 0 ? "group-hover:-translate-y-1" : ""}`} />
           </button>
@@ -119,7 +119,7 @@ const SlideCarousel = ({ children, theme }) => {
     disabled={safeIndex === slides.length - 1}
     aria-label="Next slide (ArrowDown)"
     title="Next (↓)"
-    className={`relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center transition-all duration-200 cursor-pointer group animate-pulse ${safeIndex === slides.length - 1 ? "opacity-30 cursor-not-allowed animate-none" : "hover:scale-105"} ${theme === "light" ? "bg-white/80 hover:bg-slate-200 border border-slate-300 text-slate-700 hover:text-slate-950 shadow-sm" : "bg-slate-200 hover:bg-white text-slate-950 font-bold border border-white shadow-[0_0_15px_rgba(255,255,255,0.3)]"}`}
+    className={`relative w-10 h-10 sm:w-11 sm:h-11 rounded-lg flex items-center justify-center transition-all duration-200 cursor-pointer group animate-pulse ${safeIndex === slides.length - 1 ? "opacity-30 cursor-not-allowed animate-none" : "hover:scale-105"} ${theme === "light" ? "bg-white/80 hover:bg-slate-200 border border-slate-300 text-slate-700 hover:text-slate-950 shadow-sm" : "bg-slate-200 hover:bg-white text-slate-950 font-bold border border-white shadow-[0_0_15px_rgba(255,255,255,0.3)]"}`}
   >
             <ChevronDown className={`w-5 h-5 transition-transform ${safeIndex !== slides.length - 1 ? "group-hover:translate-y-1" : ""}`} />
           </button>

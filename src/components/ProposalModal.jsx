@@ -42,11 +42,11 @@ const ProposalModal = ({ isOpen, onClose, lang }) => {
     <ModalFrame
       isOpen={isOpen}
       onClose={onClose}
-      panelClassName="w-full max-w-xl glass-panel p-6 rounded-xl border border-slate-600/40 shadow-[0_0_50px_rgba(255,255,255,0.25)] relative overflow-hidden"
+      panelClassName="w-full max-w-xl glass-panel p-6 rounded-lg border border-slate-600/40 shadow-[0_0_50px_rgba(255,255,255,0.25)] relative overflow-hidden"
     >
         <div className="flex items-center justify-between pb-4 border-b border-slate-600/20 mb-5">
           <div className="flex items-center gap-2">
-            <div className="p-2 rounded-xl bg-slate-600/20 text-slate-200 border border-slate-600/40">
+            <div className="p-2 rounded-lg bg-slate-600/20 text-slate-200 border border-slate-600/40">
               <FileText className="w-5 h-5 text-slate-300" />
             </div>
             <div>
@@ -61,7 +61,7 @@ const ProposalModal = ({ isOpen, onClose, lang }) => {
 
           <button
     onClick={onClose}
-    className="p-1.5 rounded-xl bg-slate-800 text-slate-300 hover:text-white border border-slate-700 cursor-pointer"
+    className="p-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white border border-slate-700 cursor-pointer"
   >
             <X className="w-5 h-5" />
           </button>
@@ -80,14 +80,14 @@ const ProposalModal = ({ isOpen, onClose, lang }) => {
               {t(lang, "proposal.success_body")}
             </p>
 
-            <div className="inline-block p-3 rounded-xl bg-slate-900 border border-slate-600/30 text-xs font-mono text-slate-200">
+            <div className="inline-block p-3 rounded-lg bg-slate-900 border border-slate-600/30 text-xs font-mono text-slate-200">
               {t(lang, "proposal.reference")} <span className="font-bold text-white">{requestId}</span>
             </div>
 
             <div className="pt-4">
               <button
     onClick={onClose}
-    className="py-2.5 px-6 rounded-xl bg-slate-200 text-slate-950 font-bold text-xs hover:bg-white cursor-pointer shadow-[0_0_15px_rgba(255,255,255,0.3)]"
+    className="py-2.5 px-6 rounded-lg bg-slate-200 text-slate-950 font-bold text-xs hover:bg-white cursor-pointer shadow-[0_0_15px_rgba(255,255,255,0.3)]"
   >
                 {t(lang, "proposal.close")}
               </button>
@@ -103,7 +103,7 @@ const ProposalModal = ({ isOpen, onClose, lang }) => {
     value={formData.name}
     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
     placeholder={t(lang, "proposal.name_placeholder")}
-    className="w-full py-2.5 px-3 rounded-xl bg-slate-950 text-white border border-slate-800 focus:border-slate-300 focus:outline-none"
+    className="w-full py-2.5 px-3 rounded-lg bg-slate-950 text-white border border-slate-800 focus:border-slate-300 focus:outline-none"
   />
                   <User className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 </div>
@@ -118,7 +118,7 @@ const ProposalModal = ({ isOpen, onClose, lang }) => {
     value={formData.company}
     onChange={(e) => setFormData({ ...formData, company: e.target.value })}
     placeholder={t(lang, "proposal.company_placeholder")}
-    className="w-full py-2.5 px-3 rounded-xl bg-slate-950 text-white border border-slate-800 focus:border-slate-300 focus:outline-none"
+    className="w-full py-2.5 px-3 rounded-lg bg-slate-950 text-white border border-slate-800 focus:border-slate-300 focus:outline-none"
   />
                   <Building2 className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 </div>
@@ -135,7 +135,7 @@ const ProposalModal = ({ isOpen, onClose, lang }) => {
     value={formData.email}
     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
     placeholder="info@company.com"
-    className="w-full py-2.5 px-3 rounded-xl bg-slate-950 text-white border border-slate-800 focus:border-slate-300 focus:outline-none"
+    className="w-full py-2.5 px-3 rounded-lg bg-slate-950 text-white border border-slate-800 focus:border-slate-300 focus:outline-none"
   />
                   <Mail className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 </div>
@@ -150,7 +150,7 @@ const ProposalModal = ({ isOpen, onClose, lang }) => {
     value={formData.phone}
     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
     placeholder="09123456789"
-    className="w-full py-2.5 px-3 rounded-xl bg-slate-950 text-white border border-slate-800 focus:border-slate-300 focus:outline-none font-mono"
+    className="w-full py-2.5 px-3 rounded-lg bg-slate-950 text-white border border-slate-800 focus:border-slate-300 focus:outline-none font-mono"
   />
                   <Phone className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 </div>
@@ -162,7 +162,7 @@ const ProposalModal = ({ isOpen, onClose, lang }) => {
               <select
     value={formData.service}
     onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-    className="w-full py-2.5 px-3 rounded-xl bg-slate-950 text-white border border-slate-800 focus:border-slate-300 focus:outline-none"
+    className="w-full py-2.5 px-3 rounded-lg bg-slate-950 text-white border border-slate-800 focus:border-slate-300 focus:outline-none"
   >
                 <option value="ai-solutions">{t(lang, "proposal.service_ai")}</option>
                 <option value="bi-solutions">{t(lang, "proposal.service_bi")}</option>
@@ -178,7 +178,7 @@ const ProposalModal = ({ isOpen, onClose, lang }) => {
     value={formData.details}
     onChange={(e) => setFormData({ ...formData, details: e.target.value })}
     placeholder={t(lang, "proposal.details_placeholder")}
-    className="w-full py-2.5 px-3 rounded-xl bg-slate-950 text-white border border-slate-800 focus:border-slate-300 focus:outline-none"
+    className="w-full py-2.5 px-3 rounded-lg bg-slate-950 text-white border border-slate-800 focus:border-slate-300 focus:outline-none"
   />
             </div>
 
@@ -186,7 +186,7 @@ const ProposalModal = ({ isOpen, onClose, lang }) => {
             <button
     type="submit"
     disabled={loading}
-    className="w-full py-3 rounded-xl bg-slate-200 hover:bg-white text-slate-950 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer shadow-[0_0_15px_rgba(255,255,255,0.3)]"
+    className="w-full py-3 rounded-lg bg-slate-200 hover:bg-white text-slate-950 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer shadow-[0_0_15px_rgba(255,255,255,0.3)]"
   >
               <span>{loading ? t(lang, "proposal.submitting") : t(lang, "proposal.submit")}</span>
               <Send className="w-4 h-4 text-slate-950" />
