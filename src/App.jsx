@@ -63,6 +63,14 @@ function App({ initialView = "" }) {
   const [deviceMode, setDeviceMode] = useState("expanded");
   const [isSidebarDocked, setIsSidebarDocked] = useState(true);
   const [isSidebarHovered, setIsSidebarHovered] = useState(false);
+  const [lite, setLite] = useState(null);
+  const toggleLite = () => {
+    setLite(!lite);
+    try {
+      localStorage.setItem("persol_lite", lite ? "0" : "1");
+    } catch {
+    }
+  };
   useEffect(() => {
     try {
       const savedLang = localStorage.getItem("persol_lang");
@@ -73,7 +81,9 @@ function App({ initialView = "" }) {
       if (savedColor && COLOR_THEMES.some((item) => item.id === savedColor)) setColorTheme(savedColor);
       const savedBg = localStorage.getItem("persol_bg_pattern");
       if (savedBg && BACKGROUND_PATTERNS.some((item) => item.id === savedBg)) setBgPattern(savedBg);
+      setLite(localStorage.getItem("persol_lite") === "1");
     } catch {
+      setLite(false);
     }
   }, []);
   useEffect(() => {
@@ -293,6 +303,8 @@ function App({ initialView = "" }) {
         onOpenAiPortal={openAiPortal}
         onOpenProposalModal={openProposal}
         onSelectArticle={handleSelectArticle}
+        lite={lite}
+        onToggleLite={toggleLite}
       />}
       {currentTab === "ai-solutions" && <AiSolutionsView lang={lang} onOpenAiPortal={openAiPortal} onOpenProposalModal={openProposal} />}
       {currentTab === "bi-solutions" && <BiSolutionsView {...solutionProps} />}
@@ -319,6 +331,8 @@ function App({ initialView = "" }) {
       <Header
     currentTab={currentTab}
     setCurrentTab={handleTabChange}
+    lite={lite}
+    onToggleLite={toggleLite}
     lang={lang}
     setLang={setLang}
     theme={theme}

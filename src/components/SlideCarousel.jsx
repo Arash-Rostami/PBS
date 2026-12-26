@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback, useContext } from "react";
 import { ChevronUp, ChevronDown } from "lucide-react";
 import { isTypingTarget } from "../data/navigation";
-import { ENTER_MS, EXIT_MS, motionMs } from "../lib/ui";
+import { useSlideMotion } from "../hooks/useSlideMotion";
 import { t, toLocalizedDigits } from "../lib/lang";
 const DeviceModeContext = React.createContext("expanded");
 const LangContext = React.createContext("fa");
@@ -9,10 +9,7 @@ const SlideCarousel = ({ children, theme }) => {
   const deviceMode = useContext(DeviceModeContext);
   const lang = useContext(LangContext);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [animationClass, setAnimationClass] = useState("");
-  const [isAnimating, setIsAnimating] = useState(false);
-  const outTimerRef = useRef(null);
-  const inTimerRef = useRef(null);
+  const { motionClass, run } = useSlideMotion();
   const scrollRef = useRef(null);
   const slides = React.Children.toArray(children).filter(React.isValidElement);
   useEffect(() => {
@@ -20,34 +17,18 @@ const SlideCarousel = ({ children, theme }) => {
       setActiveIndex(0);
     }
   }, [slides.length, activeIndex]);
-  useEffect(() => {
-    return () => {
-      if (outTimerRef.current) window.clearTimeout(outTimerRef.current);
-      if (inTimerRef.current) window.clearTimeout(inTimerRef.current);
-    };
-  }, []);
   const safeIndex = Math.min(activeIndex, Math.max(0, slides.length - 1));
   const goToSlide = useCallback(
     (targetIdx) => {
-      if (isAnimating || targetIdx === safeIndex || targetIdx < 0 || targetIdx >= slides.length) {
+      if (motionClass || targetIdx === safeIndex || targetIdx < 0 || targetIdx >= slides.length) {
         return;
       }
-      const direction = targetIdx > safeIndex ? "up" : "down";
-      const styles = ["shutter", "chromatic"];
-      const style = styles[Math.floor(Math.random() * styles.length)];
-      setIsAnimating(true);
-      setAnimationClass(`slide-${style}-out-${direction}`);
-      outTimerRef.current = window.setTimeout(() => {
+      run(targetIdx > safeIndex ? "up" : "down", () => {
         setActiveIndex(targetIdx);
         if (scrollRef.current) scrollRef.current.scrollTop = 0;
-        setAnimationClass(`slide-${style}-in-${direction}`);
-        inTimerRef.current = window.setTimeout(() => {
-          setAnimationClass("");
-          setIsAnimating(false);
-        }, motionMs(ENTER_MS));
-      }, motionMs(EXIT_MS));
+      });
     },
-    [isAnimating, safeIndex, slides.length]
+    [motionClass, safeIndex, slides.length]
   );
   const nextSlide = useCallback(() => {
     if (safeIndex < slides.length - 1) {
@@ -92,7 +73,7 @@ const SlideCarousel = ({ children, theme }) => {
   }
   return <div className="relative w-full h-full min-h-0 flex overflow-hidden">
 
-      <div ref={scrollRef} className={`flex-1 min-w-0 h-full min-h-0 max-w-7xl mx-auto px-2 sm:px-8 lg:px-10 flex flex-col overflow-y-auto overflow-x-hidden py-3 ${animationClass}`}>
+      <div ref={scrollRef} className={`flex-1 min-w-0 h-full min-h-0 max-w-7xl mx-auto px-2 sm:px-8 lg:px-10 flex flex-col overflow-y-auto overflow-x-hidden py-3 ${motionClass}`}>
         {slides.map((slide, idx) => <div key={idx} aria-hidden={idx !== safeIndex} className={idx === safeIndex ? "w-full my-auto" : "slide-idle w-full h-0 shrink-0 overflow-hidden invisible"}>
             {slide}
           </div>)}

@@ -50,6 +50,19 @@ describe('catalogue buttons', () => {
   });
 });
 
+describe('lite view', () => {
+  it('shows videos by default, drops them on request and remembers the choice', () => {
+    localStorage.clear();
+    const { container, unmount } = render(<App initialView="home" />);
+    expect(container.querySelector('video').getAttribute('preload')).toBe('none');
+    fireEvent.click(container.querySelector('header button[aria-label="نسخه سبک"]'));
+    expect(container.querySelector('video')).toBeNull();
+    unmount();
+    expect(render(<App initialView="home" />).container.querySelector('video')).toBeNull();
+    localStorage.clear();
+  });
+});
+
 describe('slow connection', () => {
   it('ProposalModal stays busy and sends once while the server has not answered', async () => {
     const send = vi.fn(() => new Promise(() => {}));

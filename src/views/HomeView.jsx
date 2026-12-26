@@ -19,6 +19,7 @@ import {
 import { AiInteractionRing } from "../components/AiInteractionRing";
 import { BiometricSecurityBadge } from "../components/BiometricSecurityBadge";
 import { SmartPromptInput } from "../components/SmartPromptInput";
+import { HeroVideos } from "../components/HeroVideos";
 import { SlideCarousel } from "../components/SlideCarousel";
 import {
   PERSOL_METRICS,
@@ -32,7 +33,9 @@ const HomeView = ({
   setCurrentTab,
   onOpenAiPortal,
   onOpenProposalModal,
-  onSelectArticle
+  onSelectArticle,
+  lite,
+  onToggleLite
 }) => {
   const [typedSubtitle, setTypedSubtitle] = useState("");
   const [typedDesc, setTypedDesc] = useState("");
@@ -79,10 +82,10 @@ const HomeView = ({
 
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-48 bg-slate-300/10 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-5 lg:gap-7 items-center">
+        <div className={`grid grid-cols-1 md:grid-cols-12 gap-5 items-center ${lite ? "lg:gap-7" : "lg:gap-10"}`}>
           
 
-          <div className="md:col-span-7 space-y-3.5 sm:space-y-4">
+          <div className={`space-y-3.5 sm:space-y-4 ${lite ? "md:col-span-7" : "md:col-span-6 lg:col-span-5"}`}>
             
 
             <div className="hero-eyebrow-badge inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-slate-800/80 border border-slate-600 text-slate-200 text-[11px] font-mono">
@@ -91,7 +94,7 @@ const HomeView = ({
             </div>
 
 
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white leading-tight tracking-tight">
+            <h1 className={`${lite ? "" : "xl:text-5xl xl:leading-[1.25] "}text-2xl sm:text-3xl lg:text-4xl font-black text-white leading-tight tracking-tight`}>
               {t(lang, "home.hero_title")} <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-200 to-slate-400">{t(lang, "home.hero_highlight")}</span>
             </h1>
 
@@ -108,7 +111,7 @@ const HomeView = ({
             </p>
 
 
-            <div className="flex flex-wrap gap-1.5 text-[11px] font-mono pt-0.5">
+            <div className={`text-[11px] font-mono pt-0.5 ${lite ? "flex flex-wrap gap-1.5" : "grid grid-cols-2 gap-2 text-center [&>span]:py-2"}`}>
               <span className="px-2.5 py-1 rounded-lg bg-slate-900/80 text-slate-200 border border-slate-700">
                 {t(lang, "home.ai_solutions")}
               </span>
@@ -125,9 +128,12 @@ const HomeView = ({
           </div>
 
 
-          <div className="md:col-span-5 space-y-2.5">
-            <BiometricSecurityBadge lang={lang} />
-            <AiInteractionRing lang={lang} onRingClick={onOpenAiPortal} />
+          <div className={`space-y-2.5 ${lite ? "md:col-span-5" : "md:col-span-6 lg:col-span-7"}`}>
+            {lite ? <>
+              <BiometricSecurityBadge lang={lang} />
+              <AiInteractionRing lang={lang} onRingClick={onOpenAiPortal} />
+              <button type="button" onClick={onToggleLite} className="sm:hidden w-full px-2.5 py-1.5 rounded-lg border bg-slate-900/80 text-slate-200 border-slate-700 text-[11px] font-bold cursor-pointer">{t(lang, "videos.full")}</button>
+            </> : <HeroVideos lang={lang} play={lite === false} onLite={onToggleLite} />}
           </div>
         </div>
       </section>

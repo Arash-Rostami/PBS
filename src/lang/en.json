@@ -1,4 +1,18 @@
 {
+  "videos": {
+    "choose": "Choose a video",
+    "play": "Play video",
+    "pause": "Pause video",
+    "lite": "Lite view",
+    "full": "Show videos",
+    "persol": "From scattered data to connected decisions",
+    "winterra": "The digital home of your organisation",
+    "dataterra": "Your data in management dashboards",
+    "porterra": "Trade and supply chain on one continuous path",
+    "ai": "Chat with your business AI assistant",
+    "tab_persol": "Persol",
+    "tab_ai": "Assistant"
+  },
   "a11y": {
     "skip": "Skip to main content",
     "main_nav": "Site sections",

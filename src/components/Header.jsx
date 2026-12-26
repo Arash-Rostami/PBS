@@ -9,7 +9,9 @@ import {
   Moon,
   Palette,
   Layers,
-  Check
+  Check,
+  Video,
+  Zap
 } from "lucide-react";
 import { PBMonogramLogo } from "./PBMonogramLogo";
 import { ShareButton } from "./ShareButton";
@@ -60,7 +62,9 @@ const Header = ({
   setBgPattern,
   deviceMode,
   setDeviceMode,
-  onOpenAiPortal
+  onOpenAiPortal,
+  lite,
+  onToggleLite
 }) => {
   const [isThemeMenuOpen, setIsThemeMenuOpen] = useState(false);
   const [isBgMenuOpen, setIsBgMenuOpen] = useState(false);
@@ -158,6 +162,14 @@ const Header = ({
 
 
             <ShareButton view={currentTab} lang={lang} className={utilityBtnClass} />
+
+
+            <div className="hidden sm:block">
+              <button type="button" onClick={onToggleLite} aria-pressed={lite === true} className={utilityBtnClass} title={t(lang, lite ? "videos.full" : "videos.lite")} aria-label={t(lang, lite ? "videos.full" : "videos.lite")}>
+                {lite ? <Video className="w-3.5 h-3.5 shrink-0 opacity-85" /> : <Zap className="w-3.5 h-3.5 shrink-0 opacity-85" />}
+                <span className="hidden xl:inline text-[11px] font-bold">{t(lang, lite ? "videos.full" : "videos.lite")}</span>
+              </button>
+            </div>
 
 
             <button
