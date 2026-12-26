@@ -1,0 +1,9 @@
+*, ::before, ::after { border-color: #e5e7eb; }
+button, [role="button"] { cursor: pointer; }
+::placeholder { color: #9ca3af; }
+.divide-y > :first-child, .lg\:divide-x > :first-child { border-width: 0; }
+.divide-y > :not([hidden]) ~ :not([hidden]) { border-top-width: 1px; border-bottom-width: 0; }
+@media (min-width: 64rem) {
+  .lg\:divide-y-0 > :not([hidden]) ~ :not([hidden]) { border-top-width: 0; border-bottom-width: 0; }
+  .lg\:divide-x > :not([hidden]) ~ :not([hidden]) { border-left-width: 0; border-right-width: 1px; }
+}

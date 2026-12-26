@@ -1,4 +1,5 @@
-import { Keyboard, X, ArrowUpDown, Compass } from "lucide-react";
+import { Keyboard, ArrowUpDown, Compass } from "lucide-react";
+import { ModalHeader } from "./ModalHeader";
 import { pickLang, t, withText } from "../lib/lang";
 import { SIDEBAR_NAV_ITEMS } from "../data/navigation";
 import { ModalFrame } from "./ModalFrame";
@@ -17,32 +18,9 @@ const KeyboardShortcutsModal = ({
       isOpen={isOpen}
       onClose={onClose}
       data-shortcuts-modal="true"
-      panelClassName="w-full max-w-2xl max-h-[88vh] overflow-y-auto custom-scrollbar glass-panel p-5 sm:p-6 rounded-lg border border-slate-600/40 relative"
+      panelClassName="w-full max-w-2xl max-h-[88vh] overflow-y-auto custom-scrollbar glass-panel p-6 rounded-lg border border-slate-600/40 relative"
     >
-        <div className="flex items-center justify-between pb-3.5 border-b border-slate-700/70 mb-4 gap-3">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="p-2 rounded-lg bg-slate-600/20 border border-slate-600/40 shrink-0">
-              <Keyboard className="w-5 h-5" style={{ color: "var(--theme-accent)" }} />
-            </div>
-            <div className="min-w-0">
-              <h3 className="text-sm sm:text-base font-bold text-white truncate">
-                {t(lang, "shortcuts.title")}
-              </h3>
-              <p className="text-[11px] text-slate-400 truncate">
-                {t(lang, "shortcuts.subtitle")}
-              </p>
-            </div>
-          </div>
-
-          <button
-    type="button"
-    onClick={onClose}
-    aria-label={t(lang, "shortcuts.close")}
-    className="p-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white border border-slate-700 cursor-pointer shrink-0"
-  >
-            <X className="w-4 h-4" />
-          </button>
-        </div>
+        <ModalHeader Icon={Keyboard} title={t(lang, "shortcuts.title")} subtitle={t(lang, "shortcuts.subtitle")} onClose={onClose} lang={lang} />
 
         <div className="space-y-4 text-xs">
 
@@ -99,7 +77,7 @@ const KeyboardShortcutsModal = ({
         onSelectTab(item.id);
         onClose();
       }}
-      className={`flex items-center justify-between gap-2 px-3 py-2 rounded-lg border text-start transition-all cursor-pointer ${active ? "bg-slate-200 text-slate-950 border-white font-bold" : "bg-slate-950/60 border-slate-700/80 text-white hover:border-slate-500"}`}
+      className={`flex items-center justify-between gap-2 px-3 py-2 rounded-lg border text-start transition cursor-pointer ${active ? "bg-slate-200 text-slate-950 border-white font-bold" : "bg-slate-950/60 border-slate-700/80 text-white hover:border-slate-500"}`}
     >
                     <span className="flex items-center gap-2 min-w-0">
                       <Icon className="w-3.5 h-3.5 shrink-0" />

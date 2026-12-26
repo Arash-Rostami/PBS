@@ -6,7 +6,6 @@ import {
   GitMerge,
   FolderKanban,
   FileText,
-  Building2,
   PhoneCall
 } from "lucide-react";
 const SIDEBAR_NAV_ITEMS = [
@@ -53,16 +52,10 @@ const SIDEBAR_NAV_ITEMS = [
     shortcutKey: "7"
   },
   {
-    id: "about",
-    icon: Building2,
-    code: "08",
-    shortcutKey: "8"
-  },
-  {
     id: "contact",
     icon: PhoneCall,
-    code: "09",
-    shortcutKey: "9"
+    code: "08",
+    shortcutKey: "8"
   }
 ];
 const isTypingTarget = (target) => {

@@ -12,6 +12,8 @@ import {
   Check
 } from "lucide-react";
 import { PBMonogramLogo } from "./PBMonogramLogo";
+import { ShareButton } from "./ShareButton";
+import { useAnimatedPresence } from "../hooks/useAnimatedPresence";
 import { COLOR_THEMES } from "../data/colorThemes";
 import { BACKGROUND_PATTERNS } from "../data/backgroundPatterns";
 const PatternPreviewGlyph = ({ id }) => {
@@ -41,7 +43,12 @@ const PatternPreviewGlyph = ({ id }) => {
         </g>}
     </svg>;
 };
+const Menu = ({ open, className, children }) => {
+  const { shouldRender, isClosing } = useAnimatedPresence(open);
+  return shouldRender ? <div className={`${className} ${isClosing ? "os-packet-out" : "os-packet-in"}`}>{children}</div> : null;
+};
 const Header = ({
+  currentTab,
   setCurrentTab,
   lang,
   setLang,
@@ -72,6 +79,8 @@ const Header = ({
     };
     const handleKeyDown = (e) => {
       if (e.key === "Escape") {
+        const menu = (isThemeMenuOpen ? themeMenuRef : bgMenuRef).current;
+        if (menu?.contains(document.activeElement)) menu.querySelector("button").focus();
         setIsThemeMenuOpen(false);
         setIsBgMenuOpen(false);
       }
@@ -83,46 +92,52 @@ const Header = ({
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [isThemeMenuOpen, isBgMenuOpen]);
-  const utilityBtnClass = `h-[30px] min-w-[46px] sm:min-w-[66px] px-2.5 rounded-lg border transition-all cursor-pointer text-[11px] flex items-center justify-center gap-1.5 font-sans font-semibold shrink-0 whitespace-nowrap ${theme === "light" ? "bg-slate-100 border-slate-300 text-slate-800 hover:bg-slate-200 hover:border-slate-400 shadow-xs" : "bg-slate-900/90 border-slate-800 text-slate-200 hover:text-white hover:border-slate-600"}`;
+  const utilityBtnClass = `h-[30px] min-w-[32px] lg:min-w-[66px] px-1.5 sm:px-2.5 rounded-lg border transition cursor-pointer text-[11px] flex items-center justify-center gap-1.5 font-sans font-semibold shrink-0 whitespace-nowrap ${theme === "light" ? "bg-slate-100 border-slate-300 text-slate-800 hover:bg-slate-200 hover:border-slate-400 shadow-xs" : "bg-slate-900/90 border-slate-800 text-slate-200 hover:text-white hover:border-slate-600"}`;
   return <header className={`shrink-0 z-40 backdrop-blur-xl border-b transition-colors relative ${theme === "light" ? "bg-white/95 border-slate-300 shadow-sm text-slate-900" : "bg-[#0e1015]/95 border-slate-800 shadow-[0_4px_25px_rgba(0,0,0,0.7)] text-slate-100"}`}>
 
       <div
-    className="h-0.5 w-full transition-all duration-300"
+    className="h-0.5 w-full transition"
     style={{
       background: `linear-gradient(to right, transparent, var(--theme-accent), transparent)`,
       boxShadow: `0 0 12px rgba(var(--theme-glow-rgb), 0.5)`
     }}
   />
 
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
+      <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between gap-2 h-16">
           
 
-          <div
-    onClick={() => setCurrentTab("home")}
-    className="flex items-center gap-2.5 cursor-pointer group"
+          <a
+    href="/"
+    onClick={(e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      setCurrentTab("home");
+    }}
+    className="flex items-center gap-1.5 sm:gap-2.5 min-w-0 cursor-pointer group"
   >
             <PBMonogramLogo size="sm" showGlow={true} />
             
             <div className="flex flex-col">
-              <span className={`text-sm sm:text-base font-black tracking-wider transition-colors font-['Orbitron',sans-serif] ${theme === "light" ? "text-slate-900 group-hover:text-slate-700" : "text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-200 to-slate-400 group-hover:text-white"}`}>
+              <span className={`text-xs sm:text-base font-black tracking-wider leading-tight sm:whitespace-nowrap transition-colors font-['Orbitron',sans-serif] ${theme === "light" ? "text-slate-900 group-hover:text-slate-700" : "text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-200 to-slate-400 group-hover:text-white"}`}>
                 {t(lang, "header.persol_business")}
               </span>
-              <span className={`text-[9px] font-mono tracking-widest uppercase font-semibold ${theme === "light" ? "text-slate-600" : "text-slate-400"}`}>
+              <span lang="en" className={`hidden lg:block text-[9px] font-mono tracking-widest uppercase font-semibold ${theme === "light" ? "text-slate-600" : "text-slate-400"}`}>
                 PERSOL BUSINESS SOLUTIONS
               </span>
             </div>
-          </div>
+          </a>
 
 
-          <div className="flex items-center gap-1.5 sm:gap-2">
-            
+          <div className="flex items-center gap-1 md:gap-2">
 
-            <div className={`hidden sm:flex items-center h-[30px] p-0.5 rounded-lg border text-[11px] shrink-0 ${theme === "light" ? "bg-slate-100 border-slate-300" : "bg-slate-900/90 border-slate-800"}`}>
+
+            <div role="group" aria-label={t(lang, "a11y.device_view")} className={`hidden sm:flex items-center h-[30px] p-0.5 rounded-lg border text-[11px] shrink-0 ${theme === "light" ? "bg-slate-100 border-slate-300" : "bg-slate-900/90 border-slate-800"}`}>
               <button
     type="button"
     onClick={() => setDeviceMode("mobile")}
-    className={`h-full min-w-[54px] px-2 rounded-lg flex items-center justify-center gap-1 transition-all cursor-pointer ${deviceMode === "mobile" ? theme === "light" ? "bg-slate-300 text-slate-900 font-bold border border-slate-400" : "bg-slate-700 text-white border border-slate-500 font-bold" : theme === "light" ? "text-slate-600 hover:text-slate-900" : "text-slate-400 hover:text-white"}`}
+    aria-pressed={deviceMode === "mobile"}
+    className={`h-full min-w-[54px] px-2 rounded-lg flex items-center justify-center gap-1 transition cursor-pointer ${deviceMode === "mobile" ? theme === "light" ? "bg-slate-300 text-slate-900 font-bold border border-slate-400" : "bg-slate-700 text-white border border-slate-500 font-bold" : theme === "light" ? "text-slate-600 hover:text-slate-900" : "text-slate-400 hover:text-white"}`}
     title={t(lang, "header.mobile_screen_app_frame")}
   >
                 <Smartphone className="w-3.5 h-3.5 shrink-0" />
@@ -132,7 +147,8 @@ const Header = ({
               <button
     type="button"
     onClick={() => setDeviceMode("expanded")}
-    className={`h-full min-w-[56px] px-2 rounded-lg flex items-center justify-center gap-1 transition-all cursor-pointer ${deviceMode === "expanded" ? theme === "light" ? "bg-slate-300 text-slate-900 font-bold border border-slate-400" : "bg-slate-700 text-white border border-slate-500 font-bold" : theme === "light" ? "text-slate-600 hover:text-slate-900" : "text-slate-400 hover:text-white"}`}
+    aria-pressed={deviceMode === "expanded"}
+    className={`h-full min-w-[56px] px-2 rounded-lg flex items-center justify-center gap-1 transition cursor-pointer ${deviceMode === "expanded" ? theme === "light" ? "bg-slate-300 text-slate-900 font-bold border border-slate-400" : "bg-slate-700 text-white border border-slate-500 font-bold" : theme === "light" ? "text-slate-600 hover:text-slate-900" : "text-slate-400 hover:text-white"}`}
     title={t(lang, "header.expanded_dashboard_view")}
   >
                 <Monitor className="w-3.5 h-3.5 shrink-0" />
@@ -141,14 +157,17 @@ const Header = ({
             </div>
 
 
+            <ShareButton view={currentTab} lang={lang} className={utilityBtnClass} />
+
+
             <button
     type="button"
     onClick={() => setLang(pickLang(lang, "en", "fa"))}
     className={utilityBtnClass}
     title={t(lang, "header.switch_language")}
   >
-              <Globe className="w-3.5 h-3.5 shrink-0 opacity-85" />
-              <span className="font-mono text-[11px] font-bold">{t(lang, "app.switch_label")}</span>
+              <Globe className="hidden sm:block w-3.5 h-3.5 shrink-0 opacity-85" />
+              <span lang={pickLang(lang, "en", "fa")} className="font-mono text-[11px] font-bold">{t(lang, "app.switch_label")}</span>
             </button>
 
 
@@ -157,13 +176,14 @@ const Header = ({
     onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
     className={utilityBtnClass}
     title={t(lang, theme === "dark" ? "header.theme_to_light" : "header.theme_to_dark")}
+    aria-label={t(lang, theme === "dark" ? "header.theme_to_light" : "header.theme_to_dark")}
   >
               {theme === "dark" ? <>
                   <Sun className="w-3.5 h-3.5 shrink-0 opacity-85" />
-                  <span className="hidden sm:inline text-[11px] font-bold">{t(lang, "header.light")}</span>
+                  <span className="hidden lg:inline text-[11px] font-bold">{t(lang, "header.light")}</span>
                 </> : <>
                   <Moon className="w-3.5 h-3.5 shrink-0 opacity-85" />
-                  <span className="hidden sm:inline text-[11px] font-bold">{t(lang, "header.dark")}</span>
+                  <span className="hidden lg:inline text-[11px] font-bold">{t(lang, "header.dark")}</span>
                 </>}
             </button>
 
@@ -178,15 +198,16 @@ const Header = ({
     aria-expanded={isThemeMenuOpen}
     className={utilityBtnClass}
     title={t(lang, "header.select_site_color_theme")}
+    aria-label={t(lang, "header.select_site_color_theme")}
   >
                 <Palette className="w-3.5 h-3.5 shrink-0 opacity-85" />
-                <span className="hidden sm:inline text-[11px] font-bold">
+                <span className="hidden lg:inline text-[11px] font-bold">
                   {t(lang, "header.theme")}
                 </span>
               </button>
 
-              {isThemeMenuOpen && <div
-    className={`absolute top-full mt-2 w-56 rounded-lg border p-2 z-50 backdrop-blur-xl shadow-2xl os-packet-in ${pickLang(lang, "left-0", "right-0")} ${theme === "light" ? "bg-white/95 border-slate-300 text-slate-900" : "bg-slate-950/95 border-slate-700 text-slate-100"}`}
+              <Menu open={isThemeMenuOpen}
+    className={`absolute top-full mt-2 w-56 rounded-lg border p-2 z-50 backdrop-blur-xl shadow-2xl ${pickLang(lang, "left-0", "right-0")} ${theme === "light" ? "bg-white/95 border-slate-300 text-slate-900" : "bg-slate-950/95 border-slate-700 text-slate-100"}`}
   >
                   <div className={`px-2 py-1.5 mb-1 border-b text-[10px] font-mono uppercase tracking-wider flex items-center justify-between ${theme === "light" ? "border-slate-200 text-slate-500" : "border-slate-800 text-slate-400"}`}>
                     <span>{t(lang, "header.system_color_palette")}</span>
@@ -199,11 +220,12 @@ const Header = ({
     return <button
       key={option.id}
       type="button"
+      aria-pressed={isSelected}
       onClick={() => {
         setColorTheme(option.id);
         setIsThemeMenuOpen(false);
       }}
-      className={`w-full px-2.5 py-2 rounded-lg text-xs flex items-center justify-between gap-2 transition-all cursor-pointer ${isSelected ? theme === "light" ? "bg-slate-100 font-bold border border-slate-300" : "bg-slate-800/80 font-bold border border-slate-600" : theme === "light" ? "hover:bg-slate-100 border border-transparent" : "hover:bg-slate-900 border border-transparent"}`}
+      className={`w-full px-2.5 py-2 rounded-lg text-xs flex items-center justify-between gap-2 transition cursor-pointer ${isSelected ? theme === "light" ? "bg-slate-100 font-bold border border-slate-300" : "bg-slate-800/80 font-bold border border-slate-600" : theme === "light" ? "hover:bg-slate-100 border border-transparent" : "hover:bg-slate-900 border border-transparent"}`}
     >
                           <div className="flex items-center gap-2.5">
                             <span
@@ -219,7 +241,7 @@ const Header = ({
                         </button>;
   })}
                   </div>
-                </div>}
+                </Menu>
             </div>
 
 
@@ -233,15 +255,16 @@ const Header = ({
     aria-expanded={isBgMenuOpen}
     className={utilityBtnClass}
     title={t(lang, "header.select_system_canvas_background")}
+    aria-label={t(lang, "header.select_system_canvas_background")}
   >
                 <Layers className="w-3.5 h-3.5 shrink-0 opacity-85" />
-                <span className="hidden sm:inline text-[11px] font-bold">
+                <span className="hidden lg:inline text-[11px] font-bold">
                   {t(lang, "header.canvas")}
                 </span>
               </button>
 
-              {isBgMenuOpen && <div
-    className={`absolute top-full mt-2 w-64 rounded-lg border p-2 z-50 backdrop-blur-xl shadow-2xl os-packet-in ${pickLang(lang, "left-0", "right-0")} ${theme === "light" ? "bg-white/95 border-slate-300 text-slate-900" : "bg-slate-950/95 border-slate-700 text-slate-100"}`}
+              <Menu open={isBgMenuOpen}
+    className={`absolute top-full mt-2 w-64 rounded-lg border p-2 z-50 backdrop-blur-xl shadow-2xl ${pickLang(lang, "left-0", "right-0")} ${theme === "light" ? "bg-white/95 border-slate-300 text-slate-900" : "bg-slate-950/95 border-slate-700 text-slate-100"}`}
   >
                   <div className={`px-2 py-1.5 mb-1 border-b text-[10px] font-mono uppercase tracking-wider flex items-center justify-between ${theme === "light" ? "border-slate-200 text-slate-500" : "border-slate-800 text-slate-400"}`}>
                     <span>{t(lang, "header.system_canvas_pattern")}</span>
@@ -254,11 +277,12 @@ const Header = ({
     return <button
       key={item.id}
       type="button"
+      aria-pressed={isSelected}
       onClick={() => {
         setBgPattern(item.id);
         setIsBgMenuOpen(false);
       }}
-      className={`w-full px-2.5 py-2 rounded-lg text-xs flex items-center justify-between gap-2 text-start transition-all cursor-pointer ${isSelected ? theme === "light" ? "bg-slate-100 font-bold border border-slate-300" : "bg-slate-800/80 font-bold border border-slate-600" : theme === "light" ? "hover:bg-slate-100 border border-transparent" : "hover:bg-slate-900 border border-transparent"}`}
+      className={`w-full px-2.5 py-2 rounded-lg text-xs flex items-center justify-between gap-2 text-start transition cursor-pointer ${isSelected ? theme === "light" ? "bg-slate-100 font-bold border border-slate-300" : "bg-slate-800/80 font-bold border border-slate-600" : theme === "light" ? "hover:bg-slate-100 border border-transparent" : "hover:bg-slate-900 border border-transparent"}`}
     >
                           <div className="flex items-center gap-2.5 min-w-0">
                             <PatternPreviewGlyph id={item.id} />
@@ -266,7 +290,7 @@ const Header = ({
                               <span className="block truncate">
                                 {item.name}
                               </span>
-                              <span className={`block text-[10px] font-normal truncate ${theme === "light" ? "text-slate-500" : "text-slate-400"}`}>
+                              <span className={`block text-[10px] font-normal sm:truncate ${theme === "light" ? "text-slate-500" : "text-slate-400"}`}>
                                 {item.desc}
                               </span>
                             </div>
@@ -275,17 +299,18 @@ const Header = ({
                         </button>;
   })}
                   </div>
-                </div>}
+                </Menu>
             </div>
 
 
             <button
     type="button"
     onClick={onOpenAiPortal}
-    className="h-[30px] px-3 rounded-lg bg-gradient-to-r from-slate-100 via-slate-200 to-slate-300 hover:from-white hover:to-slate-200 text-slate-950 font-bold text-[11px] flex items-center justify-center gap-1.5 border border-slate-300 shadow-sm transition-all cursor-pointer font-sans shrink-0 whitespace-nowrap"
+    aria-label={t(lang, "header.ai_portal")}
+    className="h-[30px] px-3 rounded-lg bg-gradient-to-r from-slate-100 via-slate-200 to-slate-300 hover:from-white hover:to-slate-200 text-slate-950 font-bold text-[11px] flex items-center justify-center gap-1.5 border border-slate-300 shadow-sm transition cursor-pointer font-sans shrink-0 whitespace-nowrap"
   >
               <Bot className="w-3.5 h-3.5 text-slate-900 shrink-0" />
-              <span className="hidden sm:inline">{t(lang, "header.ai_portal")}</span>
+              <span className="hidden lg:inline">{t(lang, "header.ai_portal")}</span>
             </button>
           </div>
         </div>

@@ -1,4 +1,5 @@
 import { t } from '../lib/lang';
+import { DatabaseService } from './DatabaseService';
 
 const PERSOL_SYSTEM_INSTRUCTION = `
 You are the official Persol AI Assistant (دستیار هوشمند پرسال بیزینس) for Persol Business Solutions (https://persolbs.com/).
@@ -61,18 +62,28 @@ function getFallbackReply(message) {
   return t('fa', 'fallback.welcome');
 }
 
+async function answer(message) {
+  const { GEMINI_BASE_URL, GEMINI_API_KEY, GEMINI_MODEL } = process.env;
+
+  if (GEMINI_BASE_URL && GEMINI_API_KEY && GEMINI_MODEL) {
+    try {
+      return { reply: (await askModel(message)) || t('fa', 'assistant.no_reply'), source: 'ai' };
+    } catch (err) {
+      console.error('AI API error, falling back to local assistant engine:', err.message);
+    }
+  }
+
+  return { reply: getFallbackReply(message), source: 'knowledge_base' };
+}
+
 export const ChatService = {
   async generateReply(message) {
-    const { GEMINI_BASE_URL, GEMINI_API_KEY, GEMINI_MODEL } = process.env;
-
-    if (GEMINI_BASE_URL && GEMINI_API_KEY && GEMINI_MODEL) {
-      try {
-        return { reply: (await askModel(message)) || t('fa', 'assistant.no_reply'), source: 'ai' };
-      } catch (err) {
-        console.error('AI API error, falling back to local assistant engine:', err.message);
-      }
+    const result = await answer(message);
+    try {
+      DatabaseService.saveChat({ message, ...result });
+    } catch (err) {
+      console.error('Chat save failed:', err.message);
     }
-
-    return { reply: getFallbackReply(message), source: 'knowledge_base' };
+    return result;
   }
 };

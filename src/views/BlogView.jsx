@@ -14,13 +14,14 @@ import {
   Layers,
   CheckCircle2,
   Sparkles,
-  X,
   Compass,
   Send
 } from "lucide-react";
 import { SlideCarousel } from "../components/SlideCarousel";
+import { IconInput } from "../components/IconInput";
 import { BLOG_POSTS } from "../data/persolContent";
-import { useAnimatedPresence } from "../hooks/useAnimatedPresence";
+import { ModalFrame } from "../components/ModalFrame";
+import { CloseButton } from "../components/ModalHeader";
 const DATA_ROLES = [
   {
     id: "data-analyst",
@@ -164,17 +165,6 @@ const BlogView = ({ lang, selectedArticleId, onOpenProposalModal }) => {
   const roles = withText(lang, "content.roles", DATA_ROLES);
   const currentPostIndex = posts.findIndex((p) => p.id === activeArticleId);
   const currentPost = currentPostIndex >= 0 ? posts[currentPostIndex] : null;
-  const { shouldRender: shouldRenderReader, isClosing: isReaderClosing } = useAnimatedPresence(Boolean(currentPost), 220);
-  useEffect(() => {
-    if (!currentPost) return;
-    const onKeyDown = (e) => {
-      if (e.key === "Escape") {
-        setActiveArticleId(null);
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [currentPost]);
   const featuredPost = posts[0];
   const activeRole = roles.find((r) => r.id === activeRoleId) || roles[0];
   const filteredPosts = posts.filter((p) => {
@@ -215,25 +205,14 @@ const BlogView = ({ lang, selectedArticleId, onOpenProposalModal }) => {
 
 
               <div className="space-y-2.5 pt-0.5 max-w-xl">
-                <div className="relative">
-                  <input
-    type="text"
-    value={searchTerm}
-    onChange={(e) => setSearchTerm(e.target.value)}
-    placeholder={t(lang, "blog.search_insights_e_g")}
-    className={`w-full py-2.5 px-4 rounded-lg bg-slate-950/80 text-white placeholder-slate-500 border border-slate-700 focus:border-slate-300 focus:outline-none text-xs ${pickLang(lang, "pr-10", "pl-10")}`}
-  />
-                  <Search
-    className={`w-4 h-4 text-slate-400 absolute top-1/2 -translate-y-1/2 pointer-events-none ${pickLang(lang, "right-3.5", "left-3.5")}`}
-  />
-                </div>
+                <IconInput Icon={Search} aria-label={t(lang, "blog.search_insights_e_g")} value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} placeholder={t(lang, "blog.search_insights_e_g")} />
 
                 <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono">
                   {filteredPosts.length > 0 ? filteredPosts.map((post) => <button
     key={post.id}
     type="button"
     onClick={() => setActiveArticleId(post.id)}
-    className="px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-slate-800 text-slate-200 border border-slate-700 hover:border-slate-400 transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0"
+    className="px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-slate-800 text-slate-200 border border-slate-700 hover:border-slate-400 transition cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0"
   >
                         <span>{post.category}</span>
                         <DirectionalArrow className="w-3 h-3 text-slate-300" />
@@ -255,7 +234,7 @@ const BlogView = ({ lang, selectedArticleId, onOpenProposalModal }) => {
             <div className="md:col-span-5 space-y-2.5">
               <div
     onClick={() => setActiveArticleId(featuredPost.id)}
-    className="relative glass-panel p-5 rounded-lg border border-slate-600/30 hover:border-slate-300/60 transition-all cursor-pointer group overflow-hidden space-y-3"
+    className="relative glass-panel p-5 rounded-lg border border-slate-600/30 hover:border-slate-300/60 transition cursor-pointer group overflow-hidden space-y-3"
   >
                 <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-slate-200 via-slate-400 to-slate-600" />
 
@@ -269,9 +248,9 @@ const BlogView = ({ lang, selectedArticleId, onOpenProposalModal }) => {
                   </span>
                 </div>
 
-                <h3 className="text-sm sm:text-base font-bold text-white leading-snug group-hover:text-slate-200 transition-colors">
+                <h2 className="text-sm sm:text-base font-bold text-white leading-snug group-hover:text-slate-200 transition-colors">
                   {featuredPost.title}
-                </h3>
+                </h2>
 
                 <p className="text-xs text-slate-300 leading-relaxed line-clamp-2 font-sans">
                   {featuredPost.summary}
@@ -281,10 +260,10 @@ const BlogView = ({ lang, selectedArticleId, onOpenProposalModal }) => {
                   <span className="text-slate-400 font-mono text-[11px]">
                     {featuredPost.category} · {featuredPost.date}
                   </span>
-                  <span className="font-bold text-white flex items-center gap-1 whitespace-nowrap shrink-0">
+                  <button type="button" aria-label={`${t(lang, "blog.read")}: ${featuredPost.title}`} className="font-bold text-white flex items-center gap-1 py-1 -my-1 whitespace-nowrap shrink-0 cursor-pointer">
                     <span>{t(lang, "blog.read")}</span>
                     <DirectionalArrow className="w-4 h-4 text-slate-300 group-hover:scale-110 transition-transform" />
-                  </span>
+                  </button>
                 </div>
               </div>
 
@@ -319,9 +298,9 @@ const BlogView = ({ lang, selectedArticleId, onOpenProposalModal }) => {
               <span className="text-xs font-mono text-slate-300 uppercase tracking-widest font-bold">
                 {t(lang, "blog.knowledge_library")}
               </span>
-              <h3 className="text-xl sm:text-2xl font-black text-white mt-1">
+              <h2 className="text-xl sm:text-2xl font-black text-white mt-1">
                 {t(lang, "blog.applied_articles_practical_guides")}
-              </h3>
+              </h2>
             </div>
 
 
@@ -329,8 +308,9 @@ const BlogView = ({ lang, selectedArticleId, onOpenProposalModal }) => {
               {["all", ...posts.map((post) => post.id)].map((id) => <button
     key={id}
     type="button"
+    aria-pressed={categoryFilter === id}
     onClick={() => setCategoryFilter(id)}
-    className={`px-3 py-1.5 rounded-lg cursor-pointer transition-all whitespace-nowrap shrink-0 ${categoryFilter === id ? "bg-slate-200 text-slate-950 font-bold" : "text-slate-400 hover:text-white"}`}
+    className={`px-3 py-1.5 rounded-lg cursor-pointer transition whitespace-nowrap shrink-0 ${categoryFilter === id ? "bg-slate-200 text-slate-950 font-bold" : "text-slate-400 hover:text-white"}`}
   >
                   {t(lang, `blog.categories.${id}`)}
                 </button>)}
@@ -339,9 +319,9 @@ const BlogView = ({ lang, selectedArticleId, onOpenProposalModal }) => {
 
           {filteredPosts.length === 0 ? <div className="glass-panel p-8 rounded-lg border border-slate-700/80 text-center space-y-3">
               <Search className="w-8 h-8 text-slate-400 mx-auto" />
-              <h4 className="text-base font-bold text-white">
+              <h3 className="text-base font-bold text-white">
                 {t(lang, "blog.no_matching_insights_found")}
-              </h4>
+              </h3>
               <p className="text-xs text-slate-400">
                 {t(lang, "blog.clear_the_active_search")}
               </p>
@@ -359,13 +339,13 @@ const BlogView = ({ lang, selectedArticleId, onOpenProposalModal }) => {
               {filteredPosts.map((post, idx) => <div
     key={post.id}
     onClick={() => setActiveArticleId(post.id)}
-    className="relative glass-panel p-5 sm:p-6 rounded-lg border border-slate-600/25 hover:border-slate-300/60 transition-all hover:shadow-[0_10px_30px_rgba(255,255,255,0.12)] cursor-pointer flex flex-col justify-between group overflow-hidden min-h-[270px]"
+    className="relative glass-panel p-5 sm:p-6 rounded-lg border border-slate-600/25 hover:border-slate-300/60 transition hover:shadow-[0_10px_30px_rgba(255,255,255,0.12)] cursor-pointer flex flex-col justify-between group overflow-hidden min-h-[270px]"
   >
                   <div className="absolute top-0 left-0 w-full h-0.5 bg-gradient-to-r from-slate-600 via-slate-300 to-slate-600 opacity-60 group-hover:opacity-100 transition-opacity" />
 
                   <div className="space-y-3">
                     <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-slate-400">
-                      <span className="text-slate-200 font-semibold truncate">
+                      <span className="text-slate-200 font-semibold sm:truncate">
                         {post.category}
                       </span>
                       <span className="shrink-0 tabular-nums">
@@ -377,9 +357,9 @@ const BlogView = ({ lang, selectedArticleId, onOpenProposalModal }) => {
                       <span className="text-xs font-mono font-bold text-slate-400 tabular-nums pt-0.5">
                         0{idx + 1}.
                       </span>
-                      <h4 className="text-base font-bold text-white group-hover:text-slate-200 transition-colors leading-snug line-clamp-2">
+                      <h3 className="text-base font-bold text-white group-hover:text-slate-200 transition-colors leading-snug line-clamp-2">
                         {post.title}
-                      </h4>
+                      </h3>
                     </div>
 
                     <p className="text-xs text-slate-300 leading-relaxed hover-electric-vibrate line-clamp-3 font-sans">
@@ -392,10 +372,10 @@ const BlogView = ({ lang, selectedArticleId, onOpenProposalModal }) => {
                       <Calendar className="w-3.5 h-3.5 text-slate-400" />
                       <span>{post.date}</span>
                     </span>
-                    <span className="font-bold text-white flex items-center gap-1 whitespace-nowrap shrink-0">
+                    <button type="button" aria-label={`${t(lang, "blog.read_article")}: ${post.title}`} className="font-bold text-white flex items-center gap-1 py-1 -my-1 whitespace-nowrap shrink-0 cursor-pointer">
                       <span>{t(lang, "blog.read_article")}</span>
                       <DirectionalArrow className="w-4 h-4 text-slate-300 group-hover:scale-110 transition-transform" />
-                    </span>
+                    </button>
                   </div>
                 </div>)}
             </div>}
@@ -408,9 +388,9 @@ const BlogView = ({ lang, selectedArticleId, onOpenProposalModal }) => {
               <span className="text-xs font-mono text-slate-300 uppercase tracking-widest font-bold">
                 {t(lang, "blog.bapractices_data_career_matrix")}
               </span>
-              <h3 className="text-xl font-black text-white mt-1">
+              <h2 className="text-xl font-black text-white mt-1">
                 {t(lang, "blog.8_core_roles_in")}
-              </h3>
+              </h2>
             </div>
 
             <button
@@ -430,15 +410,16 @@ const BlogView = ({ lang, selectedArticleId, onOpenProposalModal }) => {
     return <button
       key={role.id}
       type="button"
+      aria-pressed={isSelected}
       onClick={() => setActiveRoleId(role.id)}
-      className={`p-3 rounded-lg border transition-all cursor-pointer ${pickLang(lang, "text-right", "text-left")} ${isSelected ? "bg-slate-200 text-slate-950 border-white font-bold shadow-[0_0_15px_rgba(255,255,255,0.2)]" : "bg-slate-950/60 border-slate-800 text-slate-300 hover:border-slate-500 hover:text-white"}`}
+      className={`p-3 rounded-lg border transition cursor-pointer ${pickLang(lang, "text-right", "text-left")} ${isSelected ? "bg-slate-200 text-slate-950 border-white font-bold shadow-[0_0_15px_rgba(255,255,255,0.2)]" : "bg-slate-950/60 border-slate-800 text-slate-300 hover:border-slate-500 hover:text-white"}`}
     >
-                  <div className="text-xs font-bold truncate">
+                  <span className="block text-xs font-bold sm:truncate">
                     {role.title}
-                  </div>
-                  <div className={`text-[10px] font-mono mt-0.5 truncate ${isSelected ? "opacity-80" : "text-slate-400"}`}>
+                  </span>
+                  <span lang="en" className={`block text-[10px] font-mono mt-0.5 sm:truncate ${isSelected ? "opacity-80" : "text-slate-400"}`}>
                     {t("en", `content.roles.${role.id}.title`)}
-                  </div>
+                  </span>
                 </button>;
   })}
           </div>
@@ -451,9 +432,9 @@ const BlogView = ({ lang, selectedArticleId, onOpenProposalModal }) => {
                   <Database className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="text-base font-bold text-white">
+                  <h3 className="text-base font-bold text-white">
                     {pickLang(lang, `${activeRole.title} (${t("en", `content.roles.${activeRole.id}.title`)})`, activeRole.title)}
-                  </h4>
+                  </h3>
                   <p className="text-xs text-slate-400 font-mono">
                     {activeRole.focus}
                   </p>
@@ -487,9 +468,9 @@ const BlogView = ({ lang, selectedArticleId, onOpenProposalModal }) => {
             <span className="text-xs font-mono text-slate-300 uppercase tracking-widest font-bold">
               {t(lang, "blog.bapractices_maturity_pathway")}
             </span>
-            <h3 className="text-xl sm:text-2xl font-black text-white">
+            <h2 className="text-xl sm:text-2xl font-black text-white">
               {t(lang, "blog.from_business_analysis_to")}
-            </h3>
+            </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 w-full">
@@ -497,7 +478,7 @@ const BlogView = ({ lang, selectedArticleId, onOpenProposalModal }) => {
     const Icon = pillar.icon;
     return <div
       key={pillar.step}
-      className="glass-panel p-5 sm:p-6 rounded-lg border border-slate-600/25 hover:border-slate-300/50 transition-all space-y-3 flex flex-col justify-between"
+      className="glass-panel p-5 sm:p-6 rounded-lg border border-slate-600/25 hover:border-slate-300/50 transition space-y-3 flex flex-col justify-between"
     >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
@@ -509,9 +490,9 @@ const BlogView = ({ lang, selectedArticleId, onOpenProposalModal }) => {
                       </span>
                     </div>
 
-                    <h4 className="text-base font-bold text-white">
+                    <h3 className="text-base font-bold text-white">
                       {pillar.title}
-                    </h4>
+                    </h3>
 
                     <p className="text-xs text-slate-300 leading-relaxed font-sans">
                       {pillar.desc}
@@ -527,9 +508,9 @@ const BlogView = ({ lang, selectedArticleId, onOpenProposalModal }) => {
                 <Layers className="w-5 h-5" />
               </div>
               <div>
-                <h4 className="text-sm sm:text-base font-bold text-white">
+                <h3 className="text-sm sm:text-base font-bold text-white">
                   {t(lang, "blog.ready_to_upskill_your")}
-                </h4>
+                </h3>
                 <p className="text-xs text-slate-300">
                   {t(lang, "blog.request_tailored_power_bi")}
                 </p>
@@ -549,19 +530,13 @@ const BlogView = ({ lang, selectedArticleId, onOpenProposalModal }) => {
       </SlideCarousel>
 
 
-      {shouldRenderReader && currentPost && <div
-    data-os-modal="true"
-    role="dialog"
-    aria-modal="true"
-    onClick={(e) => {
-      if (e.target === e.currentTarget) setActiveArticleId(null);
-    }}
-    className={`fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/80 ${isReaderClosing ? "os-backdrop-out" : "os-backdrop-in"}`}
+      <ModalFrame
+    isOpen={Boolean(currentPost)}
+    onClose={() => setActiveArticleId(null)}
+    backdropClassName="p-3 sm:p-6"
+    panelClassName="w-full max-w-3xl glass-panel-dense rounded-lg border border-slate-600/40 shadow-[0_0_50px_rgba(255,255,255,0.2)] flex flex-col"
   >
-          <article
-    className={`w-full max-w-3xl max-h-[86vh] glass-panel-dense rounded-lg border border-slate-600/40 shadow-[0_0_50px_rgba(255,255,255,0.2)] flex flex-col overflow-hidden ${isReaderClosing ? "os-window-out" : "os-window-in"}`}
-  >
-
+          {currentPost && <>
             <div className="p-4 sm:p-5 bg-slate-900/90 border-b border-slate-700/70 flex items-center justify-between gap-4 shrink-0">
               <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-slate-300 min-w-0">
                 <span className="font-bold text-white">
@@ -579,18 +554,11 @@ const BlogView = ({ lang, selectedArticleId, onOpenProposalModal }) => {
                 </span>
               </div>
 
-              <button
-    type="button"
-    onClick={() => setActiveArticleId(null)}
-    aria-label={t(lang, "blog.close_article")}
-    className="p-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white border border-slate-700 cursor-pointer shrink-0"
-  >
-                <X className="w-4 h-4" />
-              </button>
+              <CloseButton onClose={() => setActiveArticleId(null)} lang={lang} label="blog.close_article" />
             </div>
 
 
-            <div className="flex-1 overflow-y-auto p-5 sm:p-8 space-y-4">
+            <div key={currentPost.id} className="flex-1 min-h-0 overflow-y-auto p-5 sm:p-8 space-y-4 animate-fadeIn">
               <h2 className="text-xl sm:text-2xl font-black text-white leading-snug">
                 {currentPost.title}
               </h2>
@@ -640,8 +608,8 @@ const BlogView = ({ lang, selectedArticleId, onOpenProposalModal }) => {
                 {t(lang, "blog.back_to_hub")}
               </button>
             </div>
-          </article>
-        </div>}
+          </>}
+      </ModalFrame>
     </>;
 };
 export {

@@ -1,14 +1,15 @@
 import { NextResponse } from 'next/server';
+import { DatabaseService } from '../../../services/DatabaseService';
 import { RequestService } from '../../../services/RequestService';
-import { t } from '../../../lib/lang';
+import { PRODUCTS } from '../../../data/products';
+import { validateContact } from '../../../lib/validation';
 
-export const POST = RequestService.withJsonBody(async (body) => {
-  if (typeof body.email !== 'string' || !body.email.trim()) {
-    return NextResponse.json({ error: 'Email is required' }, { status: 400 });
+export const POST = RequestService.withRateLimit(RequestService.withJsonBody(async (body) => {
+  const { fields, errors } = validateContact(body);
+  if (Object.keys(errors).length) {
+    return NextResponse.json({ error: 'A valid email or mobile number is required', fields: errors }, { status: 400 });
   }
-  return NextResponse.json({
-    success: true,
-    message: t('fa', 'api.catalog_sent'),
-    catalogUrl: '#'
-  });
-});
+  DatabaseService.saveCatalogRequest({ ...fields, product: Object.hasOwn(PRODUCTS, body.product) ? body.product : null });
+  const catalogs = Object.entries(PRODUCTS).filter(([, p]) => p.catalogUrl).map(([id, p]) => ({ id, url: p.catalogUrl }));
+  return NextResponse.json({ success: true, catalogs });
+}));

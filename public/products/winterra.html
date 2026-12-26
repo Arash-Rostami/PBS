@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-P25GHTTG');</script>
+<!-- End Google Tag Manager -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>وینترا — همه‌چیزِ سازمان شما، در یک خانه</title>
+<meta name="description" content="وینترا؛ پلتفرم یکپارچه‌ی سازمانی و پورتال کارکنان، سفیدبرچسب با برندِ شما. محصولی از پرسال بیزینس.">
+<link rel="canonical" href="https://winterra.ir/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#2e327d">
+
+<!-- Open Graph / Twitter -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="وینترا">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:url" content="https://winterra.ir/">
+<meta property="og:title" content="وینترا — همه‌چیزِ سازمان شما، در یک خانه">
+<meta property="og:description" content="وینترا؛ پلتفرم یکپارچه‌ی سازمانی و پورتال کارکنان، سفیدبرچسب با برندِ شما. محصولی از پرسال بیزینس.">
+<meta property="og:image" content="https://winterra.ir/winterra/dashboard-hero.png">
+<meta property="og:image:width" content="1500">
+<meta property="og:image:height" content="833">
+<meta property="og:image:alt" content="نمای پورتال سازمانی وینترا">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="وینترا — همه‌چیزِ سازمان شما، در یک خانه">
+<meta name="twitter:description" content="وینترا؛ پلتفرم یکپارچه‌ی سازمانی و پورتال کارکنان، سفیدبرچسب با برندِ شما. محصولی از پرسال بیزینس.">
+<meta name="twitter:image" content="https://winterra.ir/winterra/dashboard-hero.png">
+
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="/products/winterra/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/products/winterra/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/products/winterra/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/products/winterra/favicon-180.png">
+
+<!-- Fonts -->
+<link href="/vendor/fonts.css" rel="stylesheet">
+
+<!-- Lucide line icons -->
+<script src="/vendor/lucide.min.js" defer></script>
+
+<!-- Lottie player + داستان وینتِـــــرا animation data (plain scripts so the page also works when opened directly via file://) -->
+<script src="/vendor/lottie.min.js" defer></script>
+<script src="/products/winterra/business-management-anim.js" defer></script>
+
+<!-- Tailwind -->
+<script type="application/tailwind-config">
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        /* وینتِـــــرا palette */
+        navy:   '#2e327d',
+        sky:    '#309bf4',
+        violet: '#6453f3',
+        cream:  '#fff2cc',
+        peri:   '#d3def2',
+      },
+      fontFamily: {
+        head: ['Vazirmatn', 'Tahoma', 'sans-serif'],
+        body: ['Vazirmatn', 'Tahoma', 'sans-serif'],
+      },
+    }
+  }
+}
+</script>
+
+<style>
+  :root{
+    /* وینتِـــــرا palette */
+    --navy:#2e327d; --sky:#309bf4; --violet:#6453f3;
+    --cream:#fff2cc; --peri:#d3def2;
+    /* hero dark tones (ReadMe-style dark hero, built from وینتِـــــرا navy) */
+    --hero-a:#2e327d; --hero-b:#1c1f56; --hero-c:#15173f;
+    /* shared hero+footer gradient — infused with PBS violet (#6453f3) */
+    --hero-grad:linear-gradient(135deg,#181a44 0%,#2e327d 70%,#4b46c9 88%,#6453f3 100%);
+    --line:#e6e8f0; --ink-soft:#5d5d5d;
+  }
+  html{scroll-behavior:smooth;}
+  body{font-family:'Vazirmatn',Tahoma,sans-serif; color:#1f1f1f; background:#ffffff; -webkit-font-smoothing:antialiased;}
+
+  /* ---- page loader (Bazorg-style) ---- */
+  #loader{position:fixed; inset:0; z-index:200; display:flex; align-items:center; justify-content:center;
+    background:rgba(21,23,63,.6); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px);
+    transition:opacity .45s ease;}
+  #loader.done{opacity:0; pointer-events:none;}
+  .loader-card{display:flex; flex-direction:column; align-items:center; gap:22px;
+    background:#fff; border-radius:16px; padding:44px 64px 36px;
+    box-shadow:0 30px 70px -20px rgba(0,0,0,.45);}
+  .loader-logo{display:flex; align-items:center; gap:12px;}
+  .loader-dots{display:flex; gap:7px;}
+  .loader-dots span{width:9px; height:9px; border-radius:99px; background:var(--violet); opacity:.25;
+    animation:loaddot 1.1s ease-in-out infinite;}
+  .loader-dots span:nth-child(2){animation-delay:.18s; background:var(--sky);}
+  .loader-dots span:nth-child(3){animation-delay:.36s;}
+  @keyframes loaddot{0%,100%{opacity:.25; transform:translateY(0)} 40%{opacity:1; transform:translateY(-6px)}}
+  @media (prefers-reduced-motion: reduce){ .loader-dots span{animation:none; opacity:.8;} }
+  h1,h2,h3,.font-head{font-family:'Vazirmatn',Tahoma,sans-serif;}
+
+  /* softer, less-saturated flat-color icons across all sections */
+  img[src*="/vendor/icons/"]{filter:saturate(.6);}
+
+  /* ---- headline scale ---- */
+  .h-hero{font-size:40px; font-weight:900; line-height:1.25; color:var(--navy); letter-spacing:-.01em;}
+  .h-xl{font-size:28px; font-weight:900; line-height:1.35; color:var(--navy); letter-spacing:-.01em;}
+  .h-md{font-size:20px; font-weight:900; line-height:1.5; color:var(--navy);}
+  .eyebrow{font-size:12px; font-weight:800; letter-spacing:.06em;}
+  @media (max-width:640px){ .h-hero{font-size:30px;} .h-xl{font-size:24px;} }
+
+  /* accent word inside a headline (ReadMe colors a key word electric-blue) */
+  .ink{color:var(--sky);}
+
+  /* stat numbers */
+  .stat-num{font-size:36px; font-weight:900; line-height:1; font-family:'Vazirmatn',Tahoma,sans-serif;}
+
+  /* ---- ReadMe-style buttons: confident rounded rectangles ---- */
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:.5rem; height:40px; border-radius:12px; font-weight:800; font-size:14px; transition:transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease; cursor:pointer; padding-top:0!important; padding-bottom:0!important;}
+  .btn-primary{background:var(--sky); color:#fff; padding:.8rem 1.6rem; box-shadow:0 12px 26px -10px rgba(48,155,244,.6);}
+  .btn-primary:hover{transform:translateY(-2px); background:#1f8ae8; box-shadow:0 18px 34px -10px rgba(48,155,244,.7);}
+  .btn-ghost{background:#fff; color:var(--navy); padding:.8rem 1.5rem; border:1.5px solid var(--line);}
+  .btn-ghost:hover{transform:translateY(-2px); border-color:var(--sky); box-shadow:0 12px 24px -12px rgba(46,50,125,.3);}
+  /* ghost button on the dark hero */
+  .btn-ghost-dark{background:rgba(255,255,255,.08); color:#fff; padding:.8rem 1.5rem; border:1.5px solid rgba(255,255,255,.3);}
+  .btn-ghost-dark:hover{transform:translateY(-2px); background:rgba(255,255,255,.16); border-color:#fff;}
+  .btn-violet{background:var(--violet); color:#fff; padding:.8rem 1.6rem; box-shadow:0 12px 26px -10px rgba(100,83,243,.5);}
+  .btn-violet:hover{transform:translateY(-2px);}
+  .btn-dark{background:var(--navy); color:#fff; padding:.8rem 1.6rem;}
+  .btn-dark:hover{transform:translateY(-2px); background:#001a7d;}
+
+  /* ---- cards: clean bordered ReadMe surfaces ---- */
+  .card{border-radius:18px; background:#fff; border:1px solid var(--line); box-shadow:0 10px 30px -22px rgba(0,19,97,.35); transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease;}
+  .lift:hover{transform:translateY(-6px); box-shadow:0 26px 50px -26px rgba(0,19,97,.4); border-color:#d6dbef;}
+
+  /* ---- ReadMe signature: corner brackets framing media ---- */
+  .bracketed{position:relative;}
+  .bracketed .br{position:absolute; width:20px; height:20px; pointer-events:none; z-index:5;}
+  .bracketed .br::before,.bracketed .br::after{content:""; position:absolute; background:var(--sky);}
+  .bracketed.light .br::before,.bracketed.light .br::after{background:#fff;}
+  .bracketed .br::before{width:20px; height:2.5px;} .bracketed .br::after{width:2.5px; height:20px;}
+  .bracketed .br-tr{top:-9px; right:-9px;} .bracketed .br-tr::before{top:0; right:0;} .bracketed .br-tr::after{top:0; right:0;}
+  .bracketed .br-tl{top:-9px; left:-9px;}  .bracketed .br-tl::before{top:0; left:0;}  .bracketed .br-tl::after{top:0; left:0;}
+  .bracketed .br-br{bottom:-9px; right:-9px;} .bracketed .br-br::before{bottom:0; right:0;} .bracketed .br-br::after{bottom:0; right:0;}
+  .bracketed .br-bl{bottom:-9px; left:-9px;}  .bracketed .br-bl::before{bottom:0; left:0;}  .bracketed .br-bl::after{bottom:0; left:0;}
+
+  /* ---- ReadMe signature: dotted connector line between sections ---- */
+  .connector{display:flex; flex-direction:column; align-items:center; justify-content:center; padding:8px 0;}
+  .connector .dline{width:2px; height:48px; background:repeating-linear-gradient(var(--line) 0 5px, transparent 5px 11px);}
+  .connector .ddot{width:9px; height:9px; border-radius:99px; background:var(--sky); box-shadow:0 0 0 5px rgba(48,155,244,.14);}
+
+  /* scroll reveal */
+  .reveal{opacity:0; transform:translateY(26px); transition:opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1);}
+  .reveal.in{opacity:1; transform:none;}
+
+  /* rotating hero word (ReadMe's word-cycle) */
+  .rotator{display:inline-block; position:relative; color:var(--cream); min-width:4.5ch; text-align:center;}
+  .rotator .rw{display:inline-block; transition:opacity .4s ease, transform .4s ease;}
+  .rotator.swap .rw{opacity:0; transform:translateY(40%);}
+
+  /* marquee */
+  .marquee{display:flex; gap:14px; width:max-content; animation:scrollx 64s linear infinite; padding:8px 0;}
+  @keyframes scrollx{from{transform:translateX(0)} to{transform:translateX(50%)}}
+  .marquee-wrap:hover .marquee{animation-play-state:paused;}
+
+  /* logo wall */
+  .brand{filter:grayscale(1); opacity:.7; transition:filter .25s ease, opacity .25s ease, transform .25s ease;}
+  .brand:hover{filter:grayscale(0); opacity:1; transform:translateY(-2px);}
+  .brand span{color:#4a4f6a;}
+
+  /* stat pop */
+  @keyframes statpop{0%{transform:scale(.82)} 55%{transform:scale(1.09)} 100%{transform:scale(1)}}
+  .stat-pop{animation:statpop .5s cubic-bezier(.2,.8,.2,1);}
+
+  /* چرا سازمان‌ها cards — default look = original white card, hover = persolbs navy sweep */
+  .why-card{position:relative; overflow:hidden; border-radius:18px; background:#fff; border:1px solid var(--line); box-shadow:0 10px 30px -22px rgba(0,19,97,.35); transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;}
+  .why-card::before{content:""; position:absolute; inset:0; border-radius:inherit; background:linear-gradient(160deg,#7a68f7 0%,#6453f3 45%,#4b3fd1 100%); transform:scaleX(0); transform-origin:left; transition:transform .5s cubic-bezier(.65,0,.35,1);}
+  .why-card:hover{transform:translateY(-4px); border-color:var(--violet); box-shadow:0 26px 50px -26px rgba(100,83,243,.6);}
+  .why-card:hover::before{transform:scaleX(1);}
+  .why-card > *{position:relative; z-index:1;}
+  .why-ic{display:inline-grid; place-items:center; width:56px; height:56px; margin-inline:auto; border-radius:16px; transition:background .4s ease, box-shadow .4s ease;}
+  .why-card:hover .why-ic{background:#fff !important; box-shadow:0 12px 26px -12px rgba(0,0,0,.4);}
+  .why-card h3{color:var(--navy); transition:color .35s ease;}
+  .why-card p{color:#475569; transition:color .35s ease;}
+  .why-card:hover h3{color:#fff;}
+  .why-card:hover p{color:rgba(255,255,255,.85);}
+
+  /* stat items: staggered reveal (right→left in RTL), synced with count-up */
+  .stat-item{opacity:0; transform:translateY(18px); transition:opacity .6s cubic-bezier(.2,.7,.2,1), transform .6s cubic-bezier(.2,.7,.2,1);}
+  .stat-item.in{opacity:1; transform:none;}
+
+  /* floating accent shapes */
+  @keyframes floaty{0%,100%{transform:translateY(0)} 50%{transform:translateY(-16px)}}
+  .floaty{animation:floaty 6s ease-in-out infinite;}
+  @keyframes floaty2{0%,100%{transform:translateY(0) rotate(0)} 50%{transform:translateY(-22px) rotate(8deg)}}
+  .floaty2{animation:floaty2 8s ease-in-out infinite;}
+
+  /* faq */
+  .faq-body{max-height:0; overflow:hidden; transition:max-height .4s ease;}
+
+  /* dotted grid (ReadMe motif) */
+  .dotgrid{background-image:radial-gradient(rgba(0,19,97,.10) 1px,transparent 1px); background-size:22px 22px;}
+
+  /* feature accordion + media */
+  .acc-item{border:1px solid transparent; border-radius:16px; padding:0 8px; transition:background .3s, box-shadow .3s, border-color .3s;}
+  .acc-item+.acc-item{margin-top:2px;}
+  .acc-item.active{background:#fff; border-color:var(--line); box-shadow:0 18px 40px -26px rgba(0,19,97,.5);}
+  .acc-trigger{display:flex; align-items:center; gap:12px; width:100%; text-align:right; padding:15px 8px; cursor:pointer; color:#8a90b0; transition:color .25s;}
+  .acc-item.active .acc-trigger{color:var(--navy);}
+  .acc-ic{width:44px; height:44px; border-radius:12px; display:grid; place-items:center; flex-shrink:0; background:#fff; border:1px solid var(--line); transition:.3s;}
+  .acc-item.active .acc-ic{border-color:var(--violet); box-shadow:0 8px 18px -8px rgba(100,83,243,.6);}
+  .acc-body{max-height:0; overflow:hidden; transition:max-height .4s ease, opacity .3s ease; opacity:0;}
+  .acc-item.active .acc-body{opacity:1;}
+  .acc-progress{height:3px; background:var(--line); border-radius:99px; overflow:hidden; margin:0 8px; opacity:0; transition:opacity .3s;}
+  .acc-item.active .acc-progress{opacity:1;}
+  .acc-progress span{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--sky),var(--violet));}
+  .acc-item.active .acc-progress span{animation:accfill 5s linear forwards;}
+  .acc-paused .acc-item.active .acc-progress span{animation-play-state:paused;}
+  @keyframes accfill{from{width:0} to{width:100%}}
+  .achip{display:inline-flex; align-items:center; padding:4px 11px; border-radius:99px; background:#eef1fb; color:#4a4f6a; font-size:11.5px; font-weight:700;}
+  .fdot{width:8px; height:8px; border-radius:99px; background:#cfd6ea; transition:.35s; cursor:pointer;}
+  .fdot.on{width:24px; background:linear-gradient(90deg,var(--sky),var(--violet));}
+  .feat-media-img{transition:opacity .45s ease, transform .6s ease;}
+  @media (max-width:1023px){
+    .acc-item{background:#fff; border-color:var(--line); box-shadow:0 12px 28px -20px rgba(0,19,97,.45); padding:8px 12px 12px;}
+    .acc-item .acc-body{max-height:none !important; opacity:1 !important;}
+    .acc-progress{display:none;}
+  }
+
+  /* nav link */
+  .nav-link{font-size:14.5px; font-weight:700; color:#2a2f4a; transition:color .15s;}
+  .nav-link:hover{color:var(--sky);}
+
+  /* browser frame */
+  .frame{border-radius:16px; overflow:hidden; border:1px solid var(--line); box-shadow:0 50px 90px -45px rgba(46,50,125,.5);}
+
+  /* ReadMe hero: inset dark rounded card + top-center notch */
+  .hero-card{position:relative; border-radius:40px; background:var(--hero-grad);}
+  /* notch sits ON the card top edge and cuts downward into the dark (page-white tab) */
+  .hero-notch{position:absolute; top:0; left:50%; width:200px; height:46px; transform:translate(-50%,-1px); z-index:3; pointer-events:none;}
+  /* faint side outlines (background flourish) */
+  .hero-side{position:absolute; top:14%; width:200px; height:72%; border:1px solid #e9ebf5; border-radius:28px; opacity:.7;}
+  @media (max-width:1023px){ .hero-card{border-radius:28px;} .hero-side{display:none;} }
+
+  /* Raychat-style device frame + scroll tilt */
+  .device-wrap{perspective:2000px;}
+  .device{
+    border-radius:30px; border:4px solid #6c6c6c; background:#222; padding:12px;
+    transform-origin:center center; will-change:transform;
+    transition:transform .12s ease-out;
+    transform:rotateX(0deg) scale(1);
+    box-shadow:rgba(0,0,0,.3) 0 0, rgba(0,0,0,.29) 0 9px 20px, rgba(0,0,0,.26) 0 37px 37px, rgba(0,0,0,.15) 0 84px 50px, rgba(0,0,0,.04) 0 149px 60px, rgba(0,0,0,.01) 0 233px 65px;
+  }
+  .device-inner{position:relative; border-radius:16px; background:rgba(243,244,246,.75);}
+  .device-tabs{position:absolute; top:-46px; left:50%; transform:translateX(-50%); display:inline-flex; align-items:center; gap:4px; height:40px; padding:4px; border-radius:10px 10px 0 0; background:#222;}
+  .device-tab{display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border-radius:6px; font-size:13px; font-weight:700; color:#fff; cursor:pointer; white-space:nowrap; border:none; background:transparent; transition:background .2s, color .2s;}
+  .device-tab:hover{background:rgba(255,255,255,.12);}
+  .device-tab.active{background:#fff; color:#000;}
+  .device-tab .ic{display:inline-grid; place-items:center; width:20px; height:20px; border-radius:5px; color:#fff;}
+  .device-shot{border-radius:12px; overflow:hidden; max-height:560px; aspect-ratio:1500/833;}
+  .device-shot img{width:100%; height:100%; object-fit:cover; object-position:top; transition:opacity .35s ease;}
+  @media (max-width:640px){ .device{padding:6px; border-radius:22px;} .device-tab{padding:6px 9px; font-size:12px;} }
+  @media (prefers-reduced-motion: reduce){ .device{transform:none !important;} }
+
+  /* mobile menu */
+  #mobileMenu{position:absolute; left:0; right:0; top:100%; transition:opacity .25s ease, transform .25s ease; box-shadow:0 16px 30px -16px rgba(0,19,97,.3);}
+  #mobileMenu.hidden-menu{opacity:0; pointer-events:none; transform:translateY(-8px); visibility:hidden;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important; scroll-behavior:auto !important;}
+    .reveal{opacity:1 !important; transform:none !important;}
+  }
+
+  /* About (داستان وینتِـــــرا) — animation on the left, content on the right */
+  .scene-about-left{min-height:320px; display:flex; align-items:center; justify-content:center; overflow:hidden;}
+  .scene-about-left > .scene-stage-solo{transform:scale(1.5);}
+  @media (max-width:1023px){ .scene-about-left{min-height:260px;} }
+
+  /* ===== duotone-glassy icon tiles ===== */
+  .gic{display:inline-grid; place-items:center; color:#fff; border-radius:9px; flex-shrink:0;
+    background:linear-gradient(150deg,#8273f9 0%,#6453f3 55%,#5240d8 100%);
+    border:1px solid rgba(255,255,255,.4);
+    box-shadow:0 5px 12px -4px rgba(100,83,243,.5), inset 0 1px 2px rgba(255,255,255,.55), inset 0 -3px 5px rgba(40,30,120,.22);}
+  /* ---------- demo modal ---------- */
+  #demoModal{opacity:0; transition:opacity .2s ease-in, display .2s allow-discrete;}
+  #demoModal:not(.hidden){opacity:1; display:block; transition:opacity .28s ease-out, display .28s allow-discrete;}
+  #demoModal.hidden{display:none; pointer-events:none;}
+  #demoModal > div:first-child{transition:opacity .25s ease;}
+  #demoModal.hidden > div:first-child{opacity:0;}
+  #demoModal .relative.z-10 > div{transform:translateY(20px) scale(.97); transition:transform .2s ease-in;}
+  #demoModal:not(.hidden) .relative.z-10 > div{transform:translateY(0) scale(1); transition:transform .28s cubic-bezier(.16,1,.3,1);}
+  @starting-style{
+    #demoModal:not(.hidden){opacity:0;}
+    #demoModal:not(.hidden) .relative.z-10 > div{transform:translateY(20px) scale(.97);}
+  }
+  /* mobile: bottom sheet instead of centered modal */
+  @media (max-width:639px){
+    #demoModal .relative.z-10{align-items:flex-end; padding:0; min-height:100dvh;}
+    #demoModal .relative.z-10 > div{
+      max-width:none;
+      border-radius:24px 24px 0 0;
+      max-height:88dvh; overflow-y:auto;
+      padding:30px 20px calc(24px + env(safe-area-inset-bottom));
+      transform:translateY(100%) scale(1);}
+    #demoModal:not(.hidden) .relative.z-10 > div{transform:translateY(0) scale(1);}
+    #demoModal .relative.z-10 > div::before{
+      content:""; position:absolute; top:10px; left:50%; transform:translateX(-50%);
+      width:40px; height:4px; border-radius:99px; background:#e2e8f0;}
+  }
+</style>
+<link href="/products/shared/winterra.css" rel="stylesheet">
+</head>
+<body class="overflow-x-hidden">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P25GHTTG"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<!-- ============ PAGE LOADER (Bazorg-style: dim navy overlay + centered white card) ============ -->
+<div id="loader" role="status" aria-label="در حال بارگذاری">
+  <div class="loader-card">
+    <div class="loader-logo">
+      <img src="/products/winterra/logos/winterra-logo.svg" alt="وینترا" width="442" height="78" class="h-9 w-auto">
+    </div>
+    <div class="loader-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+  </div>
+</div>
+
+<!-- ============ NAVBAR ============ -->
+<header id="nav" class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-100">
+  <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+    <div class="h-16 flex items-center justify-between lg:grid lg:grid-cols-3 gap-4">
+      <!-- Logo: always visible, same size, right side in RTL -->
+      <a href="#hero" class="flex items-center gap-2 flex-shrink-0 lg:justify-self-start">
+        <img src="/products/winterra/logos/winterra-logo.svg" alt="وینترا" width="442" height="78" class="h-8 w-auto">
+      </a>
+
+      <!-- Desktop nav: centered, never shrink -->
+      <nav class="hidden lg:flex justify-center items-center gap-5 xl:gap-7 min-w-0">
+        <a class="nav-link whitespace-nowrap" href="#features">ویژگی‌ها</a>
+        <a class="nav-link whitespace-nowrap" href="#modules">ماژول‌ها</a>
+        <a class="nav-link whitespace-nowrap" href="#pricing">قیمت‌ها</a>
+        <a class="nav-link whitespace-nowrap" href="#faq">سوالات متداول</a>
+        <a class="nav-link whitespace-nowrap" href="#contact">تماس</a>
+      </nav>
+
+      <!-- Desktop: phone + CTA, left side in RTL -->
+      <div class="hidden lg:flex items-center gap-3 flex-shrink-0 justify-self-end">
+        <a href="tel:09941684873" class="inline-flex items-center gap-2 font-bold text-navy text-[15px] hover:text-sky transition-colors whitespace-nowrap" dir="ltr">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          09941684873
+        </a>
+        <button type="button" class="btn btn-primary whitespace-nowrap" data-modal-open>درخواست دمو</button>
+      </div>
+
+      <!-- Mobile: phone + hamburger, left side in RTL -->
+      <div class="flex lg:hidden items-center gap-3 flex-shrink-0 justify-self-end">
+        <a href="tel:09941684873" aria-label="09941684873" class="inline-flex items-center justify-center min-w-10 min-h-10 gap-2 font-bold text-navy text-[15px] whitespace-nowrap" dir="ltr">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span class="hidden sm:inline">09941684873</span>
+        </a>
+        <button id="hamburger" aria-label="منو" class="w-10 h-10 rounded-xl border border-slate-200 flex items-center justify-center">
+          <svg id="hamIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2e327d" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="mobileMenu" class="hidden-menu lg:hidden border-t border-slate-100 bg-white px-6 py-4">
+    <nav class="flex flex-col gap-1">
+      <a class="nav-link py-2.5 border-b border-slate-50" href="#features">ویژگی‌ها</a>
+      <a class="nav-link py-2.5 border-b border-slate-50" href="#modules">ماژول‌ها</a>
+      <a class="nav-link py-2.5 border-b border-slate-50" href="#pricing">قیمت‌ها</a>
+      <a class="nav-link py-2.5 border-b border-slate-50" href="#faq">سوالات متداول</a>
+      <a class="nav-link py-2.5" href="#contact">تماس</a>
+      <button type="button" class="btn btn-primary mt-3 justify-center" data-modal-open>درخواست دمو</button>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<!-- ============ HERO (ReadMe-style: inset dark rounded card + top notch + product emerging at bottom) ============ -->
+<section id="hero" class="relative bg-white">
+  <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 pt-6 pb-20 relative">
+
+    <!-- faint side outlines (ReadMe background flourish) -->
+    <div aria-hidden="true" class="hero-side right-2 hidden lg:block"></div>
+    <div aria-hidden="true" class="hero-side left-2 hidden lg:block"></div>
+
+    <div class="relative">
+      <!-- top-center notch (the ReadMe shape) -->
+      <svg class="hero-notch" viewBox="0 0 200 46" fill="none" aria-hidden="true" preserveAspectRatio="none">
+        <!-- white tab cutting DOWN into the dark card (inverted profile: concave shoulders, rounded bottom) -->
+        <path d="M0,0 L62,0 C84,0 80,42 100,42 C120,42 116,0 138,0 L200,0 Z" fill="#fff"/>
+      </svg>
+
+      <!-- the dark rounded card -->
+      <div class="hero-card overflow-hidden">
+        <!-- dotted grid overlay -->
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0" style="background-image:radial-gradient(rgba(255,255,255,.5) 1px,transparent 1px);background-size:32px 32px;opacity:.12"></div>
+        <!-- glows -->
+        <div aria-hidden="true" class="absolute -top-20 right-[10%] w-80 h-80 rounded-full blur-3xl pointer-events-none" style="background:radial-gradient(closest-side,rgba(48,155,244,.4),transparent)"></div>
+        <div aria-hidden="true" class="absolute -bottom-32 left-[6%] w-[28rem] h-[28rem] rounded-full blur-3xl pointer-events-none" style="background:radial-gradient(closest-side,rgba(100,83,243,.35),transparent)"></div>
+
+        <div class="relative px-6 sm:px-10 pt-16 pb-44 text-center">
+          <div class="max-w-[760px] mx-auto">
+            <!-- announcement pill -->
+            <a href="#features" class="reveal inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/25 bg-white/10 text-[12px] font-bold text-white mb-7 backdrop-blur">
+              <span class="px-2 py-0.5 rounded-full text-white text-[10px]" style="background:var(--sky)">جدید</span>
+              خانه دیجیتال سازمان شما
+              <span aria-hidden="true">›</span>
+            </a>
+
+            <h1 class="h-hero reveal" style="color:#fff">
+              سازمانِ شما،<br>
+              در یک <span id="rotator" class="rotator"><span class="rw">خانه</span></span>
+            </h1>
+
+            <p class="reveal mt-6 text-[16px] text-white/80 leading-8 max-w-[560px] mx-auto">
+              هر آنچه نیاز دارید را در یک پلتفرمِ یکپارچه داشته باشید؛<br>
+              <span class="text-[13.5px] text-white/60">از پروفایل پرسنل و وظایف و تیکتینگ تا تقویم، گزارشات، اسناد و اعلانات سازمانی</span>
+            </p>
+
+            <div class="reveal mt-8 flex items-center justify-center gap-3 flex-wrap">
+              <button type="button" class="btn btn-primary text-[15px] px-8 py-4" data-modal-open>درخواست دمو</button>
+              <a href="/products/winterra/winterra.pdf" target="_blank" rel="noreferrer" class="btn btn-ghost-dark text-[15px] px-7 py-4">
+                دانلود کاتالوگ
+              </a>
+            </div>
+
+            <p class="reveal mt-7 text-[12.5px] text-white/50">
+              محصولی از <a href="https://persolbs.com" class="font-bold text-cream hover:underline">راهکارهای کسب و کار پرسال</a>
+            </p>
+          </div>
+
+          <!-- floating animated UI cards over the blue card -->
+          <div class="floaty hidden xl:block absolute z-10 top-28 left-20 w-[150px]">
+            <svg class="absolute -top-9 left-8 opacity-50" width="38" height="32" viewBox="0 0 46 38" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6 C30 2 42 14 31 31"/><path d="M22 25l9 7 8-8"/></svg>
+            <div class="bg-white rounded-2xl shadow-xl border border-slate-100 p-3">
+              <p class="font-head font-black text-[11.5px] text-navy text-center mb-2">گزارشات لحظه‌ای</p>
+              <svg viewBox="0 0 180 46" class="w-full h-9" fill="none" aria-hidden="true">
+                <path d="M3 32 C18 32 22 12 38 12 C54 12 58 30 74 30 C90 30 96 6 114 6 C130 6 138 30 152 26 L177 18 L177 46 L3 46 Z" fill="var(--cream)" fill-opacity=".6"/>
+                <path d="M3 32 C18 32 22 12 38 12 C54 12 58 30 74 30 C90 30 96 6 114 6 C130 6 138 30 152 26 L177 18" stroke="var(--violet)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div class="flex items-center justify-center gap-1.5 mt-2">
+                <span class="w-2 h-2 rounded-full" style="background:var(--violet)"></span>
+                <span class="font-head font-black text-[11.5px] text-navy">۸۹٫۴٪</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--violet)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="floaty2 hidden xl:block absolute z-10 top-[360px] right-20">
+            <svg class="absolute -top-8 right-6 opacity-50 -scale-x-100" width="38" height="30" viewBox="0 0 46 38" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6 C30 2 42 14 31 31"/><path d="M22 25l9 7 8-8"/></svg>
+            <div class="flex items-center gap-2 bg-white rounded-xl shadow-xl border border-slate-100 px-3 py-2.5">
+              <span class="relative inline-grid place-items-center w-7 h-7 rounded-lg shrink-0" style="background:var(--violet)">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-3 2.5-5 6-5s6 2 6 5"/><path d="M16 7a3 3 0 0 1 0 6M21 19c0-2.4-1.2-4.2-3-5"/></svg>
+                <span class="absolute -top-1 -right-1 w-2 h-2 rounded-full ring-2 ring-white" style="background:var(--cream)"></span>
+              </span>
+              <div class="text-right"><p class="font-head font-black text-[11.5px] text-navy">۷۰+ همکار</p><p class="text-[10px] text-slate-400">آنلاین در پورتال</p></div>
+            </div>
+          </div>
+
+          <!-- floating card 3: reservation confirmed (left, below the chart) -->
+          <div class="floaty2 hidden xl:block absolute z-10 top-[400px] left-24" style="animation-delay:1.2s">
+            <div class="flex items-center gap-2 bg-white rounded-xl shadow-xl border border-slate-100 px-3 py-2.5">
+              <span class="inline-grid place-items-center w-7 h-7 rounded-lg shrink-0" style="background:var(--sky)">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/><path d="m9 15 2 2 4-4"/></svg>
+              </span>
+              <div class="text-right"><p class="font-head font-black text-[11.5px] text-navy">رزرو تأیید شد</p><p class="text-[10px] text-slate-400">میز کار ۷A — امروز</p></div>
+            </div>
+          </div>
+
+          <!-- floating card 4: task done (right, above the people pill) -->
+          <div class="floaty hidden xl:block absolute z-10 top-32 right-24 w-[160px]" style="animation-delay:.6s">
+            <div class="bg-white rounded-2xl shadow-xl border border-slate-100 p-3">
+              <p class="font-head font-black text-[11.5px] text-navy text-center mb-2">برد وظایف</p>
+              <div class="flex items-center gap-2 rounded-lg px-2 py-1.5" style="background:var(--peri)">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><path d="M20 6 9 17l-5-5"/></svg>
+                <span class="font-head font-bold text-[10.5px] text-navy">گزارش ماهانه</span>
+              </div>
+              <div class="flex items-center gap-2 rounded-lg px-2 py-1.5 mt-1.5 border border-slate-100">
+                <span class="w-2 h-2 rounded-full shrink-0" style="background:var(--sky)"></span>
+                <span class="font-head font-bold text-[10.5px] text-slate-500">کمپین زمستان</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Raychat-style device frame: floating tabs + scroll-driven 3D tilt -->
+      <div class="reveal relative z-[2] -mt-32 max-w-[1000px] mx-auto px-4 sm:px-0">
+        <div class="device-wrap">
+          <div id="heroDevice" class="device">
+            <div class="device-inner">
+              <!-- floating tab bar (tilts with the device) -->
+              <div class="device-tabs" role="group">
+                <button type="button" class="device-tab active" data-shot="/products/winterra/shot-dashboard.webp?v=2">
+                  <span class="ic" style="background:#22c55e">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 13H7"/><path d="M19 9h-4"/><path d="M3 3v16a2 2 0 0 0 2 2h16"/><rect x="15" y="5" width="4" height="12" rx="1"/><rect x="7" y="8" width="4" height="9" rx="1"/></svg>
+                  </span>
+                  داشبورد
+                </button>
+                <button type="button" class="device-tab" data-shot="/products/winterra/shot-reservation.webp?v=2">
+                  <span class="ic" style="background:#3b82f6">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/><path d="m9 15 2 2 4-4"/></svg>
+                  </span>
+                  رزرواسیون
+                </button>
+                <button type="button" class="device-tab" data-shot="/products/winterra/shot-taskboard.webp?v=2">
+                  <span class="ic" style="background:#a855f7">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+                  </span>
+                  برد وظایف
+                </button>
+              </div>
+              <!-- screenshot -->
+              <div class="device-shot">
+                <img id="heroShot" src="/products/winterra/shot-dashboard.webp?v=2" alt="نمای پورتال وینترا" width="1311" height="834" class="block w-full" loading="lazy" decoding="async">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- connector -->
+<div class="connector reveal" aria-hidden="true"><div class="dline"></div><div class="ddot"></div></div>
+
+<!-- ============ VALUE-PROP ============ -->
+<section class="relative bg-white">
+  <div class="max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-24 py-16">
+    <div class="text-center max-w-[640px] mx-auto reveal">
+      <span class="eyebrow inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-peri text-sky">
+        <img loading="lazy" decoding="async" src="/vendor/icons/ok.svg" alt="" class="w-4 h-4">
+        نتایج اثرگذار
+      </span>
+      <h2 class="h-xl mt-4">چرا سازمان‌ها <span class="ink">وینتِـــــرا</span> را انتخاب می‌کنند</h2>
+      <p class="mt-3 text-[14px] text-slate-500">وینتِـــــرا فراتر از یک ابزار است؛ تجربهٔ کارِ روزانهٔ سازمان را عوض می‌کند.</p>
+    </div>
+
+    <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="reveal why-card p-7 text-center">
+        <span class="why-ic" style="background:rgba(14,42,245,.08)"><img loading="lazy" decoding="async" src="/vendor/icons/department.svg" alt="" class="w-9 h-9"></span>
+        <h3 class="mt-4 font-head font-black text-[15px]">یک خانه برای همه‌چیز</h3>
+        <p class="mt-2 text-[13px] leading-6">پایانِ پراکندگیِ ابزارها؛ اخبار، آدم‌ها و کارها در یک‌جا.</p>
+      </div>
+      <div class="reveal why-card p-7 text-center">
+        <span class="why-ic" style="background:rgba(97,198,85,.12)"><img loading="lazy" decoding="async" src="/vendor/icons/planner.svg" alt="" class="w-9 h-9"></span>
+        <h3 class="mt-4 font-head font-black text-[15px]">آنبوردینگِ سریع‌تر</h3>
+        <p class="mt-2 text-[13px] leading-6">نیروی جدید از روزِ اول مسیرش را می‌بیند.</p>
+      </div>
+      <div class="reveal why-card p-7 text-center">
+        <span class="why-ic" style="background:rgba(1,142,245,.10)"><img loading="lazy" decoding="async" src="/vendor/icons/collaboration.svg" alt="" class="w-9 h-9"></span>
+        <h3 class="mt-4 font-head font-black text-[15px]">فرهنگ و تعلقِ سازمانی</h3>
+        <p class="mt-2 text-[13px] leading-6">اخبار، تولدها و قدردانی؛ حسِ یک‌تیم‌بودن.</p>
+      </div>
+      <div class="reveal why-card p-7 text-center">
+        <span class="why-ic" style="background:rgba(252,109,38,.12)"><img loading="lazy" decoding="async" src="/vendor/icons/alarm_clock.svg" alt="" class="w-9 h-9"></span>
+        <h3 class="mt-4 font-head font-black text-[15px]">صرفه‌جویی در زمان</h3>
+        <p class="mt-2 text-[13px] leading-6">جابه‌جاییِ کمتر میانِ نرم‌افزارها، تمرکزِ بیشتر روی کار.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPANIES STRIP ============ -->
+<section class="bg-white">
+  <div class="max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-24 py-12 text-center">
+    <p class="text-[18px] font-black text-slate-600 mb-8 reveal">سازمان‌هایی که وینتِـــــرا را انتخاب کرده‌اند</p>
+    <div class="marquee-wrap overflow-hidden reveal" style="mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)">
+    <div class="marquee items-center" style="gap:0">
+     <div class="logo-set flex items-center" style="gap:3.5rem; padding-inline-end:3.5rem">
+
+      <div class="brand inline-flex items-center">
+        <img src="/products/shared/logos/fateh.png" width="627" height="503" loading="lazy" decoding="async" alt="فاتح" class="h-10 w-auto">
+      </div>
+
+      <div class="brand inline-flex items-center">
+        <img src="/products/shared/logos/persol.webp" width="800" height="404" loading="lazy" decoding="async" alt="پرسال" class="h-10 w-auto">
+      </div>
+
+      <div class="brand inline-flex items-center">
+        <img src="/products/shared/logos/bazorg.png" width="133" height="133" loading="lazy" decoding="async" alt="بازرگ" class="h-10 w-auto">
+      </div>
+
+      <div class="brand inline-flex items-center">
+        <img src="/products/shared/logos/persore.png" width="266" height="122" loading="lazy" decoding="async" alt="پرسور" class="h-10 w-auto">
+      </div>
+
+      <div class="brand inline-flex items-center">
+        <img src="/products/shared/logos/pishtaz-solar.png" width="380" height="146" loading="lazy" decoding="async" alt="پیشتاز خورشید انرژی" class="h-10 w-auto">
+      </div>
+
+      <div class="brand inline-flex items-center">
+        <img src="/products/shared/logos/atiye-rooyan.png" width="326" height="273" loading="lazy" decoding="async" alt="آتیه رویان تجارت آریا" class="h-10 w-auto">
+      </div>
+
+      <div class="brand inline-flex items-center">
+        <img src="/products/shared/logos/shimiaei-zanjan.png" width="307" height="239" loading="lazy" decoding="async" alt="فراوری شیمیایی زنجان" class="h-10 w-auto">
+      </div>
+
+     </div><!-- /logo-set -->
+    </div><!-- /marquee -->
+    </div><!-- /marquee-wrap -->
+  </div>
+</section>
+
+<!-- ============ SHOWCASE VIDEO ============ -->
+<section class="bg-white">
+  <div class="max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-24 py-16">
+    <div class="reveal relative w-full aspect-[16/9] rounded-2xl overflow-hidden bg-navy flex items-center justify-center">
+      <video id="showcaseVideo" aria-label="ویدیوی معرفی وینترا" class="absolute inset-0 w-full h-full object-cover" src="/products/winterra/Wintera_Promo_v7.mp4#t=0.1" preload="metadata" playsinline></video>
+      <div id="showcaseOverlay" aria-hidden="true" class="absolute inset-0" style="background:linear-gradient(135deg, rgba(255,255,255,.06), rgba(255,255,255,0) 60%)"></div>
+      <button id="showcasePlay" type="button" aria-label="پخش ویدیو" class="relative z-10 flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white/90 hover:bg-white transition">
+        <svg viewBox="0 0 24 24" class="w-6 h-6 sm:w-7 sm:h-7 text-navy" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var v=document.getElementById('showcaseVideo'),b=document.getElementById('showcasePlay'),o=document.getElementById('showcaseOverlay');
+  b.addEventListener('click',function(){ b.remove(); o.remove(); v.controls=true; v.play(); });
+})();
+</script>
+
+<!-- ============ NUMBERS (open layout: fine grid + cyan glow, staggered RTL count-up) ============ -->
+<section class="relative bg-white overflow-hidden">
+  <!-- fine square grid, fading at top/bottom -->
+  <div aria-hidden="true" class="absolute inset-0 pointer-events-none" style="background-image:linear-gradient(rgba(48,155,244,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(48,155,244,.08) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 20%,#000 80%,transparent 100%),linear-gradient(to right,transparent 0%,#000 22%,#000 78%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent 0%,#000 20%,#000 80%,transparent 100%),linear-gradient(to right,transparent 0%,#000 22%,#000 78%,transparent 100%);mask-composite:intersect"></div>
+  <!-- soft cyan glow behind the numbers (contained ellipse — fades out before section edges) -->
+  <div aria-hidden="true" class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse 42% 44% at 50% 50%, rgba(125,205,255,.38), transparent)"></div>
+
+  <div class="relative max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-24 py-24">
+    <div id="statsRow" class="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12 text-center">
+      <div class="stat-item">
+        <div class="stat-num text-navy" data-count="300" data-prefix="+">۰</div>
+        <p class="mt-3 text-[14px] font-bold text-slate-800">کاربرِ فعال</p>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num text-navy" data-count="30" data-prefix="+">۰</div>
+        <p class="mt-3 text-[14px] font-bold text-slate-800">ماژولِ آماده استفاده</p>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num text-navy" data-count="100" data-suffix="٪">۰</div>
+        <p class="mt-3 text-[14px] font-bold text-slate-800">فارسی و قابل سفارشی‌سازی</p>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num text-navy" data-count="98" data-suffix="٪">۰</div>
+        <p class="mt-3 text-[14px] font-bold text-slate-800">رضایتِ کاربران</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THEMES — accordion + synced product media ============ -->
+<section id="features" class="relative isolate overflow-hidden bg-white">
+
+  <div class="max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-24 pt-16 pb-8 relative">
+    <div class="grid lg:grid-cols-2 gap-12 items-start">
+
+      <!-- RIGHT (RTL-first): accordion -->
+      <div class="reveal">
+        <span class="eyebrow inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-peri text-sky">حوزه‌های تحت پوشش</span>
+        <h2 class="h-xl mt-4">یک پلتفرم برای <span class="ink">هر بخشِ سازمان</span></h2>
+
+        <div id="featAcc" class="mt-8 lg:max-w-[460px]">
+          <!-- items injected by JS -->
+        </div>
+      </div>
+
+      <!-- LEFT: product media (desktop) — bracketed, aligned with the cards -->
+      <div class="reveal hidden lg:block lg:mt-28">
+        <div class="bracketed mx-auto max-w-[520px]">
+          <span class="br br-tr"></span><span class="br br-tl"></span><span class="br br-br"></span><span class="br br-bl"></span>
+          <div class="frame relative bg-white">
+            <div class="h-9 bg-slate-50 border-b border-slate-100 flex items-center gap-1.5 px-4">
+              <span class="w-3 h-3 rounded-full bg-rose-300"></span>
+              <span class="w-3 h-3 rounded-full bg-amber-300"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-300"></span>
+              <span id="featCaption" class="mx-auto text-[11px] text-slate-400">ارتباطات و فرهنگ</span>
+            </div>
+            <div class="relative aspect-[16/11] overflow-hidden bg-slate-100">
+              <img id="featMedia" src="/products/winterra/feat-content.webp" alt="نمای محصول وینترا" width="960" height="540" style="object-fit:contain" loading="lazy" decoding="async" class="feat-media-img absolute inset-0 w-full h-full object-cover object-top">
+              <span class="absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/55 text-white text-[11px] backdrop-blur">
+                <svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor"><path d="M3 2l7 4-7 4z"/></svg>
+                ویدئوی محصول
+              </span>
+            </div>
+          </div>
+        </div>
+        <div id="featDots" class="flex justify-center items-center gap-2 mt-6"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODULES GRID ============ -->
+<section id="modules">
+  <div class="max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-24 pt-8 pb-16">
+    <div class="text-center max-w-[620px] mx-auto reveal">
+      <span class="eyebrow inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-peri text-sky">قابلیت‌ها و ویژگی‌ها</span>
+      <h2 class="h-xl mt-4">ماژول های <span class="ink">وینتِـــــرا</span></h2>
+      <p class="mt-3 text-[14px] text-slate-500">هر ماژول مستقل، آماده و قابلِ فعال‌سازی؛ آن‌چه را نیاز دارید انتخاب کنید.</p>
+    </div>
+
+    <div id="moduleGrid" class="mt-10 flex flex-wrap justify-center gap-2.5 max-w-[860px] mx-auto"></div>
+  </div>
+</section>
+
+<!-- ============ WHITE-LABEL ============ -->
+<section id="whitelabel" class="relative overflow-hidden bg-white">
+  <!-- decorative dotted grids + violet blob (image motif) -->
+  <div aria-hidden="true" class="absolute top-12 right-10 w-28 h-24 dotgrid opacity-70 hidden md:block"></div>
+  <div aria-hidden="true" class="absolute bottom-10 left-[44%] w-24 h-20 dotgrid opacity-70 hidden md:block"></div>
+
+  <div class="relative max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-24 py-16">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+
+      <!-- RIGHT (RTL-first): heading + CTA -->
+      <div class="reveal text-center lg:text-right">
+        <span class="eyebrow inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-peri text-violet">سفیدبرچسب</span>
+        <div class="flex items-center gap-4 justify-center lg:justify-start mt-4">
+          <span class="inline-grid place-items-center w-14 h-14 rounded-2xl shrink-0" style="background:rgba(100,83,243,.08)"><img loading="lazy" decoding="async" src="/vendor/icons/template.svg" alt="" class="w-9 h-9"></span>
+          <h2 class="h-xl">سفارشی‌سازی اختصاصیِ <span class="ink">وینتِـــــرا</span><br>برای ارگان‌ها و سازمان‌ها</h2>
+        </div>
+        <p class="mt-4 text-[15px] text-slate-500 leading-8">وینتِـــــرا را با نام، لوگو و هویت بصری برند خودتان سفارشی‌سازی کنید؛ تجربه‌ای یکپارچه برای کارکنان خلق کنید و برند کارفرمایی خود را تقویت کنید.</p>
+        <button type="button" class="btn btn-violet mt-7 text-[15px] px-8" data-modal-open>همین حالا سفارش دهید</button>
+      </div>
+
+      <!-- LEFT: two feature cards -->
+      <div class="reveal grid sm:grid-cols-2 gap-5">
+        <!-- theme color card -->
+        <div class="card lift p-6 text-center">
+          <span class="inline-grid place-items-center w-12 h-12 rounded-2xl mx-auto mb-4" style="background:rgba(100,83,243,.08)"><img loading="lazy" decoding="async" src="/vendor/icons/edit_image.svg" alt="" class="w-8 h-8"></span>
+          <div class="grid place-items-center h-10 mb-5">
+            <div dir="ltr" class="flex h-3 rounded-full overflow-hidden w-full max-w-[190px]" style="box-shadow:0 3px 9px -3px rgba(46,50,125,.45)">
+              <span class="flex-1" style="background:#2e327d"></span>
+              <span class="flex-1" style="background:#3f3aa6"></span>
+              <span class="flex-1" style="background:#2e6fd6"></span>
+              <span class="flex-1" style="background:#309bf4"></span>
+              <span class="flex-1" style="background:#7aa9f5"></span>
+              <span class="flex-1" style="background:#bcd6fb"></span>
+              <span class="flex-1" style="background:#e7f0ff"></span>
+            </div>
+          </div>
+          <h3 class="font-head font-black text-[16px] text-navy">تغییر رنگ تم</h3>
+          <p class="mt-2 text-[13px] text-slate-600 leading-7">امکان سفارشی‌سازی رنگ تمِ وینتِـــــرا به رنگ سازمانیِ موردِ نظر.</p>
+        </div>
+        <!-- logo card -->
+        <div class="card lift p-6 text-center">
+          <span class="inline-grid place-items-center w-12 h-12 rounded-2xl mx-auto mb-4" style="background:rgba(100,83,243,.08)"><img loading="lazy" decoding="async" src="/vendor/icons/synchronize.svg" alt="" class="w-8 h-8"></span>
+          <div class="grid place-items-center h-10 mb-5">
+            <span class="font-head font-black text-[26px] text-violet" style="letter-spacing:-.02em">Logo</span>
+          </div>
+          <h3 class="font-head font-black text-[16px] text-navy">تغییر لوگو</h3>
+          <p class="mt-2 text-[13px] text-slate-600 leading-7">امکان تغییر لوگوِ وینتِـــــرا به لوگوِ ارگان یا سازمانِ موردِ نظر.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- connector -->
+<div class="connector reveal" aria-hidden="true"><div class="dline"></div><div class="ddot"></div></div>
+
+<!-- ============ PRICING ============ -->
+<section id="pricing" class="bg-white">
+  <div class="max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-24 py-16">
+    <div class="text-center max-w-[620px] mx-auto reveal">
+      <span class="eyebrow inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-slate-200 text-sky">قیمت‌گذاری</span>
+      <h2 class="h-xl mt-4">پلنی متناسب با <span class="ink">اندازهٔ سازمانِ شما</span></h2>
+      <p class="mt-3 text-[14px] text-slate-500">با تعداد کاربر و ماژول‌های مورد نیاز، پلنِ مناسب را انتخاب کنید.</p>
+    </div>
+
+    <!-- Raychat-style connected plan columns -->
+    <div class="reveal mt-12 rounded-2xl border border-slate-200 overflow-hidden bg-white shadow-sm">
+      <div id="pricingCols" class="flex flex-col lg:flex-row divide-y lg:divide-y-0 lg:divide-x lg:divide-x-reverse divide-slate-200"></div>
+    </div>
+
+    <!-- module availability table -->
+    <div class="reveal mt-14">
+      <h3 class="text-center font-head font-black text-[20px] text-navy">مقایسه کامل پلن‌ها</h3>
+      <p class="text-center mt-2 text-[13px] text-slate-500 mb-7">با مقایسه امکانات هر پلن، مناسب‌ترین گزینه را برای سازمان خود انتخاب کنید.</p>
+      <div class="card overflow-hidden bg-white">
+        <div class="overflow-x-auto">
+          <table class="w-full text-right border-collapse min-w-[680px]">
+            <thead><tr id="modTableHead"></tr></thead>
+            <tbody id="modTableBody" class="text-[13px]"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="bg-white">
+  <div class="max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-24 py-16">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <!-- content (right in RTL) -->
+      <div class="reveal text-center lg:text-right">
+        <span class="eyebrow inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-peri text-sky">دربارهٔ ما</span>
+        <h2 class="h-xl mt-4">داستان <span class="ink">وینتِـــــرا</span></h2>
+        <p class="mt-5 text-[14px] text-slate-600 leading-8">داستان Winterra از یک نیاز ساده اما واقعی در شرکت پرسال شروع شد؛ مدیریت و تخصیص پارکینگ کارکنان. برای حل این مسئله، اپلیکیشنی طراحی کردیم که امکان رزرو شفاف و منصفانه پارکینگ را فراهم می‌کرد. استقبال کارکنان از این راهکار، ایده‌ای بزرگ‌تر را شکل داد: ایجاد بستری یکپارچه برای پاسخ‌گویی به نیازهای روزمره سازمان. به‌تدریج قابلیت‌هایی مانند پروفایل کارکنان، تقویم مناسبت‌ها، آنبوردینگ، تیکتینگ، مستندات سازمانی و ده‌ها ماژول دیگر به آن اضافه شد. با استقبال سازمان‌های دیگر، این راهکار داخلی به یک محصول مستقل و حرفه‌ای تبدیل شد: <b>Winterra</b>؛ نامی برگرفته از Win + Integration + Terra که مفاهیم موفقیت، یکپارچگی و سرزمین را در کنار هم قرار می‌دهد؛ سرزمینی که همه ابزارها، اطلاعات و فرآیندهای سازمان در آن به‌صورت یکپارچه در کنار هم قرار می‌گیرند. امروز Winterra در مسیر تبدیل شدن به یک Non-ERP Platform قدرتمند قرار دارد؛ پلتفرمی هوشمند، یکپارچه و منعطف که تجربه کارکنان، همکاری تیم‌ها و مدیریت فرآیندهای روزمره سازمان را در یک بستر واحد متحول می‌کند.</p>
+        <!-- slogan — gradient typography, no card -->
+        <div class="mt-8 relative text-center lg:text-right">
+          <svg aria-hidden="true" class="absolute -top-4 right-2 lg:right-auto lg:left-[38%] w-4 h-4" viewBox="0 0 16 16"><path d="M8 1 C8.6 6 10 7.4 15 8 C10 8.6 8.6 10 8 15 C7.4 10 6 8.6 1 8 C6 7.4 7.4 6 8 1 Z" fill="var(--sky)"/></svg>
+          <p class="font-head font-black leading-tight" dir="ltr" style="font-size:30px;letter-spacing:-.01em;background:linear-gradient(90deg,var(--sky),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent">One platform, Every workplace.</p>
+          <svg aria-hidden="true" class="absolute -bottom-3 left-2 lg:left-auto lg:right-[36%] w-3 h-3" viewBox="0 0 16 16"><path d="M8 1 C8.6 6 10 7.4 15 8 C10 8.6 8.6 10 8 15 C7.4 10 6 8.6 1 8 C6 7.4 7.4 6 8 1 Z" fill="var(--violet)"/></svg>
+          <p class="mt-3 text-[13px] text-slate-500">یک پلتفرم، برای هر محیطِ کاری</p>
+        </div>
+      </div>
+      <!-- animation (left in RTL) -->
+      <div class="reveal scene-about-left">
+        <div id="storyLottie" class="rounded-2xl w-full max-w-[480px]" role="img" aria-label="انیمیشن داستان وینترا"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" class="bg-white">
+  <div class="max-w-[820px] mx-auto px-6 sm:px-10 lg:px-24 py-16">
+    <div class="text-center reveal">
+      <span class="eyebrow inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-slate-200 text-sky">
+        <img loading="lazy" decoding="async" src="/vendor/icons/faq.svg" alt="" class="w-4 h-4">
+        سوالات متداول
+      </span>
+      <h2 class="h-xl mt-4">پاسخِ <span class="ink">پرسش‌های پرتکرار</span></h2>
+    </div>
+    <!-- Rendered server-side, not by winterra.js: AI crawlers (GPTBot, ClaudeBot,
+         PerplexityBot, CCBot) do not run JavaScript, so a JS-built accordion is
+         invisible to them. winterra.js only wires up the open/close behaviour. -->
+    <div id="faqList" class="mt-10 space-y-3">
+      <div class="reveal card bg-white overflow-hidden">
+        <h3 class="m-0"><button type="button" class="faq-q w-full flex items-center justify-between gap-3 text-right p-5" aria-expanded="false">
+          <span class="text-[14px] font-bold text-navy">آیا امکان سفارشی‌سازی وینترا برای سازمان ما وجود دارد؟</span>
+          <span class="faq-ic text-sky text-xl leading-none transition-transform" aria-hidden="true">+</span>
+        </button></h3>
+        <div class="faq-body"><p class="px-5 pb-5 text-[13px] text-slate-600 leading-7">بله. وینترا امکان سفارشی‌سازی ظاهر نرم‌افزار شامل لوگو، پالت رنگی، تصویر پس‌زمینه، شعار سازمان، صفحه ورود و برخی تنظیمات اختصاصی را فراهم می‌کند. این قابلیت در پلن Premium ارائه می‌شود. برای بررسی نیازهای اختصاصی سازمان خود با تیم فروش تماس بگیرید.</p></div>
+      </div>
+      <div class="reveal card bg-white overflow-hidden">
+        <h3 class="m-0"><button type="button" class="faq-q w-full flex items-center justify-between gap-3 text-right p-5" aria-expanded="false">
+          <span class="text-[14px] font-bold text-navy">نحوه استقرار (Deployment) نرم‌افزار چگونه است؟</span>
+          <span class="faq-ic text-sky text-xl leading-none transition-transform" aria-hidden="true">+</span>
+        </button></h3>
+        <div class="faq-body"><p class="px-5 pb-5 text-[13px] text-slate-600 leading-7">در حال حاضر وینترا به‌صورت SaaS ارائه نمی‌شود. نرم‌افزار متناسب با زیرساخت سازمان شما به‌صورت On-Premise یا بر بستر Platform as a Service (PaaS) پیاده‌سازی و راه‌اندازی خواهد شد.</p></div>
+      </div>
+      <div class="reveal card bg-white overflow-hidden">
+        <h3 class="m-0"><button type="button" class="faq-q w-full flex items-center justify-between gap-3 text-right p-5" aria-expanded="false">
+          <span class="text-[14px] font-bold text-navy">اطلاعات و محتوای نرم‌افزار چگونه وارد می‌شود؟</span>
+          <span class="faq-ic text-sky text-xl leading-none transition-transform" aria-hidden="true">+</span>
+        </button></h3>
+        <div class="faq-body"><p class="px-5 pb-5 text-[13px] text-slate-600 leading-7">پس از استقرار نرم‌افزار، تیم وینترا در کنار شما خواهد بود تا فرآیند راه‌اندازی و ورود اطلاعات به‌درستی انجام شود. تهیه محتوای سازمانی مانند تصاویر، ویدئوها، مستندات، دستورالعمل‌ها و سایر اطلاعات بر عُهده سازمان مشتری است.</p></div>
+      </div>
+      <div class="reveal card bg-white overflow-hidden">
+        <h3 class="m-0"><button type="button" class="faq-q w-full flex items-center justify-between gap-3 text-right p-5" aria-expanded="false">
+          <span class="text-[14px] font-bold text-navy">آیا تیم وینترا در تهیه محتوا نیز همکاری می‌کند؟</span>
+          <span class="faq-ic text-sky text-xl leading-none transition-transform" aria-hidden="true">+</span>
+        </button></h3>
+        <div class="faq-body"><p class="px-5 pb-5 text-[13px] text-slate-600 leading-7">بله. در صورت نیاز، تیم وینترا می‌تواند در تولید محتوای موردنیاز مانند ویدئوهای آنبوردینگ، طراحی تصاویر، ساخت بنرها، تدوین مستندات و سایر محتواهای موردنیاز همکاری کند. این خدمات خارج از قرارداد اصلی بوده و به‌صورت پروژه‌ای ارائه می‌شود.</p></div>
+      </div>
+      <div class="reveal card bg-white overflow-hidden">
+        <h3 class="m-0"><button type="button" class="faq-q w-full flex items-center justify-between gap-3 text-right p-5" aria-expanded="false">
+          <span class="text-[14px] font-bold text-navy">آیا نرم‌افزار وینترا استانداردهای امنیتی را رعایت می‌کند؟</span>
+          <span class="faq-ic text-sky text-xl leading-none transition-transform" aria-hidden="true">+</span>
+        </button></h3>
+        <div class="faq-body"><p class="px-5 pb-5 text-[13px] text-slate-600 leading-7">بله. امنیت یکی از مهم‌ترین اصول طراحی وینترا بوده است. در توسعه نرم‌افزار از استانداردهای روز امنیتی، کنترل سطوح دسترسی، احراز هویت، ثبت رویدادها و سایر مکانیزم‌های امنیتی استفاده شده تا اطلاعات سازمان با بالاترین سطح حفاظت نگهداری شود.</p></div>
+      </div>
+      <div class="reveal card bg-white overflow-hidden faq-extra hidden">
+        <h3 class="m-0"><button type="button" class="faq-q w-full flex items-center justify-between gap-3 text-right p-5" aria-expanded="false">
+          <span class="text-[14px] font-bold text-navy">آیا خرید نرم‌افزار شامل خدمات پشتیبانی است؟</span>
+          <span class="faq-ic text-sky text-xl leading-none transition-transform" aria-hidden="true">+</span>
+        </button></h3>
+        <div class="faq-body"><p class="px-5 pb-5 text-[13px] text-slate-600 leading-7">بله. در طول مدت اشتراک، خدمات پشتیبانی و رفع مشکلات نرم‌افزار ارائه می‌شود. همچنین در مرحله پیاده‌سازی، تیم وینترا تا راه‌اندازی کامل سیستم در کنار سازمان خواهد بود. پس از پایان مدت اشتراک، برای ادامه دریافت به‌روزرسانی‌ها و خدمات پشتیبانی لازم است اشتراک تمدید شود.</p></div>
+      </div>
+      <div class="reveal card bg-white overflow-hidden faq-extra hidden">
+        <h3 class="m-0"><button type="button" class="faq-q w-full flex items-center justify-between gap-3 text-right p-5" aria-expanded="false">
+          <span class="text-[14px] font-bold text-navy">آیا امکان توسعه قابلیت‌های اختصاصی برای سازمان ما وجود دارد؟</span>
+          <span class="faq-ic text-sky text-xl leading-none transition-transform" aria-hidden="true">+</span>
+        </button></h3>
+        <div class="faq-body"><p class="px-5 pb-5 text-[13px] text-slate-600 leading-7">بله، در صورت نیاز سازمان شما به قابلیت یا ماژول اختصاصی، درخواست شما توسط تیم فنی و محصول از نظر نیازمندی‌ها، امکان‌سنجی فنی و میزان تقاضای بازار بررسی می‌شود. در صورت تأیید، قابلیت یا ماژول موردنظر توسعه یافته و به نرم‌افزار اضافه خواهد شد.</p></div>
+      </div>
+      <div class="reveal card bg-white overflow-hidden faq-extra hidden">
+        <h3 class="m-0"><button type="button" class="faq-q w-full flex items-center justify-between gap-3 text-right p-5" aria-expanded="false">
+          <span class="text-[14px] font-bold text-navy">آیا امکان اتصال وینترا به سایر نرم‌افزارهای سازمان وجود دارد؟</span>
+          <span class="faq-ic text-sky text-xl leading-none transition-transform" aria-hidden="true">+</span>
+        </button></h3>
+        <div class="faq-body"><p class="px-5 pb-5 text-[13px] text-slate-600 leading-7">بله. وینترا قابلیت یکپارچه‌سازی با سامانه‌های مختلف مانند ERP، Active Directory، منابع انسانی، اتوماسیون اداری، سیستم حضور و غیاب و سایر سرویس‌ها از طریق API را دارد. پیاده‌سازی و توسعه این یکپارچه‌سازی‌ها به‌عنوان خدمات تکمیلی ارائه می‌شود و بسته به نیاز سازمان، مستلزم برآورد و هزینه جداگانه خواهد بود.</p></div>
+      </div>
+      <div class="reveal card bg-white overflow-hidden faq-extra hidden">
+        <h3 class="m-0"><button type="button" class="faq-q w-full flex items-center justify-between gap-3 text-right p-5" aria-expanded="false">
+          <span class="text-[14px] font-bold text-navy">آیا کاربران می‌توانند سطح دسترسی متفاوت داشته باشند؟</span>
+          <span class="faq-ic text-sky text-xl leading-none transition-transform" aria-hidden="true">+</span>
+        </button></h3>
+        <div class="faq-body"><p class="px-5 pb-5 text-[13px] text-slate-600 leading-7">بله. از طریق پنل مدیریت، مدیر سیستم می‌تواند دسترسی کاربران را به ماژول‌های مختلف وینترا مدیریت و تعیین کند. همچنین در برخی از ماژول‌ها، امکان تعریف سطوح دسترسی جزئی‌تر و متناسب با نقش هر کاربر نیز وجود دارد تا هر فرد فقط به اطلاعات و امکانات موردنیاز خود دسترسی داشته باشد.</p></div>
+      </div>
+      <div class="reveal card bg-white overflow-hidden faq-extra hidden">
+        <h3 class="m-0"><button type="button" class="faq-q w-full flex items-center justify-between gap-3 text-right p-5" aria-expanded="false">
+          <span class="text-[14px] font-bold text-navy">آیا امکان افزودن ماژول‌های جدید در آینده وجود دارد؟</span>
+          <span class="faq-ic text-sky text-xl leading-none transition-transform" aria-hidden="true">+</span>
+        </button></h3>
+        <div class="faq-body"><p class="px-5 pb-5 text-[13px] text-slate-600 leading-7">بله. وینترا یک پلتفرم توسعه‌پذیر است و ماژول‌های جدید به‌صورت مستمر به آن اضافه می‌شوند. همچنین امکان توسعه ماژول‌های اختصاصی متناسب با نیاز سازمان نیز وجود دارد.</p></div>
+      </div>
+      <div class="reveal card bg-white overflow-hidden faq-extra hidden">
+        <h3 class="m-0"><button type="button" class="faq-q w-full flex items-center justify-between gap-3 text-right p-5" aria-expanded="false">
+          <span class="text-[14px] font-bold text-navy">فرآیند پیاده‌سازی وینترا چقدر زمان می‌برد؟</span>
+          <span class="faq-ic text-sky text-xl leading-none transition-transform" aria-hidden="true">+</span>
+        </button></h3>
+        <div class="faq-body"><p class="px-5 pb-5 text-[13px] text-slate-600 leading-7">پیاده‌سازی وینترا حداکثر تا یک ماه پس از عقد قرارداد انجام می‌شود. این فرآیند شامل نصب و راه‌اندازی نرم‌افزار، تنظیمات اولیه، آموزش کاربران و مدیران سیستم و آماده‌سازی برای بهره‌برداری است. در صورت درخواست سفارشی‌سازی یا یکپارچه‌سازی با سایر سامانه‌های سازمان، زمان اجرای این بخش‌ها به‌صورت جداگانه برآورد و اعلام خواهد شد.</p></div>
+      </div>
+      <div class="reveal card bg-white overflow-hidden faq-extra hidden">
+        <h3 class="m-0"><button type="button" class="faq-q w-full flex items-center justify-between gap-3 text-right p-5" aria-expanded="false">
+          <span class="text-[14px] font-bold text-navy">آیا امکان آزمایش نرم‌افزار قبل از خرید وجود دارد؟</span>
+          <span class="faq-ic text-sky text-xl leading-none transition-transform" aria-hidden="true">+</span>
+        </button></h3>
+        <div class="faq-body"><p class="px-5 pb-5 text-[13px] text-slate-600 leading-7">بله. پس از برگزاری جلسه معرفی محصول، امکان ارائه نسخه نمایشی (Demo) برای آشنایی با قابلیت‌ها و امکانات وینترا فراهم است. همچنین به‌زودی نسخه آنلاین دموی نرم‌افزار نیز از طریق وب‌سایت در دسترس خواهد بود تا علاقه‌مندان بتوانند به‌صورت مستقل با محیط و امکانات آن آشنا شوند.</p></div>
+      </div>
+      <div class="reveal card bg-white overflow-hidden faq-extra hidden">
+        <h3 class="m-0"><button type="button" class="faq-q w-full flex items-center justify-between gap-3 text-right p-5" aria-expanded="false">
+          <span class="text-[14px] font-bold text-navy">آیا پس از خرید، به‌روزرسانی‌های نرم‌افزار را دریافت خواهیم کرد؟</span>
+          <span class="faq-ic text-sky text-xl leading-none transition-transform" aria-hidden="true">+</span>
+        </button></h3>
+        <div class="faq-body"><p class="px-5 pb-5 text-[13px] text-slate-600 leading-7">بله. به‌روزرسانی‌های نرم‌افزار بر اساس پلن خریداری‌شده در اختیار سازمان قرار می‌گیرد. در صورتی که قابلیت یا بهبود جدید در پلن شما ارائه شده باشد، امکان استفاده از آن را خواهید داشت. همچنین اگر نسخه On-Premises را تهیه کرده باشید، تیم فنی وینترا با هماهنگی، به محیط شما متصل شده و فرآیند نصب و اعمال به‌روزرسانی‌ها را انجام خواهد داد.</p></div>
+      </div>
+      <div class="reveal card bg-white overflow-hidden faq-extra hidden">
+        <h3 class="m-0"><button type="button" class="faq-q w-full flex items-center justify-between gap-3 text-right p-5" aria-expanded="false">
+          <span class="text-[14px] font-bold text-navy">آیا اطلاعات سازمان ما محرمانه باقی می‌ماند؟</span>
+          <span class="faq-ic text-sky text-xl leading-none transition-transform" aria-hidden="true">+</span>
+        </button></h3>
+        <div class="faq-body"><p class="px-5 pb-5 text-[13px] text-slate-600 leading-7">بله. تمامی اطلاعات متعلق به سازمان شماست و تیم وینترا خود را متعهد به حفظ محرمانگی داده‌ها می‌داند. در صورت نیاز نیز قرارداد عدم افشای اطلاعات (NDA) منعقد خواهد شد.</p></div>
+      </div>
+      <div class="reveal card bg-white overflow-hidden faq-extra hidden">
+        <h3 class="m-0"><button type="button" class="faq-q w-full flex items-center justify-between gap-3 text-right p-5" aria-expanded="false">
+          <span class="text-[14px] font-bold text-navy">آیا محدودیتی در تعداد کاربران وجود دارد؟</span>
+          <span class="faq-ic text-sky text-xl leading-none transition-transform" aria-hidden="true">+</span>
+        </button></h3>
+        <div class="faq-body"><p class="px-5 pb-5 text-[13px] text-slate-600 leading-7">تعداد کاربران مجاز بر اساس پلن انتخابی شما تعیین می‌شود. جزئیات سقف کاربران هر پلن در بخش معرفی پلن‌ها ارائه شده است. در صورتی که پس از خرید نیاز به افزایش تعداد کاربران داشته باشید، این امکان از طریق ارتقای پلن یا خرید ظرفیت اضافی و با پرداخت هزینه جداگانه فراهم خواهد بود.</p></div>
+      </div>
+      <div class="reveal card bg-white overflow-hidden faq-extra hidden">
+        <h3 class="m-0"><button type="button" class="faq-q w-full flex items-center justify-between gap-3 text-right p-5" aria-expanded="false">
+          <span class="text-[14px] font-bold text-navy">امنیت داده‌ها در وینترا چگونه تامین می‌شود؟</span>
+          <span class="faq-ic text-sky text-xl leading-none transition-transform" aria-hidden="true">+</span>
+        </button></h3>
+        <div class="faq-body"><p class="px-5 pb-5 text-[13px] text-slate-600 leading-7">امنیت داده‌ها در سامانه ما به‌صورت چندلایه تامین می‌شود؛ یعنی فقط به یک مکانیزم متکی نیستیم. دسترسی هر کاربر بر اساس نقش و سطح مجوز کنترل می‌شود، اطلاعات حساس در مسیر انتقال با HTTPS/TLS محافظت می‌شود، داده‌های حساس در صورت نیاز در پایگاه‌داده یا در سطح اپلیکیشن رمزنگاری می‌شوند، ورودی‌ها اعتبارسنجی و برای جلوگیری از SQL Injection به‌صورت امن پردازش می‌شوند، و اکثر رویدادهای مهم برای پیگیری و Audit ثبت می‌گردد. همچنین دسترسی به دیتابیس و سرور محدود است و روی تنظیمات و به‌روزرسانی‌های امنیتی هم کنترل داریم.</p></div>
+      </div>
+    </div>
+    <div id="faqMoreWrap" class="text-center mt-7">
+      <button id="faqMore" type="button" class="btn btn-ghost px-8">مشاهده بیشتر</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="bg-white">
+  <div class="max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-24 py-16">
+    <div class="grid lg:grid-cols-2 gap-12">
+      <div class="reveal lg:flex lg:flex-col">
+        <span class="eyebrow inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cream text-navy self-start">درخواست دمو</span>
+        <h2 class="h-xl mt-4">آماده‌ی <span class="ink">شروع</span> هستید؟</h2>
+        <p class="mt-3 text-[14px] text-slate-600 leading-7">درخواست خود را ثبت کنید تا کارشناسان ما برای یک دموی رایگان تماس بگیرند.</p>
+
+        <div class="mt-8 space-y-4">
+          <div class="flex items-center gap-3">
+            <img loading="lazy" decoding="async" src="/vendor/icons/phone.svg" class="w-6 h-6" alt="">
+            <div><p class="text-[13px] font-bold text-navy">۰۲۱-۷۹۸۸۵ <span class="text-slate-400 font-normal">(داخلی ۳۰۶)</span></p></div>
+          </div>
+          <div class="flex items-center gap-3">
+            <img loading="lazy" decoding="async" src="/vendor/icons/feedback.svg" class="w-6 h-6" alt="">
+            <p class="text-[13px] font-bold text-navy">info@persolbs.com</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <img loading="lazy" decoding="async" src="/vendor/icons/home.svg" class="w-6 h-6" alt="">
+            <p class="text-[13px] text-slate-700">تهران، الهیه، خیابان بیدار، پلاک ۵، طبقه ۷، واحد ۳۹</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <img loading="lazy" decoding="async" src="/vendor/icons/alarm_clock.svg" class="w-6 h-6" alt="">
+            <p class="text-[13px] text-slate-700">پاسخگویی در کمتر از ۲۴ ساعت کاری</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal card p-7" style="background:#f5f6fb">
+        <form id="demoForm" class="space-y-4" data-contact-form>
+          <a href="/?proposal=winterra" class="btn btn-primary w-full justify-center">ارسال درخواست</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+</main>
+
+<footer class="relative overflow-hidden text-white" style="background:var(--hero-grad)">
+  <!-- top-center notch (hero motif) -->
+  <svg class="absolute top-0 left-1/2 -translate-x-1/2" style="width:200px;height:46px;z-index:3" viewBox="0 0 200 46" fill="none" aria-hidden="true" preserveAspectRatio="none">
+    <path d="M0,0 L62,0 C84,0 80,42 100,42 C120,42 116,0 138,0 L200,0 Z" fill="#fff"/>
+  </svg>
+  <!-- dotted grid overlay (hero motif) -->
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0" style="background-image:radial-gradient(rgba(255,255,255,.5) 1px,transparent 1px);background-size:32px 32px;opacity:.12"></div>
+  <!-- glows (hero motif) -->
+  <div aria-hidden="true" class="absolute -bottom-28 right-[8%] w-96 h-96 rounded-full blur-3xl pointer-events-none" style="background:radial-gradient(closest-side,rgba(48,155,244,.4),transparent)"></div>
+  <div aria-hidden="true" class="absolute -top-10 left-[6%] w-[26rem] h-[26rem] rounded-full blur-3xl pointer-events-none" style="background:radial-gradient(closest-side,rgba(100,83,243,.35),transparent)"></div>
+
+  <div class="relative z-10 max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-24 pt-28 pb-14">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div>
+        <div class="flex items-center gap-2 mb-3">
+          <img src="/products/winterra/logos/winterra-logo-white.svg" alt="وینترا" width="365" height="91" loading="lazy" class="h-8 w-auto">
+        </div>
+        <p class="text-[13px] text-peri leading-6">پلتفرم یکپارچه‌ی سازمانی و پورتال کارکنان، با برندِ شما.</p>
+        <p class="mt-3 text-[12px] text-peri">محصولی از <a href="https://persolbs.com" class="font-bold text-white hover:underline">راهکارهای کسب و کار پرسال</a></p>
+      </div>
+      <div>
+        <h3 class="font-head font-black text-[14px] mb-3">دسترسی سریع</h3>
+        <ul class="space-y-2 text-[13px] text-peri">
+          <li><a href="#features" class="hover:text-white">ویژگی‌ها</a></li>
+          <li><a href="#modules" class="hover:text-white">ماژول‌ها</a></li>
+          <li><a href="#pricing" class="hover:text-white">قیمت‌ها</a></li>
+          <li><a href="#faq" class="hover:text-white">سوالات متداول</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-head font-black text-[14px] mb-3">تماس</h3>
+        <ul class="space-y-2 text-[13px] text-peri">
+          <li>۰۲۱-۷۹۸۸۵ (داخلی ۳۰۶)</li>
+          <li>info@persolbs.com</li>
+          <li>تهران، الهیه، خیابان بیدار، پلاک ۵، طبقه ۷، واحد ۳۹</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-head font-black text-[14px] mb-3">شبکه‌های اجتماعی</h3>
+        <div class="flex gap-3">
+          <a href="https://www.linkedin.com/showcase/pbs-winterra/" target="_blank" rel="noopener" aria-label="لینکدین" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M4 4h4v16H4zM6 2a2 2 0 110 4 2 2 0 010-4zM10 8h4v2c.7-1.3 2-2.3 4-2.3 3 0 4 2 4 5V20h-4v-6c0-1.5-.5-2.5-2-2.5s-2.3 1-2.3 2.5V20H10z"/></svg></a>
+        </div>
+        <div class="mt-5 flex gap-2 flex-wrap">
+          <span class="flex items-center gap-1.5 text-[11px] bg-white/10 rounded-full px-3 py-1.5"><i data-lucide="lock" class="w-4 h-4"></i>داده‌ی امن</span>
+          <span class="flex items-center gap-1.5 text-[11px] bg-white/10 rounded-full px-3 py-1.5"><i data-lucide="shield-check" class="w-4 h-4"></i>میزبانی داخلی</span>
+        </div>
+      </div>
+    </div>
+    <div class="mt-12 pt-6 border-t border-white/10 text-center text-[12px] text-peri">© ۲۰۲۶ وینتِـــــرا — تمامی حقوق محفوظ است.</div>
+  </div>
+</footer>
+
+<!-- Structured data. Kept in sync by hand with the visible FAQ markup above;
+     tests/faq-schema.test.mjs fails if the two drift apart. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://winterra.ir/#organization",
+      "name": "وینترا",
+      "alternateName": [
+        "Winterra",
+        "وینتِـــــرا"
+      ],
+      "url": "https://winterra.ir/",
+      "logo": "https://winterra.ir/winterra/logos/winterra-logo.svg",
+      "parentOrganization": {
+        "@type": "Organization",
+        "name": "راهکارهای کسب و کار پرسال",
+        "url": "https://persolbs.com"
+      },
+      "email": "info@persolbs.com",
+      "telephone": "+982179885",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "IR",
+        "addressLocality": "تهران",
+        "streetAddress": "الهیه، خیابان بیدار، پلاک ۵، طبقه ۷، واحد ۳۹"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/showcase/pbs-winterra/"
+      ],
+      "description": "وینترا، برند پلتفرم یکپارچه‌ی سازمانی و پورتال کارکنان از راهکارهای کسب و کار پرسال.",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Iran"
+      },
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "telephone": "+982179885",
+          "email": "info@persolbs.com",
+          "areaServed": "IR",
+          "availableLanguage": [
+            "fa",
+            "en"
+          ]
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://winterra.ir/#website",
+      "url": "https://winterra.ir/",
+      "name": "وینترا",
+      "inLanguage": "fa-IR",
+      "publisher": {
+        "@id": "https://winterra.ir/#organization"
+      },
+      "alternateName": [
+        "وینتِـــــرا"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://winterra.ir/#webpage",
+      "url": "https://winterra.ir/",
+      "name": "وینترا — همه‌چیزِ سازمان شما، در یک خانه",
+      "isPartOf": {
+        "@id": "https://winterra.ir/#website"
+      },
+      "inLanguage": "fa-IR",
+      "primaryImageOfPage": "https://winterra.ir/winterra/dashboard-hero.png",
+      "about": {
+        "@id": "https://winterra.ir/#software"
+      },
+      "description": "معرفی وینترا، پلتفرم یکپارچه‌ی سازمانی و پورتال کارکنان با امکان سفارشی‌سازی با برند سازمان.",
+      "datePublished": "2026-01-01",
+      "dateModified": "2026-08-26",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1",
+          "#faq h3",
+          "#faq .faq-body p"
+        ]
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://winterra.ir/#software",
+      "name": "وینترا",
+      "alternateName": [
+        "Winterra",
+        "وینتِـــــرا"
+      ],
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "Employee Portal / Intranet",
+      "operatingSystem": "Web",
+      "url": "https://winterra.ir/",
+      "screenshot": "https://winterra.ir/winterra/shot-dashboard.png?v=2",
+      "inLanguage": "fa-IR",
+      "publisher": {
+        "@id": "https://winterra.ir/#organization"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "رشد",
+          "price": "95000000",
+          "priceCurrency": "IRT",
+          "category": "لایسنس",
+          "url": "https://winterra.ir/#pricing",
+          "availability": "https://schema.org/InStock",
+          "priceValidUntil": "2027-03-20",
+          "description": "شروع سریع با ۶ ماژول پایه؛ تا ۲۵ کاربر، پشتیبانی با ثبت تیکت و ویدئوهای آموزشی. هزینه نگهداری سال اول ۳۸٬۰۰۰٬۰۰۰ تومان.",
+          "eligibleQuantity": {
+            "@type": "QuantitativeValue",
+            "name": "تعداد کاربر مجاز",
+            "maxValue": 25,
+            "unitText": "کاربر"
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "پریمیوم",
+          "price": "390000000",
+          "priceCurrency": "IRT",
+          "category": "لایسنس",
+          "url": "https://winterra.ir/#pricing",
+          "availability": "https://schema.org/InStock",
+          "priceValidUntil": "2027-03-20",
+          "description": "تمام ۱۹ ماژول وینترا برای سازمان‌های در حال رشد؛ تا ۵۰ کاربر، شامل سفارشی‌سازی ظاهر با برند سازمان. هزینه نگهداری سال اول ۱۵۶٬۰۰۰٬۰۰۰ تومان.",
+          "eligibleQuantity": {
+            "@type": "QuantitativeValue",
+            "name": "تعداد کاربر مجاز",
+            "maxValue": 50,
+            "unitText": "کاربر"
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "وی آی پی",
+          "price": "680000000",
+          "priceCurrency": "IRT",
+          "category": "لایسنس",
+          "url": "https://winterra.ir/#pricing",
+          "availability": "https://schema.org/InStock",
+          "priceValidUntil": "2027-03-20",
+          "description": "کامل‌ترین پلن؛ تا ۱۵۰ کاربر، تمام ۱۹ ماژول، سفارشی‌سازی اختصاصی، پشتیبانی تلفنی، ۱۰ ساعت آموزش اختصاصی و تا ۵۰ ساعت همکاری در تهیه محتوا. هزینه نگهداری سال اول ۲۷۲٬۰۰۰٬۰۰۰ تومان.",
+          "eligibleQuantity": {
+            "@type": "QuantitativeValue",
+            "name": "تعداد کاربر مجاز",
+            "maxValue": 150,
+            "unitText": "کاربر"
+          }
+        }
+      ],
+      "description": "وینترا یک پلتفرم یکپارچه‌ی سازمانی و پورتال کارکنان (اینترانت) فارسی و راست‌چین است که اخبار، پروفایل کارکنان، آنبوردینگ، وظایف، تیکتینگ، اسناد، تقویم و گزارش‌ها را در یک محیط واحد جمع می‌کند. به‌صورت On-Premise یا PaaS مستقر می‌شود، با برند سازمان سفیدبرچسب می‌شود و از طریق API با ERP، Active Directory و سامانه‌های منابع انسانی یکپارچه می‌گردد.",
+      "featureList": [
+        "پست و اعلانات سازمانی",
+        "اخبار و فیدها",
+        "تقویم سازمانی",
+        "پیام‌رسان داخلی",
+        "تسک بورد و مدیریت وظایف",
+        "سیستم تیکتینگ",
+        "مدیریت اسناد",
+        "رزرو فضا و منابع",
+        "گزارش‌ها و داشبورد",
+        "پروفایل کاربر",
+        "آنبوردینگ کارکنان",
+        "مدیریت مدارک",
+        "سطوح دسترسی و اختیارات",
+        "گالری تصاویر",
+        "فرصت‌های شغلی",
+        "پرسشنامه انرژی",
+        "رادیو زنده"
+      ],
+      "softwareHelp": {
+        "@id": "https://winterra.ir/#faq"
+      },
+      "audience": {
+        "@type": "BusinessAudience",
+        "audienceType": "سازمان‌ها، شرکت‌ها و ارگان‌های دارای بیش از ۵۰ کارمند"
+      },
+      "availableOnDevice": "مرورگر وب، موبایل"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://winterra.ir/#faq",
+      "inLanguage": "fa-IR",
+      "isPartOf": {
+        "@id": "https://winterra.ir/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "آیا امکان سفارشی‌سازی وینترا برای سازمان ما وجود دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله. وینترا امکان سفارشی‌سازی ظاهر نرم‌افزار شامل لوگو، پالت رنگی، تصویر پس‌زمینه، شعار سازمان، صفحه ورود و برخی تنظیمات اختصاصی را فراهم می‌کند. این قابلیت در پلن Premium ارائه می‌شود. برای بررسی نیازهای اختصاصی سازمان خود با تیم فروش تماس بگیرید."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "نحوه استقرار (Deployment) نرم‌افزار چگونه است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "در حال حاضر وینترا به‌صورت SaaS ارائه نمی‌شود. نرم‌افزار متناسب با زیرساخت سازمان شما به‌صورت On-Premise یا بر بستر Platform as a Service (PaaS) پیاده‌سازی و راه‌اندازی خواهد شد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "اطلاعات و محتوای نرم‌افزار چگونه وارد می‌شود؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "پس از استقرار نرم‌افزار، تیم وینترا در کنار شما خواهد بود تا فرآیند راه‌اندازی و ورود اطلاعات به‌درستی انجام شود. تهیه محتوای سازمانی مانند تصاویر، ویدئوها، مستندات، دستورالعمل‌ها و سایر اطلاعات بر عُهده سازمان مشتری است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا تیم وینترا در تهیه محتوا نیز همکاری می‌کند؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله. در صورت نیاز، تیم وینترا می‌تواند در تولید محتوای موردنیاز مانند ویدئوهای آنبوردینگ، طراحی تصاویر، ساخت بنرها، تدوین مستندات و سایر محتواهای موردنیاز همکاری کند. این خدمات خارج از قرارداد اصلی بوده و به‌صورت پروژه‌ای ارائه می‌شود."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا نرم‌افزار وینترا استانداردهای امنیتی را رعایت می‌کند؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله. امنیت یکی از مهم‌ترین اصول طراحی وینترا بوده است. در توسعه نرم‌افزار از استانداردهای روز امنیتی، کنترل سطوح دسترسی، احراز هویت، ثبت رویدادها و سایر مکانیزم‌های امنیتی استفاده شده تا اطلاعات سازمان با بالاترین سطح حفاظت نگهداری شود."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا خرید نرم‌افزار شامل خدمات پشتیبانی است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله. در طول مدت اشتراک، خدمات پشتیبانی و رفع مشکلات نرم‌افزار ارائه می‌شود. همچنین در مرحله پیاده‌سازی، تیم وینترا تا راه‌اندازی کامل سیستم در کنار سازمان خواهد بود. پس از پایان مدت اشتراک، برای ادامه دریافت به‌روزرسانی‌ها و خدمات پشتیبانی لازم است اشتراک تمدید شود."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا امکان توسعه قابلیت‌های اختصاصی برای سازمان ما وجود دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله، در صورت نیاز سازمان شما به قابلیت یا ماژول اختصاصی، درخواست شما توسط تیم فنی و محصول از نظر نیازمندی‌ها، امکان‌سنجی فنی و میزان تقاضای بازار بررسی می‌شود. در صورت تأیید، قابلیت یا ماژول موردنظر توسعه یافته و به نرم‌افزار اضافه خواهد شد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا امکان اتصال وینترا به سایر نرم‌افزارهای سازمان وجود دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله. وینترا قابلیت یکپارچه‌سازی با سامانه‌های مختلف مانند ERP، Active Directory، منابع انسانی، اتوماسیون اداری، سیستم حضور و غیاب و سایر سرویس‌ها از طریق API را دارد. پیاده‌سازی و توسعه این یکپارچه‌سازی‌ها به‌عنوان خدمات تکمیلی ارائه می‌شود و بسته به نیاز سازمان، مستلزم برآورد و هزینه جداگانه خواهد بود."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا کاربران می‌توانند سطح دسترسی متفاوت داشته باشند؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله. از طریق پنل مدیریت، مدیر سیستم می‌تواند دسترسی کاربران را به ماژول‌های مختلف وینترا مدیریت و تعیین کند. همچنین در برخی از ماژول‌ها، امکان تعریف سطوح دسترسی جزئی‌تر و متناسب با نقش هر کاربر نیز وجود دارد تا هر فرد فقط به اطلاعات و امکانات موردنیاز خود دسترسی داشته باشد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا امکان افزودن ماژول‌های جدید در آینده وجود دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله. وینترا یک پلتفرم توسعه‌پذیر است و ماژول‌های جدید به‌صورت مستمر به آن اضافه می‌شوند. همچنین امکان توسعه ماژول‌های اختصاصی متناسب با نیاز سازمان نیز وجود دارد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "فرآیند پیاده‌سازی وینترا چقدر زمان می‌برد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "پیاده‌سازی وینترا حداکثر تا یک ماه پس از عقد قرارداد انجام می‌شود. این فرآیند شامل نصب و راه‌اندازی نرم‌افزار، تنظیمات اولیه، آموزش کاربران و مدیران سیستم و آماده‌سازی برای بهره‌برداری است. در صورت درخواست سفارشی‌سازی یا یکپارچه‌سازی با سایر سامانه‌های سازمان، زمان اجرای این بخش‌ها به‌صورت جداگانه برآورد و اعلام خواهد شد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا امکان آزمایش نرم‌افزار قبل از خرید وجود دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله. پس از برگزاری جلسه معرفی محصول، امکان ارائه نسخه نمایشی (Demo) برای آشنایی با قابلیت‌ها و امکانات وینترا فراهم است. همچنین به‌زودی نسخه آنلاین دموی نرم‌افزار نیز از طریق وب‌سایت در دسترس خواهد بود تا علاقه‌مندان بتوانند به‌صورت مستقل با محیط و امکانات آن آشنا شوند."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا پس از خرید، به‌روزرسانی‌های نرم‌افزار را دریافت خواهیم کرد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله. به‌روزرسانی‌های نرم‌افزار بر اساس پلن خریداری‌شده در اختیار سازمان قرار می‌گیرد. در صورتی که قابلیت یا بهبود جدید در پلن شما ارائه شده باشد، امکان استفاده از آن را خواهید داشت. همچنین اگر نسخه On-Premises را تهیه کرده باشید، تیم فنی وینترا با هماهنگی، به محیط شما متصل شده و فرآیند نصب و اعمال به‌روزرسانی‌ها را انجام خواهد داد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا اطلاعات سازمان ما محرمانه باقی می‌ماند؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله. تمامی اطلاعات متعلق به سازمان شماست و تیم وینترا خود را متعهد به حفظ محرمانگی داده‌ها می‌داند. در صورت نیاز نیز قرارداد عدم افشای اطلاعات (NDA) منعقد خواهد شد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا محدودیتی در تعداد کاربران وجود دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "تعداد کاربران مجاز بر اساس پلن انتخابی شما تعیین می‌شود. جزئیات سقف کاربران هر پلن در بخش معرفی پلن‌ها ارائه شده است. در صورتی که پس از خرید نیاز به افزایش تعداد کاربران داشته باشید، این امکان از طریق ارتقای پلن یا خرید ظرفیت اضافی و با پرداخت هزینه جداگانه فراهم خواهد بود."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "امنیت داده‌ها در وینترا چگونه تامین می‌شود؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "امنیت داده‌ها در سامانه ما به‌صورت چندلایه تامین می‌شود؛ یعنی فقط به یک مکانیزم متکی نیستیم. دسترسی هر کاربر بر اساس نقش و سطح مجوز کنترل می‌شود، اطلاعات حساس در مسیر انتقال با HTTPS/TLS محافظت می‌شود، داده‌های حساس در صورت نیاز در پایگاه‌داده یا در سطح اپلیکیشن رمزنگاری می‌شوند، ورودی‌ها اعتبارسنجی و برای جلوگیری از SQL Injection به‌صورت امن پردازش می‌شوند، و اکثر رویدادهای مهم برای پیگیری و Audit ثبت می‌گردد. همچنین دسترسی به دیتابیس و سرور محدود است و روی تنظیمات و به‌روزرسانی‌های امنیتی هم کنترل داریم."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+
+
+<!-- ============ DEMO MODAL ============ -->
+<div id="demoModal" class="fixed inset-0 z-[100] hidden">
+  <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" data-modal-close></div>
+  <div class="relative z-10 flex items-center justify-center min-h-screen px-4 py-10">
+    <div class="relative w-full max-w-[560px] bg-white rounded-3xl shadow-2xl p-7 sm:p-10">
+      <button type="button" data-modal-close aria-label="بستن" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center hover:bg-slate-200 transition">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="text-center mb-6">
+        <h2 class="h-xl text-[22px] sm:text-[26px] text-navy">درخواست دمو</h2>
+        <p class="mt-3 text-[13.5px] text-slate-500 leading-7">درخواست خود را ثبت کنید تا کارشناسان ما برای ارائه دمو با شما تماس بگیرند.</p>
+      </div>
+      <form id="modalDemoForm" class="space-y-4" data-contact-form>
+          <a href="/?proposal=winterra" class="btn btn-primary w-full justify-center">ارسال درخواست</a>
+        </form>
+    </div>
+  </div>
+</div>
+
+<script src="/products/winterra/winterra.js?v=17" defer></script>
+<script src="/products/shared/a11y.js" defer></script>
+</body>
+</html>

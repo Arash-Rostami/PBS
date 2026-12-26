@@ -3,6 +3,9 @@ import { NextResponse } from 'next/server';
 const MAX_BODY_CHARS = 100 * 1024;
 
 async function parseJsonBody(request, maxLength = MAX_BODY_CHARS) {
+  if (Number(request.headers.get('content-length')) > maxLength * 4) {
+    throw new Error('Request body is too large');
+  }
   const raw = await request.text();
   if (!raw) {
     throw new Error('Request body is required');
@@ -22,7 +25,27 @@ async function parseJsonBody(request, maxLength = MAX_BODY_CHARS) {
   return body;
 }
 
+const WINDOW_MS = 60 * 1000;
+
 export const RequestService = {
+  withRateLimit: (handler, max = 5) => {
+    const hits = new Map();
+    let windowStart = 0;
+    let total = 0;
+    return async (request) => {
+      if (Date.now() - windowStart > WINDOW_MS) {
+        windowStart = Date.now();
+        hits.clear();
+        total = 0;
+      }
+      const ip = request.headers.get('x-forwarded-for')?.split(',').at(-1).trim() || 'local';
+      hits.set(ip, (hits.get(ip) || 0) + 1);
+      if (hits.get(ip) > max || ++total > max * 30) {
+        return NextResponse.json({ error: 'Too many requests' }, { status: 429 });
+      }
+      return handler(request);
+    };
+  },
   withJsonBody: (handler) => async (request) => {
     let body;
     try {
@@ -30,6 +53,11 @@ export const RequestService = {
     } catch (err) {
       return NextResponse.json({ error: err.message }, { status: 400 });
     }
-    return handler(body, request);
+    try {
+      return await handler(body, request);
+    } catch (err) {
+      console.error('Request failed:', err.message);
+      return NextResponse.json({ error: 'Server error' }, { status: 500 });
+    }
   },
 };

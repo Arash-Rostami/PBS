@@ -18,6 +18,10 @@ import { SystemClock } from '../../src/components/SystemClock';
 import { SystemResourceMonitor, SystemInspectorModal } from '../../src/components/SystemResourceMonitor';
 import { TerminalSideDock } from '../../src/components/TerminalSideDock';
 
+import { ContactView } from '../../src/views/ContactView';
+
+import { AdminModal } from '../../src/components/AdminModal';
+
 const noop = () => {};
 
 const sampleMetrics = {
@@ -77,7 +81,8 @@ describe('components render', () => {
         onToggleDock={noop}
       />
     );
-    expect(screen.getAllByRole('button').length).toBeGreaterThanOrEqual(9);
+    expect(screen.getAllByRole('link')).toHaveLength(8);
+    expect(screen.getAllByRole('link')[2].getAttribute('href')).toBe('/?view=bi-solutions');
   });
 
   it('Header renders with full prop set', () => {
@@ -168,6 +173,7 @@ describe('modals render when open (and stay closed otherwise)', () => {
 
   it('CatalogModal opens with a download action', () => {
     render(<CatalogModal isOpen onClose={noop} lang="fa" />);
+    expect(screen.getByRole('combobox').options).toHaveLength(3);
     expect(screen.getAllByRole('button').length).toBeGreaterThan(0);
   });
 
@@ -179,7 +185,7 @@ describe('modals render when open (and stay closed otherwise)', () => {
     });
     vi.stubGlobal('fetch', fetchMock);
     render(<CatalogModal isOpen onClose={noop} lang="en" />);
-    fireEvent.change(screen.getByRole('textbox'), { target: { value: 'a@b.c' } });
+    fireEvent.change(screen.getAllByRole('textbox')[0], { target: { value: 'a@b.co' } });
     fireEvent.click(screen.getByRole('button', { name: /catalog/i }));
     expect(await screen.findByText(/could not send the catalog/i)).toBeTruthy();
     expect(fetchMock).toHaveBeenCalledWith('/api/catalog', expect.objectContaining({ method: 'POST' }));
@@ -189,10 +195,61 @@ describe('modals render when open (and stay closed otherwise)', () => {
   it('ProposalModal does not show a request id when the save fails', async () => {
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('down')));
     const { container } = render(<ProposalModal isOpen onClose={noop} lang="en" />);
+    const [name, company, email, phone] = container.querySelectorAll('input');
+    for (const [input, value] of [[name, 'Test User'], [company, 'Test'], [email, 'a@b.co'], [phone, '09123456789']]) {
+      fireEvent.change(input, { target: { value } });
+    }
     fireEvent.submit(container.querySelector('form'));
     expect(await screen.findByText(/could not send the proposal/i)).toBeTruthy();
-    expect(screen.queryByText(/PR-2026/)).toBeNull();
+    expect(screen.queryByText(/PR-\d/)).toBeNull();
     vi.unstubAllGlobals();
+  });
+
+  it('ProposalModal shows an error under each invalid field and sends nothing', () => {
+    const send = vi.fn();
+    vi.stubGlobal('fetch', send);
+    const { container } = render(<ProposalModal isOpen onClose={noop} lang="en" />);
+    fireEvent.submit(container.querySelector('form'));
+    expect(screen.getAllByRole('alert')).toHaveLength(4);
+    expect(send).not.toHaveBeenCalled();
+    vi.unstubAllGlobals();
+  });
+
+  it('Contact message form rejects an empty message and sends nothing', () => {
+    const send = vi.fn(() => Promise.resolve({ json: () => Promise.resolve({}) }));
+    vi.stubGlobal('fetch', send);
+    const { container } = render(
+      <DeviceModeContext.Provider value="mobile">
+        <ContactView lang="en" onOpenProposalModal={noop} />
+      </DeviceModeContext.Provider>
+    );
+    const form = [...container.querySelectorAll('form')].find((f) => f.querySelector('textarea'));
+    const inputs = form.querySelectorAll('input');
+    ['Test User', 'a@b.co', 'Test', '09123456789'].forEach((value, i) => fireEvent.change(inputs[i], { target: { value } }));
+    fireEvent.submit(form);
+    expect(screen.getByRole('alert')).toBeTruthy();
+    expect(send.mock.calls.filter(([, options]) => options?.method === 'POST')).toHaveLength(0);
+    vi.unstubAllGlobals();
+  });
+
+  it('AdminModal pages through records', async () => {
+    const leads = Array.from({ length: 25 }, (_, i) => ({ id: 25 - i, created_at: '2026-01-01 10:00:00', name: `Person ${25 - i}`, handled: 0 }));
+    vi.stubGlobal('fetch', vi.fn(() => Promise.resolve({ ok: true, json: () => Promise.resolve({ tables: { leads, chats: [], catalog_requests: [] } }) })));
+    const { container } = render(<AdminModal isOpen onClose={noop} lang="en" />);
+    fireEvent.change(container.querySelector('input[type="password"]'), { target: { value: 'k' } });
+    fireEvent.submit(container.querySelector('form'));
+    expect(await screen.findByText('Person 25')).toBeTruthy();
+    expect(screen.queryByText('Person 5')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
+    expect(screen.getByText('Person 5')).toBeTruthy();
+    expect(screen.queryByText('Person 25')).toBeNull();
+    vi.unstubAllGlobals();
+  });
+
+  it('AdminModal asks for the key and shows no table before it', () => {
+    const { container } = render(<AdminModal isOpen onClose={noop} lang="en" />);
+    expect(container.querySelector('input[type="password"]')).toBeTruthy();
+    expect(screen.queryByRole('table')).toBeNull();
   });
 
   it('KeyboardShortcutsModal opens with the shortcut list', () => {

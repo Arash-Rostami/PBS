@@ -2,7 +2,6 @@ import { useState, useRef, useEffect } from "react";
 import { t } from "../lib/lang";
 import { MAX_MESSAGE_CHARS } from "../lib/option";
 import {
-  X,
   Bot,
   Send,
   Sparkles,
@@ -12,6 +11,11 @@ import {
   CheckCircle2
 } from "lucide-react";
 import { ModalFrame } from "./ModalFrame";
+import { FieldError } from "./FieldError";
+import { CloseButton } from "./ModalHeader";
+
+const timeNow = (lang) => new Date().toLocaleTimeString(t(lang, "clock.locale"), { hour: "2-digit", minute: "2-digit" });
+
 const AiAssistantModal = ({
   isOpen,
   onClose,
@@ -24,7 +28,7 @@ const AiAssistantModal = ({
     sender: "assistant",
     text: t(lang, "assistant.greeting"),
     timestamp: t(lang, "assistant.now"),
-    source: "preset"
+    source: "knowledge_base"
   }]);
   const [inputVal, setInputVal] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -40,7 +44,7 @@ const AiAssistantModal = ({
       id: `user-${Date.now()}`,
       sender: "user",
       text,
-      timestamp: ( new Date()).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+      timestamp: timeNow(lang)
     };
     setMessages((prev) => [...prev, userMsg]);
     if (!textToSend) setInputVal("");
@@ -52,13 +56,14 @@ const AiAssistantModal = ({
         body: JSON.stringify({ message: text })
       });
       const data = await res.json();
-      const replyText = data.reply || t(lang, "assistant.no_reply");
+      const replyText = res.ok ? data.reply || t(lang, "assistant.no_reply") : t(lang, res.status === 429 ? "validation.too_many" : "assistant.error");
       const assistantMsg = {
         id: `ai-${Date.now()}`,
         sender: "assistant",
         text: replyText,
-        timestamp: ( new Date()).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-        source: data.source || "ai"
+        timestamp: timeNow(lang),
+        source: res.ok ? data.source || "ai" : undefined,
+        isError: !res.ok
       };
       setMessages((prev) => [...prev, assistantMsg]);
     } catch (err) {
@@ -67,7 +72,8 @@ const AiAssistantModal = ({
         id: `err-${Date.now()}`,
         sender: "assistant",
         text: t(lang, "assistant.error"),
-        timestamp: ( new Date()).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+        isError: true,
+        timestamp: timeNow(lang)
       };
       setMessages((prev) => [...prev, errorMsg]);
     } finally {
@@ -96,12 +102,12 @@ const AiAssistantModal = ({
 
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-sm sm:text-base font-bold text-white tracking-wide">
+                <h2 className="text-sm sm:text-base font-bold text-white tracking-wide">
                   {t(lang, "assistant.title")}
-                </h3>
+                </h2>
                 <span className="flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded-lg bg-slate-600/10 text-slate-300 border border-slate-600/30">
                   <CheckCircle2 className="w-3 h-3 text-slate-300" />
-                  ONLINE
+                  {t(lang, "assistant.online")}
                 </span>
               </div>
               <p className="text-xs text-slate-200 font-mono mt-0.5">
@@ -113,18 +119,15 @@ const AiAssistantModal = ({
           <div className="flex items-center gap-2">
             <button
     onClick={() => setIsMuted(!isMuted)}
-    className="p-2 rounded-lg bg-slate-800 text-slate-300 hover:text-slate-200 border border-slate-700 cursor-pointer"
-    title={isMuted ? "Muted" : "Sound On"}
+    type="button"
+    className="p-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white border border-slate-700 cursor-pointer"
+    aria-label={t(lang, isMuted ? "assistant.muted" : "assistant.sound_on")}
+    title={t(lang, isMuted ? "assistant.muted" : "assistant.sound_on")}
   >
-              {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4 text-slate-300" />}
+              {isMuted ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5 text-slate-300" />}
             </button>
 
-            <button
-    onClick={onClose}
-    className="p-2 rounded-lg bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-500/20 hover:border-slate-500/40 border border-slate-700 transition-colors cursor-pointer"
-  >
-              <X className="w-5 h-5" />
-            </button>
+            <CloseButton onClose={onClose} lang={lang} />
           </div>
         </div>
 
@@ -137,28 +140,28 @@ const AiAssistantModal = ({
 
           <button
     onClick={() => handleSendMessage(t(lang, "assistant.ask_ai"))}
-    className="px-3 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 hover:border-slate-600 whitespace-nowrap cursor-pointer transition-all"
+    className="px-3 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 hover:border-slate-600 whitespace-nowrap cursor-pointer transition"
   >
             {t(lang, "assistant.label_ai")}
           </button>
 
           <button
     onClick={() => handleSendMessage(t(lang, "assistant.ask_bi"))}
-    className="px-3 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 hover:border-slate-600 whitespace-nowrap cursor-pointer transition-all"
+    className="px-3 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 hover:border-slate-600 whitespace-nowrap cursor-pointer transition"
   >
             {t(lang, "assistant.label_bi")}
           </button>
 
           <button
     onClick={() => handleSendMessage(t(lang, "assistant.ask_contact"))}
-    className="px-3 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 hover:border-slate-600 whitespace-nowrap cursor-pointer transition-all"
+    className="px-3 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 hover:border-slate-600 whitespace-nowrap cursor-pointer transition"
   >
             {t(lang, "assistant.label_contact")}
           </button>
         </div>
 
 
-        <div className="flex-1 p-4 overflow-y-auto space-y-4 bg-slate-950/40">
+        <div role="log" aria-label={t(lang, "header.ai_portal")} tabIndex={0} className="flex-1 p-4 overflow-y-auto space-y-4 bg-slate-950/40">
           {messages.map((msg) => <div
     key={msg.id}
     className={`flex items-start gap-3 os-packet-in ${msg.sender === "user" ? "flex-row-reverse" : "flex-row"}`}
@@ -174,10 +177,10 @@ const AiAssistantModal = ({
               <div
     className={`max-w-[85%] p-3.5 rounded-lg text-xs sm:text-sm leading-relaxed hover-electric-vibrate ${msg.sender === "user" ? "bg-slate-800/60 border border-slate-600/40 text-slate-200" : "glass-panel border-slate-600/30 text-slate-100 shadow-[0_4px_20px_rgba(0,0,0,0.4)]"}`}
   >
-                <p className="whitespace-pre-line font-sans">{msg.text}</p>
+                {msg.isError ? <FieldError message={msg.text} /> : <p className="whitespace-pre-line font-sans">{msg.id === "msg-1" ? t(lang, "assistant.greeting") : msg.text}</p>}
                 <div className="flex items-center justify-between gap-2 mt-2 pt-1 border-t border-slate-800/60 text-[10px] font-mono text-slate-400">
-                  <span>{msg.timestamp}</span>
-                  {msg.source && <span className="text-slate-300/80">Source: {msg.source}</span>}
+                  <span>{msg.id === "msg-1" ? t(lang, "assistant.now") : msg.timestamp}</span>
+                  {msg.source && <span className="text-slate-300/80">{t(lang, "admin.columns.source")}: {t(lang, `admin.sources.${msg.source}`)}</span>}
                 </div>
               </div>
             </div>)}
@@ -207,6 +210,8 @@ const AiAssistantModal = ({
   >
             <input
     type="text"
+    data-autofocus
+    aria-label={t(lang, "assistant.placeholder")}
     value={inputVal}
     maxLength={MAX_MESSAGE_CHARS}
     onChange={(e) => setInputVal(e.target.value)}

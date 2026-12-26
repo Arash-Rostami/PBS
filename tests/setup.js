@@ -1,3 +1,7 @@
+import { tmpdir } from 'node:os';
+import { mkdtempSync } from 'node:fs';
+import { join } from 'node:path';
+process.env.DATA_DIR = mkdtempSync(join(tmpdir(), 'pbs-test-'));
 import '@testing-library/react';
 
 class ResizeObserverMock {
@@ -10,7 +14,7 @@ global.ResizeObserver = global.ResizeObserver || ResizeObserverMock;
 global.requestAnimationFrame = (cb) => setTimeout(() => cb(Date.now()), 16);
 global.cancelAnimationFrame = (id) => clearTimeout(id);
 
-if (!window.matchMedia) {
+if (typeof window !== 'undefined' && !window.matchMedia) {
   window.matchMedia = (query) => ({
     matches: false,
     media: query,
@@ -24,4 +28,4 @@ if (!window.matchMedia) {
 }
 global.fetch = () => Promise.resolve({ ok: false, status: 503, json: () => Promise.resolve({}) });
 
-Element.prototype.scrollIntoView = () => {};
+if (typeof Element !== 'undefined') Element.prototype.scrollIntoView = () => {};

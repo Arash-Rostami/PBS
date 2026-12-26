@@ -1,5 +1,7 @@
+import { useRef } from "react";
 import { useAnimatedPresence } from "../hooks/useAnimatedPresence";
 import { useEscapeKey } from "../hooks/useEscapeKey";
+import { dialogRef } from "../lib/a11y";
 
 export const ModalFrame = ({
   isOpen,
@@ -9,11 +11,15 @@ export const ModalFrame = ({
   backdropClassName = "p-4",
   ...rest
 }) => {
-  const { shouldRender, isClosing } = useAnimatedPresence(isOpen, 220);
+  const { shouldRender, isClosing } = useAnimatedPresence(isOpen);
+  const last = useRef(null);
+  if (isOpen) last.current = { children, panelClassName };
+  const shown = isOpen ? { children, panelClassName } : last.current;
   useEscapeKey(Boolean(isOpen), onClose);
-  if (!shouldRender) return null;
+  if (!shouldRender || !shown) return null;
   return (
     <div
+      ref={dialogRef}
       data-os-modal="true"
       role="dialog"
       aria-modal="true"
@@ -23,8 +29,8 @@ export const ModalFrame = ({
       className={`fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 ${backdropClassName} ${isClosing ? "os-backdrop-out" : "os-backdrop-in"}`}
       {...rest}
     >
-      <div className={`${panelClassName} ${isClosing ? "os-window-out" : "os-window-in"}`}>
-        {children}
+      <div className={`${shown.panelClassName} max-h-full overflow-y-auto ${isClosing ? "os-window-out" : "os-window-in"}`}>
+        {shown.children}
       </div>
     </div>
   );

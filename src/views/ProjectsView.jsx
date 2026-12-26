@@ -52,8 +52,9 @@ const ProjectsView = ({ lang, onOpenProposalModal }) => {
 
           {["all", "Power BI", "Gemini AI", "React", "BPM"].map((tag) => <button
     key={tag}
+    aria-pressed={filterTag === tag}
     onClick={() => setFilterTag(tag)}
-    className={`px-3 py-1 rounded-lg transition-all cursor-pointer ${filterTag === tag ? "bg-slate-200 text-slate-950 font-bold shadow-[0_0_10px_rgba(255,255,255,0.4)]" : "bg-slate-900 border border-slate-800 text-slate-400 hover:text-white"}`}
+    className={`px-3 py-1 rounded-lg transition cursor-pointer ${filterTag === tag ? "bg-slate-200 text-slate-950 font-bold shadow-[0_0_10px_rgba(255,255,255,0.4)]" : "bg-slate-900 border border-slate-800 text-slate-400 hover:text-white"}`}
   >
               {tag === "all" ? t(lang, "projects.all_projects"): tag}
             </button>)}
@@ -64,7 +65,7 @@ const ProjectsView = ({ lang, onOpenProposalModal }) => {
       {projectChunks.map((chunk, chunkIdx) => <div key={chunkIdx} className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
           {chunk.map((proj) => <div
     key={proj.id}
-    className="glass-panel p-6 rounded-lg border border-slate-600/25 hover:border-slate-300/50 transition-all flex flex-col justify-between space-y-4 group"
+    className="glass-panel p-6 rounded-lg border border-slate-600/25 hover:border-slate-300/50 transition flex flex-col justify-between space-y-4 group"
   >
               <div className="space-y-3">
                 <div className="flex items-center justify-between text-xs font-mono">
@@ -78,9 +79,9 @@ const ProjectsView = ({ lang, onOpenProposalModal }) => {
                   </span>
                 </div>
 
-                <h3 className="text-base font-bold text-white group-hover:text-slate-200 transition-colors line-clamp-1">
+                <h2 className="text-base font-bold text-white group-hover:text-slate-200 transition-colors line-clamp-2">
                   {proj.title}
-                </h3>
+                </h2>
 
                 <div className="text-xs text-slate-300 font-semibold flex items-center gap-1">
                   <span>{t(lang, "projects.client")}</span>
@@ -97,7 +98,7 @@ const ProjectsView = ({ lang, onOpenProposalModal }) => {
                     <span>{t(lang, "projects.deployment_phase_progress")}</span>
                     <span className="text-slate-200 font-bold">{proj.completionRate}%</span>
                   </div>
-                  <div className="w-full h-1.5 rounded-full bg-slate-900 overflow-hidden">
+                  <div role="progressbar" aria-label={t(lang, "projects.deployment_phase_progress")} aria-valuemin={0} aria-valuemax={100} aria-valuenow={parseInt(proj.completionRate, 10)} className="w-full h-1.5 rounded-full bg-slate-900 overflow-hidden">
                     <div
     className="h-full bg-gradient-to-r from-slate-600 to-slate-400 shadow-[0_0_8px_rgba(255,255,255,0.6)]"
     style={{ width: `${proj.completionRate}%` }}

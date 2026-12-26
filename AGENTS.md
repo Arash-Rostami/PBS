@@ -46,16 +46,20 @@ src/
 │       ├── catalog/route.js      # POST  Catalog download
 │       └── system-info/route.js  # GET   Server telemetry
 ├── components/               # Reusable UI components (all client-side)
-├── views/                    # Page-level views (HomeView, AboutView, …) —
+├── views/                    # Page-level views (HomeView, ContactView, …) —
 │                             #   switched inside App.jsx, NOT by the router
 ├── data/                     # Static content: navigation, colorThemes,
-│                             #   backgroundPatterns, persolContent
-├── hooks/                    # Shared hooks (useAnimatedPresence, useEscapeKey)
+│                             #   backgroundPatterns, persolContent, products
+├── hooks/                    # Shared hooks (useAnimatedPresence, useEscapeKey, useLeadForm)
 ├── lang/                     # All fa/en text (fa.json, en.json)
-├── lib/                      # Shared helpers: lang (t, digits), option
+├── lib/                      # Shared helpers: lang (t, digits), option, validation
 ├── services/                 # Server-side logic used by app/api routes
 │   ├── ChatService.js        # AI call + Persian fallback answers
-│   ├── RequestService.js     # JSON body parsing and size limit for POST routes
+│   ├── SeoService.js         # Metadata, structured data, sitemap, robots, manifest, llms.txt
+│   ├── RequestService.js     # JSON body parsing, size limit and rate limit for POST routes
+│   ├── AdminService.js       # ADMIN_KEY check and table reads for /?admin
+│   ├── ContactService.js     # Lead validation and saving
+│   ├── DatabaseService.js    # SQLite access for the app (storage/pbs.db)
 │   └── TelemetryService.js   # OS metrics + cached geo lookup
 └── styles/globals.css        # Global styles + theme variables ([data-color-theme], light/dark)
 ```
@@ -89,6 +93,10 @@ npm run clean    # rm -rf .next
 - Smoke tests render each component/view with minimal props; the App test waits out the real boot sequence (~2s).
 - Gotchas baked into tests: digits are localized to Persian in fa mode (۰۲۱), modals render nothing when closed (`isOpen` drives `useAnimatedPresence`), SlideCarousel shows only the active slide.
 - When adding an API route: add a matching test in `tests/api/`. When adding a component: add a smoke render test in `tests/components/`.
+
+## Data
+
+Leads, chats and catalog request contacts (`npm run db:catalogs`) live in `storage/pbs.db` (better-sqlite3; override the folder with `DATA_DIR`). On the server `storage/` must be a permanent path, with one running instance. Read with `npm run db:leads` / `db:chats`, a daily copy is kept in `storage/backups/` (14 days); also run `npm run db:backup` and copy the file off the server. To restore a backup: stop the app, copy it over `pbs.db`, delete `pbs.db-wal` and `pbs.db-shm`, start. Set `ADMIN_KEY` to read all tables at `/?admin`. Product landing pages are static files in `public/products/`.
 
 ## Environment
 

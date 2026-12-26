@@ -71,15 +71,15 @@ const AiSolutionsView = ({
           <span className="text-xs font-mono text-slate-300 uppercase font-bold">
             {t(lang, "ai.smart_agent_core_benefits")}
           </span>
-          <h3 className="text-xl font-black text-white mt-1">
+          <h2 className="text-xl font-black text-white mt-1">
             {t(lang, "ai.primary_benefits_of_enterprise")}
-          </h3>
+          </h2>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {withText(lang, "content.benefits", AI_AGENT_BENEFITS).map((benefit) => <div
     key={benefit.id}
-    className="glass-panel p-5 rounded-lg border border-slate-600/20 hover:border-slate-300/50 transition-all hover:shadow-[0_8px_30px_rgba(255,255,255,0.15)] group"
+    className="glass-panel p-5 rounded-lg border border-slate-600/20 hover:border-slate-300/50 transition hover:shadow-[0_8px_30px_rgba(255,255,255,0.15)] group"
   >
               <div className="p-3 rounded-lg bg-slate-600/15 text-slate-200 border border-slate-300/30 w-fit mb-3 group-hover:scale-110 transition-transform">
                 {benefit.id === 1 && <Clock className="w-6 h-6 text-slate-300" />}
@@ -88,9 +88,9 @@ const AiSolutionsView = ({
                 {benefit.id === 4 && <Zap className="w-6 h-6 text-slate-300" />}
               </div>
 
-              <h4 className="text-sm font-bold text-white mb-1.5 group-hover:text-slate-200 transition-colors">
+              <h3 className="text-sm font-bold text-white mb-1.5 group-hover:text-slate-200 transition-colors">
                 {benefit.title}
-              </h4>
+              </h3>
 
               <p className="text-xs text-slate-300 leading-relaxed hover-electric-vibrate font-sans">
                 {benefit.desc}
@@ -106,40 +106,45 @@ const AiSolutionsView = ({
             <span className="text-xs font-mono text-slate-300 uppercase font-bold">
               {t(lang, "ai.14_key_ai_advantages")}
             </span>
-            <h3 className="text-xl font-black text-white mt-1">
+            <h2 className="text-xl font-black text-white mt-1">
               {t(lang, "ai.14_strategic_advantages_of")}
-            </h3>
+            </h2>
           </div>
 
 
           <div className="flex flex-wrap items-center gap-1.5 bg-slate-900/90 p-1 rounded-lg border border-slate-800 text-xs font-mono">
             <button
+    aria-pressed={filterCat === "all"}
     onClick={() => setFilterCat("all")}
-    className={`px-3 py-1 rounded-lg cursor-pointer transition-all ${filterCat === "all" ? "bg-slate-200 text-slate-950 font-bold" : "text-slate-400 hover:text-white"}`}
+    className={`px-3 py-1 rounded-lg cursor-pointer transition ${filterCat === "all" ? "bg-slate-200 text-slate-950 font-bold" : "text-slate-400 hover:text-white"}`}
   >
               {t(lang, "ai.all")}
             </button>
             <button
+    aria-pressed={filterCat === "speed"}
     onClick={() => setFilterCat("speed")}
-    className={`px-3 py-1 rounded-lg cursor-pointer transition-all ${filterCat === "speed" ? "bg-slate-200 text-slate-950 font-bold" : "text-slate-400 hover:text-white"}`}
+    className={`px-3 py-1 rounded-lg cursor-pointer transition ${filterCat === "speed" ? "bg-slate-200 text-slate-950 font-bold" : "text-slate-400 hover:text-white"}`}
   >
               {t(lang, "ai.speed")}
             </button>
             <button
+    aria-pressed={filterCat === "cost"}
     onClick={() => setFilterCat("cost")}
-    className={`px-3 py-1 rounded-lg cursor-pointer transition-all ${filterCat === "cost" ? "bg-slate-200 text-slate-950 font-bold" : "text-slate-400 hover:text-white"}`}
+    className={`px-3 py-1 rounded-lg cursor-pointer transition ${filterCat === "cost" ? "bg-slate-200 text-slate-950 font-bold" : "text-slate-400 hover:text-white"}`}
   >
               {t(lang, "ai.cost")}
             </button>
             <button
+    aria-pressed={filterCat === "quality"}
     onClick={() => setFilterCat("quality")}
-    className={`px-3 py-1 rounded-lg cursor-pointer transition-all ${filterCat === "quality" ? "bg-slate-200 text-slate-950 font-bold" : "text-slate-400 hover:text-white"}`}
+    className={`px-3 py-1 rounded-lg cursor-pointer transition ${filterCat === "quality" ? "bg-slate-200 text-slate-950 font-bold" : "text-slate-400 hover:text-white"}`}
   >
               {t(lang, "ai.quality")}
             </button>
             <button
+    aria-pressed={filterCat === "security"}
     onClick={() => setFilterCat("security")}
-    className={`px-3 py-1 rounded-lg cursor-pointer transition-all ${filterCat === "security" ? "bg-slate-200 text-slate-950 font-bold" : "text-slate-400 hover:text-white"}`}
+    className={`px-3 py-1 rounded-lg cursor-pointer transition ${filterCat === "security" ? "bg-slate-200 text-slate-950 font-bold" : "text-slate-400 hover:text-white"}`}
   >
               {t(lang, "ai.security")}
             </button>
@@ -149,7 +154,7 @@ const AiSolutionsView = ({
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
           {filteredAdvantages.slice(0, 8).map((adv) => <div
     key={adv.id}
-    className="glass-panel p-3 rounded-lg border border-slate-600/20 hover:border-slate-300/50 transition-all group"
+    className="glass-panel p-3 rounded-lg border border-slate-600/20 hover:border-slate-300/50 transition group"
   >
               <div className="flex items-center justify-between mb-1">
                 <span className="text-[9px] font-mono font-bold text-slate-300 bg-slate-600/10 px-2 py-0.5 rounded-lg border border-slate-600/30">
@@ -158,9 +163,9 @@ const AiSolutionsView = ({
                 <CheckCircle2 className="w-3.5 h-3.5 text-slate-300 opacity-60 group-hover:opacity-100 transition-opacity" />
               </div>
 
-              <h4 className="text-xs font-bold text-white mb-0.5 group-hover:text-slate-200 transition-colors line-clamp-1">
+              <h3 className="text-xs font-bold text-white mb-0.5 group-hover:text-slate-200 transition-colors line-clamp-2">
                 {adv.title}
-              </h4>
+              </h3>
 
               <p className="text-[10px] text-slate-300 leading-snug font-sans line-clamp-3">
                 {adv.desc}
@@ -176,23 +181,23 @@ const AiSolutionsView = ({
               <span className="text-xs font-mono text-slate-300 uppercase font-bold">
                 {t(lang, "ai.14_key_ai_advantages_2")}
               </span>
-              <h3 className="text-xl font-black text-white mt-1">
+              <h2 className="text-xl font-black text-white mt-1">
                 {t(lang, "ai.14_strategic_advantages_of")}
-              </h3>
+              </h2>
             </div>
 
 
             <div className="flex flex-wrap items-center gap-1.5 bg-slate-900/90 p-1 rounded-lg border border-slate-800 text-xs font-mono opacity-50 pointer-events-none">
-              <button className="px-3 py-1 rounded-lg transition-all bg-slate-200 text-slate-950 font-bold">
+              <span className="px-3 py-1 rounded-lg transition bg-slate-200 text-slate-950 font-bold">
                 {t(lang, "ai.continued")}
-              </button>
+              </span>
             </div>
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
             {filteredAdvantages.slice(8, 16).map((adv) => <div
     key={adv.id}
-    className="glass-panel p-3 rounded-lg border border-slate-600/20 hover:border-slate-300/50 transition-all group"
+    className="glass-panel p-3 rounded-lg border border-slate-600/20 hover:border-slate-300/50 transition group"
   >
                 <div className="flex items-center justify-between mb-1">
                   <span className="text-[9px] font-mono font-bold text-slate-300 bg-slate-600/10 px-2 py-0.5 rounded-lg border border-slate-600/30">
@@ -201,9 +206,9 @@ const AiSolutionsView = ({
                   <CheckCircle2 className="w-3.5 h-3.5 text-slate-300 opacity-60 group-hover:opacity-100 transition-opacity" />
                 </div>
 
-                <h4 className="text-xs font-bold text-white mb-0.5 group-hover:text-slate-200 transition-colors line-clamp-1">
+                <h3 className="text-xs font-bold text-white mb-0.5 group-hover:text-slate-200 transition-colors line-clamp-2">
                   {adv.title}
-                </h4>
+                </h3>
 
                 <p className="text-[10px] text-slate-300 leading-snug font-sans line-clamp-3">
                   {adv.desc}
@@ -218,24 +223,25 @@ const AiSolutionsView = ({
           <span className="text-xs font-mono text-slate-300 uppercase font-bold">
             {t(lang, "ai.implementation_roadmap")}
           </span>
-          <h3 className="text-xl font-black text-white">
+          <h2 className="text-xl font-black text-white">
             {t(lang, "ai.4_step_ai_implementation")}
-          </h3>
+          </h2>
         </div>
 
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
           {withText(lang, "content.steps", AI_IMPLEMENTATION_STEPS, "stepNumber").map((step) => <button
     key={step.stepNumber}
+    aria-pressed={activeStep === step.stepNumber}
     onClick={() => setActiveStep(step.stepNumber)}
-    className={`p-3 rounded-lg border transition-all text-right cursor-pointer ${activeStep === step.stepNumber ? "bg-slate-600/20 border-slate-300 text-slate-100 shadow-[0_0_15px_rgba(255,255,255,0.3)]" : "bg-slate-900/60 border-slate-800 text-slate-400 hover:text-white"}`}
+    className={`p-3 rounded-lg border transition text-right cursor-pointer ${activeStep === step.stepNumber ? "bg-slate-600/20 border-slate-300 text-slate-100 shadow-[0_0_15px_rgba(255,255,255,0.3)]" : "bg-slate-900/60 border-slate-800 text-slate-400 hover:text-white"}`}
   >
-              <div className="text-[10px] font-mono text-slate-300 font-bold">
+              <span className="block text-[10px] font-mono text-slate-300 font-bold">
                 STEP 0{step.stepNumber}
-              </div>
-              <div className="text-xs font-bold text-white mt-0.5">
+              </span>
+              <span className="block text-xs font-bold text-white mt-0.5">
                 {step.title}
-              </div>
+              </span>
             </button>)}
         </div>
 
@@ -246,9 +252,9 @@ const AiSolutionsView = ({
                 0{step.stepNumber}
               </div>
               <div>
-                <h4 className="text-base font-bold text-white">
+                <h3 className="text-base font-bold text-white">
                   {step.title}
-                </h4>
+                </h3>
                 <p className="text-xs text-slate-200">
                   {step.desc}
                 </p>

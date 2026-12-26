@@ -2,6 +2,8 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { POST as chatPOST } from '../../src/app/api/chat/route';
 import { POST as proposalPOST } from '../../src/app/api/proposal/route';
 import { POST as catalogPOST } from '../../src/app/api/catalog/route';
+import { DatabaseService } from '../../src/services/DatabaseService';
+import { POST as adminPOST } from '../../src/app/api/admin/route';
 import { GET as systemInfoGET } from '../../src/app/api/system-info/route';
 
 const jsonRequest = (url, body) =>
@@ -11,7 +13,9 @@ const jsonRequest = (url, body) =>
     body: JSON.stringify(body),
   });
 
-const rawRequest = (url, raw) => new Request(url, { method: 'POST', body: raw });
+let caller = 0;
+const rawRequest = (url, raw) =>
+  new Request(url, { method: 'POST', headers: { 'x-forwarded-for': `10.1.0.${++caller}` }, body: raw });
 
 beforeEach(() => {
   delete process.env.GEMINI_API_KEY;
@@ -37,6 +41,7 @@ describe('POST /api/chat', () => {
     const data = await res.json();
     expect(data.source).toBe('knowledge_base');
     expect(data.reply).toBeTruthy();
+    expect(DatabaseService.list('chats')[0]).toMatchObject({ message: 'tell me about BPM', source: 'knowledge_base' });
   });
 
   it('routes keyword topics to matching knowledge-base answers', async () => {
@@ -66,49 +71,117 @@ describe('POST /api/chat', () => {
 });
 
 describe('POST /api/proposal', () => {
-  it('registers a proposal request with a request id', async () => {
-    const res = await proposalPOST(
-      jsonRequest('http://localhost/api/proposal', {
-        name: 'Arash',
-        company: 'Persol',
-        email: 'a@b.c',
-        phone: '021',
-        service: 'ai',
-        details: 'test',
-      })
-    );
-    expect(res.status).toBe(200);
-    const data = await res.json();
-    expect(data.success).toBe(true);
-    expect(data.requestId).toMatch(/^PR-2026-\d{4}$/);
+  const lead = { name: 'Arash', company: 'Persol', email: 'a@b.co', phone: '۰۹۱۲۳۴۵۶۷۸۹', service: 'porterra', details: 'hello there' };
+  let ip = 0;
+  const post = (body) => {
+    const request = jsonRequest('http://localhost/api/proposal', body);
+    request.headers.set('x-forwarded-for', `10.0.0.${++ip}`);
+    return proposalPOST(request);
+  };
+  it('saves a normalised lead under its product', async () => {
+    const res = await post(lead);
+    const [saved] = DatabaseService.list('leads');
+    expect((await res.json()).requestId).toBe(`PR-${saved.id}`);
+    expect(saved).toMatchObject({ phone: '09123456789', product: 'porterra', service: null, form: 'proposal' });
   });
 
-  it('rejects a proposal with no name or email', async () => {
-    const missingName = await proposalPOST(jsonRequest('http://localhost/api/proposal', { email: 'a@b.c' }));
-    expect(missingName.status).toBe(400);
-    expect((await missingName.json()).error).toBe('Name is required');
+  it.each(['name', 'email', 'phone', 'company'])('rejects a lead with no %s and saves nothing', async (field) => {
+    const before = DatabaseService.list('leads').length;
+    const res = await post({ ...lead, [field]: '' });
+    expect(res.status).toBe(400);
+    expect(DatabaseService.list('leads')).toHaveLength(before);
+  });
 
-    const missingEmail = await proposalPOST(jsonRequest('http://localhost/api/proposal', { name: 'Arash' }));
-    expect(missingEmail.status).toBe(400);
-    expect((await missingEmail.json()).error).toBe('Email is required');
+  it('keeps hostile text as plain data', async () => {
+    await post({ ...lead, details: "x'); DROP TABLE leads;--" });
+    expect(DatabaseService.list('leads')[0].details).toBe("x'); DROP TABLE leads;--");
+  });
+
+  it('limits repeated requests from one address', async () => {
+    const send = () => proposalPOST(new Request('http://localhost/api/proposal', { method: 'POST', headers: { 'x-forwarded-for': '10.9.9.9' }, body: '{}' }));
+    for (let i = 0; i < 5; i++) await send();
+    expect((await send()).status).toBe(429);
   });
 });
 
 describe('POST /api/catalog', () => {
-  it('confirms catalog download', async () => {
-    const res = await catalogPOST(
-      jsonRequest('http://localhost/api/catalog', { email: 'a@b.c' })
-    );
+  it('returns the product catalogs', async () => {
+    const res = await catalogPOST(jsonRequest('http://localhost/api/catalog', { email: 'a@b.co' }));
     expect(res.status).toBe(200);
-    const data = await res.json();
-    expect(data.success).toBe(true);
-    expect(data.catalogUrl).toBe('#');
+    expect((await res.json()).catalogs.map((c) => c.id)).toEqual(['winterra', 'dataterra']);
+    expect(DatabaseService.list('catalog_requests')[0].email).toBe('a@b.co');
+  });
+
+  it('accepts a mobile number alone and normalises it', async () => {
+    const res = await catalogPOST(jsonRequest('http://localhost/api/catalog', { phone: '۰۹۱۲ ۳۴۵ ۶۷۸۹' }));
+    expect(res.status).toBe(200);
+    expect(DatabaseService.list('catalog_requests')[0]).toMatchObject({ phone: '09123456789', email: null });
+  });
+
+  it('records the chosen catalog and one phone format', async () => {
+    await catalogPOST(jsonRequest('http://localhost/api/catalog', { phone: '+98 912 345 6789', product: 'winterra' }));
+    expect(DatabaseService.list('catalog_requests')[0]).toMatchObject({ phone: '09123456789', product: 'winterra' });
+  });
+
+  it('rejects a bad value even when the other one is valid', async () => {
+    const res = await catalogPOST(jsonRequest('http://localhost/api/catalog', { email: 'a@b.co', phone: '123' }));
+    expect(res.status).toBe(400);
   });
 
   it('rejects a catalog request with no email', async () => {
     const res = await catalogPOST(jsonRequest('http://localhost/api/catalog', {}));
     expect(res.status).toBe(400);
-    expect((await res.json()).error).toBe('Email is required');
+  });
+});
+
+describe('POST /api/admin', () => {
+  let ip = 0;
+  const post = (key) => {
+    const request = jsonRequest('http://localhost/api/admin', { key });
+    request.headers.set('x-forwarded-for', `10.2.0.${++ip}`);
+    return adminPOST(request);
+  };
+  afterEach(() => vi.unstubAllEnvs());
+
+  it('is closed when no key is configured', async () => {
+    vi.stubEnv('ADMIN_KEY', '');
+    expect((await post('')).status).toBe(503);
+  });
+
+  it('returns no rows for a wrong or missing key', async () => {
+    vi.stubEnv('ADMIN_KEY', 'correct-long-key');
+    for (const key of ['wrong', '', undefined, ['correct-long-key']]) {
+      const res = await post(key);
+      expect(res.status).toBe(401);
+      expect(await res.json()).not.toHaveProperty('tables');
+    }
+  });
+
+  it('marks and deletes a record only with the key', async () => {
+    vi.stubEnv('ADMIN_KEY', 'correct-long-key');
+    DatabaseService.saveCatalogRequest({ email: 'z@b.co', phone: null });
+    const { id } = DatabaseService.list('catalog_requests')[0];
+    const act = (body) => {
+      const request = jsonRequest('http://localhost/api/admin', body);
+      request.headers.set('x-forwarded-for', `10.3.0.${++ip}`);
+      return adminPOST(request);
+    };
+    const change = { table: 'catalog_requests', id };
+    expect((await act({ key: 'wrong', action: 'delete', ...change })).status).toBe(401);
+    await act({ key: 'correct-long-key', action: 'handle', handled: true, ...change });
+    expect(DatabaseService.list('catalog_requests')[0]).toMatchObject({ id, handled: 1 });
+    expect((await act({ key: 'correct-long-key', action: 'delete', table: 'sqlite_master', id })).status).toBe(400);
+    await act({ key: 'correct-long-key', action: 'delete', ...change });
+    expect(DatabaseService.list('catalog_requests').some((row) => row.id === id)).toBe(false);
+  });
+
+  it('returns the three tables for the right key without echoing it', async () => {
+    vi.stubEnv('ADMIN_KEY', 'correct-long-key');
+    const res = await post('correct-long-key');
+    const text = await res.text();
+    expect(Object.keys(JSON.parse(text).tables)).toEqual(['leads', 'chats', 'catalog_requests']);
+    expect(text).not.toContain('correct-long-key');
+    expect(res.headers.get('cache-control')).toBe('no-store');
   });
 });
 

@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { t } from "../lib/lang";
+import { t, toLocalizedDigits } from "../lib/lang";
 import {
   ResponsiveContainer,
   AreaChart,
@@ -92,8 +92,9 @@ const DataCharts = ({ lang }) => {
           <div className="flex items-center p-1 rounded-lg bg-slate-900/90 border border-slate-800 text-xs">
             {["today", "7d", "30d", "1y"].map((tf) => <button
     key={tf}
+    aria-pressed={timeframe === tf}
     onClick={() => setTimeframe(tf)}
-    className={`px-2.5 py-1 rounded-lg text-xs font-mono transition-all cursor-pointer ${timeframe === tf ? "bg-slate-200 text-slate-950 font-bold shadow-[0_0_10px_rgba(255,255,255,0.5)]" : "text-slate-400 hover:text-white"}`}
+    className={`px-2.5 py-1 rounded-lg text-xs font-mono transition cursor-pointer ${timeframe === tf ? "bg-slate-200 text-slate-950 font-bold shadow-[0_0_10px_rgba(255,255,255,0.5)]" : "text-slate-400 hover:text-white"}`}
   >
                 {tf === "today" && (t(lang, "charts.today"))}
                 {tf === "7d" && (t(lang, "charts.7d"))}
@@ -105,15 +106,19 @@ const DataCharts = ({ lang }) => {
 
           <div className="flex items-center p-1 rounded-lg bg-slate-900/90 border border-slate-800">
             <button
+    aria-pressed={chartType === "area"}
+    aria-label={t(lang, "charts.area")}
     onClick={() => setChartType("area")}
-    className={`p-1.5 rounded-lg transition-all cursor-pointer ${chartType === "area" ? "bg-slate-600/20 text-slate-200 border border-slate-600/40" : "text-slate-400"}`}
+    className={`p-1.5 rounded-lg transition cursor-pointer ${chartType === "area" ? "bg-slate-600/20 text-slate-200 border border-slate-600/40" : "text-slate-400"}`}
     title={t(lang, "charts.area")}
   >
               <LineChartIcon className="w-4 h-4" />
             </button>
             <button
+    aria-pressed={chartType === "bar"}
+    aria-label={t(lang, "charts.bar")}
     onClick={() => setChartType("bar")}
-    className={`p-1.5 rounded-lg transition-all cursor-pointer ${chartType === "bar" ? "bg-slate-600/20 text-slate-200 border border-slate-600/40" : "text-slate-400"}`}
+    className={`p-1.5 rounded-lg transition cursor-pointer ${chartType === "bar" ? "bg-slate-600/20 text-slate-200 border border-slate-600/40" : "text-slate-400"}`}
     title={t(lang, "charts.bar")}
   >
               <BarChart3 className="w-4 h-4" />
@@ -125,16 +130,18 @@ const DataCharts = ({ lang }) => {
 
       <div className="flex items-center gap-4 text-xs mb-4 font-mono">
         <button
+    aria-pressed={showBiSeries}
     onClick={() => setShowBiSeries(!showBiSeries)}
-    className={`flex items-center gap-2 px-3 py-1.5 rounded-lg border transition-all cursor-pointer ${showBiSeries ? "bg-slate-600/10 border-slate-300 text-slate-200" : "bg-slate-900 border-slate-800 text-slate-500"}`}
+    className={`flex items-center gap-2 px-3 py-1.5 rounded-lg border transition cursor-pointer ${showBiSeries ? "bg-slate-600/10 border-slate-300 text-slate-200" : "bg-slate-900 border-slate-800 text-slate-500"}`}
   >
           <span className="w-2.5 h-2.5 rounded-full bg-slate-300 shadow-[0_0_8px_rgba(255,255,255,0.8)]" />
           {t(lang, "charts.enterprise_bi_queries")}
         </button>
 
         <button
+    aria-pressed={showAiSeries}
     onClick={() => setShowAiSeries(!showAiSeries)}
-    className={`flex items-center gap-2 px-3 py-1.5 rounded-lg border transition-all cursor-pointer ${showAiSeries ? "bg-slate-600/10 border-slate-300 text-slate-200" : "bg-slate-900 border-slate-800 text-slate-500"}`}
+    className={`flex items-center gap-2 px-3 py-1.5 rounded-lg border transition cursor-pointer ${showAiSeries ? "bg-slate-600/10 border-slate-300 text-slate-200" : "bg-slate-900 border-slate-800 text-slate-500"}`}
   >
           <span
     className="w-2.5 h-2.5 rounded-full"
@@ -150,7 +157,7 @@ const DataCharts = ({ lang }) => {
 
       <div className="w-full h-64 sm:h-72">
         <ResponsiveContainer width="100%" height="100%">
-          {chartType === "area" ? <AreaChart data={currentData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+          {chartType === "area" ? <AreaChart title={t(lang, "charts.live_bi_data_analytics")} data={currentData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
               <defs>
                 <linearGradient id="colorBi" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="5%" stopColor={primaryChartColor} stopOpacity={0.6} />
@@ -191,7 +198,7 @@ const DataCharts = ({ lang }) => {
     fillOpacity={1}
     fill="url(#colorAi)"
   />}
-            </AreaChart> : <BarChart data={currentData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+            </AreaChart> : <BarChart title={t(lang, "charts.live_bi_data_analytics")} data={currentData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
               <CartesianGrid strokeDasharray="3 3" stroke={isLight ? "rgba(15,23,42,0.08)" : "rgba(255,255,255,0.06)"} />
               <XAxis dataKey="time" stroke="#64748b" fontSize={11} tickLine={false} />
               <YAxis stroke="#64748b" fontSize={11} tickLine={false} />
@@ -207,6 +214,26 @@ const DataCharts = ({ lang }) => {
               {showAiSeries && <Bar dataKey="aiValue" fill={secondaryChartColor} radius={[4, 4, 0, 0]} />}
             </BarChart>}
         </ResponsiveContainer>
+      </div>
+
+      <div className="sr-only">
+        <table>
+          <caption>{t(lang, "charts.live_bi_data_analytics")}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{t(lang, "a11y.period")}</th>
+              <th scope="col">{t(lang, "charts.bi_query")}</th>
+              <th scope="col">{t(lang, "charts.ai_inference")}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {currentData.map((point, i) => <tr key={i}>
+                <th scope="row">{point.time}</th>
+                <td>{toLocalizedDigits(point.biValue, lang)}</td>
+                <td>{toLocalizedDigits(point.aiValue, lang)}</td>
+              </tr>)}
+          </tbody>
+        </table>
       </div>
     </div>;
 };

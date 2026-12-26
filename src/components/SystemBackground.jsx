@@ -8,7 +8,7 @@ const SystemBackground = ({ pattern, theme }) => {
         </>}
 
       {pattern === "circuit-topology" && <svg
-    className="fixed inset-0 w-full h-full pointer-events-none z-0 transition-opacity duration-300"
+    className="fixed inset-0 w-full h-full pointer-events-none z-0 transition-opacity"
     style={{
       color: "rgb(var(--theme-grid-rgb))",
       opacity: isLight ? 0.14 : 0.12
@@ -34,7 +34,7 @@ const SystemBackground = ({ pattern, theme }) => {
         </svg>}
 
       {pattern === "iso-blueprint" && <svg
-    className="fixed inset-0 w-full h-full pointer-events-none z-0 transition-opacity duration-300"
+    className="fixed inset-0 w-full h-full pointer-events-none z-0 transition-opacity"
     style={{
       color: "rgb(var(--theme-grid-rgb))",
       opacity: isLight ? 0.13 : 0.11
@@ -62,7 +62,7 @@ const SystemBackground = ({ pattern, theme }) => {
         </svg>}
 
       {pattern === "telemetry-horizon" && <svg
-    className="fixed inset-0 w-full h-full pointer-events-none z-0 transition-opacity duration-300"
+    className="fixed inset-0 w-full h-full pointer-events-none z-0 transition-opacity"
     style={{
       color: "rgb(var(--theme-grid-rgb))",
       opacity: isLight ? 0.13 : 0.12
@@ -84,7 +84,7 @@ const SystemBackground = ({ pattern, theme }) => {
         </svg>}
 
       {pattern === "waveform-spectrum" && <svg
-    className="fixed inset-0 w-full h-full pointer-events-none z-0 transition-opacity duration-300"
+    className="fixed inset-0 w-full h-full pointer-events-none z-0 transition-opacity"
     style={{
       color: "rgb(var(--theme-grid-rgb))",
       opacity: isLight ? 0.15 : 0.14
@@ -123,7 +123,7 @@ const SystemBackground = ({ pattern, theme }) => {
 
 
       <div
-    className="fixed top-1/4 left-1/3 w-96 h-96 rounded-full blur-[120px] pointer-events-none z-0 transition-colors duration-300"
+    className="fixed top-1/4 left-1/3 w-96 h-96 rounded-full blur-[120px] pointer-events-none z-0 transition-colors"
     style={{
       backgroundColor: `rgba(var(--theme-glow-rgb), ${isLight ? "0.16" : "0.12"})`
     }}

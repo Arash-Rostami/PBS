@@ -12,7 +12,6 @@ import { WebAppsView } from '../../src/views/WebAppsView';
 import { BpmSolutionsView } from '../../src/views/BpmSolutionsView';
 import { ProjectsView } from '../../src/views/ProjectsView';
 import { BlogView } from '../../src/views/BlogView';
-import { AboutView } from '../../src/views/AboutView';
 import { ContactView } from '../../src/views/ContactView';
 
 const noop = () => {};
@@ -80,11 +79,6 @@ describe('views render', () => {
     const { container } = renderView(BlogView, { lang: 'fa', onOpenProposalModal: noop });
     const firstTitle = t('fa', `content.posts.${BLOG_POSTS[0].id}.title`);
     expectText(container, new RegExp(firstTitle.slice(0, 12), 'i'));
-  });
-
-  it('AboutView renders company info', () => {
-    const { container } = renderView(AboutView, { lang: 'fa', onOpenProposalModal: noop });
-    expectText(container, /پارسال|persol/i);
   });
 
   it('ContactView renders contact details', () => {

@@ -1,29 +1,3 @@
-const PERSOL_METRICS = [
-  {
-    id: "users",
-    value: "+1",
-    isPositive: true,
-    icon: "Users"
-  },
-  {
-    id: "projects",
-    value: "+0",
-    isPositive: true,
-    icon: "FolderCheck"
-  },
-  {
-    id: "dashboards",
-    value: "+2",
-    isPositive: true,
-    icon: "BarChart3"
-  },
-  {
-    id: "services",
-    value: "+1",
-    isPositive: true,
-    icon: "Cpu"
-  }
-];
 const PERSOL_CLIENTS = [
   { logoTag: "SZB" },
   { logoTag: "SSZ" },
@@ -156,6 +130,32 @@ const PERSOL_PROJECTS = [
     id: "proj-4",
     completionRate: 95,
     tags: ["Power BI", "Data Analytics", "KPI Monitor"]
+  }
+];
+const PERSOL_METRICS = [
+  {
+    id: "users",
+    value: "+1",
+    isPositive: true,
+    icon: "Users"
+  },
+  {
+    id: "projects",
+    value: `+${PERSOL_PROJECTS.length}`,
+    isPositive: true,
+    icon: "FolderCheck"
+  },
+  {
+    id: "dashboards",
+    value: "+2",
+    isPositive: true,
+    icon: "BarChart3"
+  },
+  {
+    id: "services",
+    value: "+1",
+    isPositive: true,
+    icon: "Cpu"
   }
 ];
 const BI_FEATURES = [

@@ -11,6 +11,7 @@ const PBMonogramLogo = ({ size = "md", showGlow = true }) => {
       
 
       <svg
+    aria-hidden="true"
     viewBox="0 0 100 100"
     className="w-full h-full relative z-10"
     style={{ filter: "drop-shadow(0 0 8px rgba(var(--theme-glow-rgb), 0.55))" }}

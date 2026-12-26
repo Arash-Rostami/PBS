@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>پُرتـِــــرا — جست‌وجوی هوشمند در کل زنجیره تأمین</title>
+<meta name="description" content="پُرتـِــــرا؛ پلتفرم مدیریت اسناد زنجیره تأمین با جست‌وجوی جامع، اتوماسیون بدون ورود مجدد داده، هوش تجاری، شخصی‌سازی کامل بدون کدنویسی و پشتیبانی از تجارت بین‌الملل. محصولی از پرسال بیزینس.">
+<link rel="canonical" href="https://porterra.ir/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#2e327d">
+
+<!-- Open Graph / Twitter -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="پُرتـِــــرا">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:url" content="https://porterra.ir/">
+<meta property="og:title" content="پُرتـِــــرا — جست‌وجوی هوشمند در کل زنجیره تأمین">
+<meta property="og:description" content="پُرتـِــــرا؛ پلتفرم مدیریت اسناد زنجیره تأمین با جست‌وجوی جامع، اتوماسیون بدون ورود مجدد داده، هوش تجاری، شخصی‌سازی کامل بدون کدنویسی و پشتیبانی از تجارت بین‌الملل. محصولی از پرسال بیزینس.">
+<meta property="og:image" content="https://porterra.ir/assets-porterra/logo-mark.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="پُرتـِــــرا — جست‌وجوی هوشمند در کل زنجیره تأمین">
+<meta name="twitter:description" content="پُرتـِــــرا؛ پلتفرم مدیریت اسناد زنجیره تأمین با جست‌وجوی جامع، اتوماسیون بدون ورود مجدد داده، هوش تجاری، شخصی‌سازی کامل بدون کدنویسی و پشتیبانی از تجارت بین‌الملل. محصولی از پرسال بیزینس.">
+<meta name="twitter:image" content="https://porterra.ir/assets-porterra/logo-mark.png">
+
+<!-- Favicon -->
+<link rel="icon" type="image/png" href="/products/porterra/images/favicon.png">
+
+<!-- Fonts -->
+<link href="/vendor/fonts.css" rel="stylesheet">
+
+<!-- Lucide line icons -->
+<script src="/vendor/lucide.min.js"></script>
+
+<!-- React + Lottie for feature card scenes -->
+<script src="/vendor/lottie.min.js"></script>
+<script type="importmap">
+{"imports":{
+  "react":"/vendor/react.js",
+  "react-dom/client":"/vendor/react.js"
+}}
+</script>
+
+<!-- Tailwind -->
+<script type="application/tailwind-config">
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        /* پُرتـِــــرا palette */
+        navy:   '#2e327d',
+        amber:  '#25cfd6',
+        emerald:'#25cfd6',
+        cream:  '#eafcfc',
+        ice:    '#efefef',
+      },
+      fontFamily: {
+        head: ['Vazirmatn', 'Tahoma', 'sans-serif'],
+        body: ['Vazirmatn', 'Tahoma', 'sans-serif'],
+      },
+    }
+  }
+}
+</script>
+
+<style>
+  :root{
+    /* پُرتـِــــرا palette */
+    --navy:#2e327d; --amber:#25cfd6; --emerald:#25cfd6; --teal:#00aeba; --purple:#b800f3;
+    --cream:#eafcfc; --ice:#efefef;
+    /* hero dark tones, built from پُرتـِــــرا navy */
+    --hero-a:#2e327d; --hero-b:#232659; --hero-c:#181a3d;
+    /* shared hero+footer gradient — weighted toward navy */
+    --hero-grad:linear-gradient(160deg,#2e327d 0%,#2e327d 55%,#00aeba 100%);
+    --line:#e6e8f0; --ink-soft:#5d5d5d;
+  }
+  html{scroll-behavior:smooth;}
+  body{font-family:'Vazirmatn',Tahoma,sans-serif; color:#1f1f1f; background:#ffffff; -webkit-font-smoothing:antialiased;}
+
+  /* ---- page loader ---- */
+  #loader{position:fixed; inset:0; z-index:200; display:flex; align-items:center; justify-content:center;
+    background:rgba(14,17,48,.6); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px);
+    transition:opacity .45s ease;}
+  #loader.done{opacity:0; pointer-events:none;}
+  .loader-card{display:flex; flex-direction:column; align-items:center; gap:22px;
+    background:#fff; border-radius:16px; padding:44px 64px 36px;
+    box-shadow:0 30px 70px -20px rgba(0,0,0,.45);}
+  .loader-logo{display:flex; align-items:center; gap:10px;}
+  .loader-dots{display:flex; gap:7px;}
+  .loader-dots span{width:9px; height:9px; border-radius:99px; background:var(--emerald); opacity:.25;
+    animation:loaddot 1.1s ease-in-out infinite;}
+  .loader-dots span:nth-child(2){animation-delay:.18s; background:var(--amber);}
+  .loader-dots span:nth-child(3){animation-delay:.36s;}
+  @keyframes loaddot{0%,100%{opacity:.25; transform:translateY(0)} 40%{opacity:1; transform:translateY(-6px)}}
+  @media (prefers-reduced-motion: reduce){ .loader-dots span{animation:none; opacity:.8;} }
+  h1,h2,h3,.font-head{font-family:'Vazirmatn',Tahoma,sans-serif;}
+
+  /* softer, less-saturated flat-color icons */
+  img[src*="/vendor/icons/"]{filter:saturate(.6);}
+
+  /* ---- headline scale ---- */
+  .h-hero{font-size:40px; font-weight:900; line-height:1.25; color:var(--navy); letter-spacing:-.01em;}
+  .h-xl{font-size:28px; font-weight:900; line-height:1.35; color:var(--navy); letter-spacing:-.01em;}
+  .h-md{font-size:20px; font-weight:900; line-height:1.5; color:var(--navy);}
+  .eyebrow{font-size:12px; font-weight:800; letter-spacing:.06em;}
+  @media (max-width:640px){ .h-hero{font-size:30px;} .h-xl{font-size:24px;} }
+
+  /* accent word inside a headline */
+  .ink{color:var(--amber);}
+
+  /* stat numbers */
+  .stat-num{font-size:36px; font-weight:900; line-height:1; font-family:'Vazirmatn',Tahoma,sans-serif;}
+
+  /* ---- buttons ---- */
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:.5rem; height:40px; border-radius:12px; font-weight:800; font-size:14px; transition:transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease; cursor:pointer; padding-top:0!important; padding-bottom:0!important;}
+  .btn-primary{background:var(--purple); color:#efefef; padding:.8rem 1.6rem; box-shadow:0 12px 26px -10px rgba(184,0,243,.6);}
+  .btn-primary:hover{transform:translateY(-2px); background:#9a00cc; box-shadow:0 18px 34px -10px rgba(184,0,243,.7);}
+  .btn-ghost{background:#fff; color:var(--navy); padding:.8rem 1.5rem; border:1.5px solid var(--line);}
+  .btn-ghost:hover{transform:translateY(-2px); border-color:var(--amber); box-shadow:0 12px 24px -12px rgba(46,50,125,.3);}
+  .btn-ghost-dark{background:rgba(255,255,255,.08); color:#fff; padding:.8rem 1.5rem; border:1.5px solid rgba(255,255,255,.3);}
+  .btn-ghost-dark:hover{transform:translateY(-2px); background:rgba(255,255,255,.16); border-color:#fff;}
+  .btn-emerald{background:var(--purple); color:#efefef; padding:.8rem 1.6rem; box-shadow:0 12px 26px -10px rgba(184,0,243,.5);}
+  .btn-emerald:hover{transform:translateY(-2px);}
+  .btn-dark{background:var(--navy); color:#fff; padding:.8rem 1.6rem;}
+  .btn-dark:hover{transform:translateY(-2px); background:#232659;}
+
+  /* ---- cards ---- */
+  .card{border-radius:18px; background:#fff; border:1px solid var(--line); box-shadow:0 10px 30px -22px rgba(14,17,48,.35); transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease;}
+  .lift:hover{transform:translateY(-6px); box-shadow:0 26px 50px -26px rgba(14,17,48,.4); border-color:#d6dbef;}
+
+  /* ---- corner brackets framing media ---- */
+  .bracketed{position:relative;}
+  .bracketed .br{position:absolute; width:20px; height:20px; pointer-events:none; z-index:5;}
+  .bracketed .br::before,.bracketed .br::after{content:""; position:absolute; background:var(--amber);}
+  .bracketed .br::before{width:20px; height:2.5px;} .bracketed .br::after{width:2.5px; height:20px;}
+  .bracketed .br-tr{top:-9px; right:-9px;} .bracketed .br-tr::before{top:0; right:0;} .bracketed .br-tr::after{top:0; right:0;}
+  .bracketed .br-tl{top:-9px; left:-9px;}  .bracketed .br-tl::before{top:0; left:0;}  .bracketed .br-tl::after{top:0; left:0;}
+  .bracketed .br-br{bottom:-9px; right:-9px;} .bracketed .br-br::before{bottom:0; right:0;} .bracketed .br-br::after{bottom:0; right:0;}
+  .bracketed .br-bl{bottom:-9px; left:-9px;}  .bracketed .br-bl::before{bottom:0; left:0;}  .bracketed .br-bl::after{bottom:0; left:0;}
+
+  /* ---- dotted connector line between sections ---- */
+  .connector{display:flex; flex-direction:column; align-items:center; justify-content:center; padding:8px 0;}
+  .connector .dline{width:2px; height:48px; background:repeating-linear-gradient(var(--line) 0 5px, transparent 5px 11px);}
+  .connector .ddot{width:9px; height:9px; border-radius:99px; background:var(--amber); box-shadow:0 0 0 5px rgba(37,207,214,.14);}
+
+  /* scroll reveal */
+  .reveal{opacity:0; transform:translateY(26px); transition:opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1);}
+  .reveal.in{opacity:1; transform:none;}
+
+  /* rotating hero word */
+  .rotator{display:inline-block; position:relative; color:var(--cream); min-width:4.5ch; text-align:center;}
+  .rotator .rw{display:inline-block; transition:opacity .4s ease, transform .4s ease;}
+  .rotator.swap .rw{opacity:0; transform:translateY(40%);}
+
+  /* marquee */
+  .marquee{display:flex; gap:14px; width:max-content; animation:scrollx 64s linear infinite; padding:8px 0;}
+  @keyframes scrollx{from{transform:translateX(0)} to{transform:translateX(50%)}}
+  .marquee-wrap:hover .marquee{animation-play-state:paused;}
+  .brand{opacity:.75; transition:opacity .25s ease, transform .25s ease, color .25s ease; color:#4a4f6a;}
+  .brand:hover{opacity:1; transform:translateY(-2px); color:var(--navy);}
+  .brand img{height:34px; width:auto; max-width:120px; object-fit:contain; filter:grayscale(1); transition:filter .25s ease;}
+  .brand:hover img{filter:grayscale(0);}
+
+  /* stat pop */
+  @keyframes statpop{0%{transform:scale(.82)} 55%{transform:scale(1.09)} 100%{transform:scale(1)}}
+  .stat-pop{animation:statpop .5s cubic-bezier(.2,.8,.2,1);}
+
+  /* چرا سازمان‌ها cards */
+  .why-card{position:relative; overflow:hidden; border-radius:18px; background:#fff; border:1px solid var(--line); box-shadow:0 10px 30px -22px rgba(14,17,48,.35); transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;}
+  .why-card::before{content:""; position:absolute; inset:0; border-radius:inherit; background:linear-gradient(160deg,#5ee0e6 0%,#25cfd6 45%,#159ba1 100%); transform:scaleX(0); transform-origin:left; transition:transform .5s cubic-bezier(.65,0,.35,1);}
+  .why-card:hover{transform:translateY(-4px); border-color:var(--emerald); box-shadow:0 26px 50px -26px rgba(37,207,214,.6);}
+  .why-card:hover::before{transform:scaleX(1);}
+  .why-card > *{position:relative; z-index:1;}
+  .why-ic{display:inline-grid; place-items:center; width:56px; height:56px; margin-inline:auto; border-radius:16px; transition:background .4s ease, box-shadow .4s ease;}
+  .why-card:hover .why-ic{background:#fff !important; box-shadow:0 12px 26px -12px rgba(0,0,0,.4);}
+  .why-card h3{color:var(--navy); transition:color .35s ease;}
+  .why-card p{color:#475569; transition:color .35s ease;}
+  .why-card:hover h3{color:#fff;}
+  .why-card:hover p{color:rgba(255,255,255,.85);}
+
+  /* stat items: staggered reveal, synced with count-up */
+  .stat-item{opacity:0; transform:translateY(18px); transition:opacity .6s cubic-bezier(.2,.7,.2,1), transform .6s cubic-bezier(.2,.7,.2,1);}
+  .stat-item.in{opacity:1; transform:none;}
+
+  /* floating accent shapes */
+  @keyframes floaty{0%,100%{transform:translateY(0)} 50%{transform:translateY(-16px)}}
+  .floaty{animation:floaty 6s ease-in-out infinite;}
+  @keyframes floaty2{0%,100%{transform:translateY(0) rotate(0)} 50%{transform:translateY(-22px) rotate(8deg)}}
+  .floaty2{animation:floaty2 8s ease-in-out infinite;}
+
+  /* faq */
+  .faq-body{max-height:0; overflow:hidden; transition:max-height .4s ease;}
+
+  /* dotted grid motif */
+  .dotgrid{background-image:radial-gradient(rgba(14,17,48,.10) 1px,transparent 1px); background-size:22px 22px;}
+
+  /* feature glass-scene cards */
+  .feat-card{overflow:hidden;}
+  .feat-tab{white-space:nowrap; font-size:13.5px; font-weight:700; padding:9px 18px; border-radius:999px; border:1px solid var(--line); color:#5b6178; background:#fff; transition:all .15s; cursor:pointer;}
+  .feat-tab:hover{border-color:var(--teal);}
+  .feat-tab.active{background:var(--navy); border-color:var(--navy); color:#fff;}
+  .no-scrollbar::-webkit-scrollbar{display:none;} .no-scrollbar{scrollbar-width:none;}
+  .feat-tabs{cursor:grab; user-select:none;}
+  .feat-tabs.dragging{cursor:grabbing;}
+  .feat-tabs.dragging .feat-tab{pointer-events:none;}
+  .feat-arrow{position:absolute; top:50%; transform:translateY(-50%); z-index:2; width:36px; height:36px; border-radius:999px; background:#fff; border:1px solid var(--line); color:var(--navy); box-shadow:0 6px 16px -8px rgba(14,17,48,.35); place-items:center; cursor:pointer; transition:opacity .15s, border-color .15s;}
+  .feat-arrow:hover{border-color:var(--teal);}
+  .feat-arrow[disabled]{opacity:0; pointer-events:none;}
+  .feat-fade{position:absolute; top:0; bottom:4px; width:56px; z-index:1; pointer-events:none; transition:opacity .15s;}
+
+  /* lottie animations */
+  div[style*="absolute"][style*="width: 100%"] svg { width:100% !important; height:100% !important; }
+  #storyAnimation > svg { width:100% !important; height:100% !important; max-width:none !important; }
+
+  /* nav link */
+  .nav-link{font-size:14.5px; font-weight:700; color:#2a2f4a; transition:color .15s;}
+  .nav-link:hover{color:var(--amber);}
+
+  /* browser frame */
+  .frame{border-radius:16px; overflow:hidden; border:1px solid var(--line); box-shadow:0 50px 90px -45px rgba(46,50,125,.5);}
+
+  /* hero: inset dark rounded card + top-center notch */
+  .hero-card{position:relative; border-radius:40px; background:var(--hero-grad);}
+  .hero-notch{position:absolute; top:0; left:50%; width:200px; height:46px; transform:translate(-50%,-1px); z-index:3; pointer-events:none;}
+  .hero-side{position:absolute; top:14%; width:200px; height:72%; border:1px solid #e9ebf5; border-radius:28px; opacity:.7;}
+  @media (max-width:1023px){ .hero-card{border-radius:28px;} .hero-side{display:none;} }
+
+  /* device frame + scroll tilt */
+  .device-wrap{perspective:2000px;}
+  .device{
+    border-radius:30px; border:4px solid #6c6c6c; background:#222; padding:12px;
+    transform-origin:center center; will-change:transform;
+    transition:transform .12s ease-out;
+    transform:rotateX(0deg) scale(1);
+    box-shadow:rgba(0,0,0,.3) 0 0, rgba(0,0,0,.29) 0 9px 20px, rgba(0,0,0,.26) 0 37px 37px, rgba(0,0,0,.15) 0 84px 50px, rgba(0,0,0,.04) 0 149px 60px, rgba(0,0,0,.01) 0 233px 65px;
+  }
+  .device-inner{position:relative; border-radius:16px; background:#f4f6fc;}
+  .device-tabs{position:absolute; top:-46px; left:50%; transform:translateX(-50%); display:inline-flex; align-items:center; gap:4px; height:40px; padding:4px; border-radius:10px 10px 0 0; background:#222;}
+  .device-tab{display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border-radius:6px; font-size:13px; font-weight:700; color:#fff; cursor:pointer; white-space:nowrap; border:none; background:transparent; transition:background .2s, color .2s;}
+  .device-tab:hover{background:rgba(255,255,255,.12);}
+  .device-tab.active{background:#fff; color:#000;}
+  .device-tab .ic{display:inline-grid; place-items:center; width:20px; height:20px; border-radius:5px; color:#fff;}
+  @media (max-width:640px){ .device{padding:6px; border-radius:22px;} .device-tab{padding:6px 9px; font-size:12px;} }
+  @media (prefers-reduced-motion: reduce){ .device{transform:none !important;} *{animation:none !important; transition:none !important;} .reveal{opacity:1 !important; transform:none !important;} }
+
+  /* mobile menu */
+  #mobileMenu{position:absolute; left:0; right:0; top:100%; transition:opacity .25s ease, transform .25s ease; box-shadow:0 16px 30px -16px rgba(14,17,48,.3);}
+  #mobileMenu.hidden-menu{opacity:0; pointer-events:none; transform:translateY(-8px); visibility:hidden;}
+
+  /* duotone-glassy icon tiles */
+  .gic{display:inline-grid; place-items:center; color:#fff; border-radius:9px; flex-shrink:0;
+    background:linear-gradient(150deg,#5ee0e6 0%,#25cfd6 55%,#159ba1 100%);
+    border:1px solid rgba(255,255,255,.4);
+    box-shadow:0 5px 12px -4px rgba(37,207,214,.5), inset 0 1px 2px rgba(255,255,255,.55), inset 0 -3px 5px rgba(10,60,35,.22);}
+
+  /* wordmark */
+  .wordmark{font-family:'Vazirmatn',Tahoma,sans-serif; font-weight:900; letter-spacing:-.02em;}
+</style>
+<link href="/products/shared/porterra.css" rel="stylesheet">
+</head>
+<body class="overflow-x-hidden">
+
+<!-- ============ PAGE LOADER ============ -->
+<div id="loader" role="status" aria-label="در حال بارگذاری">
+  <div class="loader-card">
+    <div class="loader-logo">
+      <img src="/products/porterra/logo-mark.webp" class="h-9 w-auto" alt="پُرتـِــــرا">
+    </div>
+    <div class="loader-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+  </div>
+</div>
+<script>
+(function(){
+  var l=document.getElementById('loader'), t0=Date.now(), MIN=700;
+  function hide(){
+    var wait=Math.max(0, MIN-(Date.now()-t0));
+    setTimeout(function(){
+      l.classList.add('done');
+      setTimeout(function(){ l.remove(); },500);
+    }, wait);
+  }
+  window.addEventListener('load', hide);
+  setTimeout(hide, 12000);
+})();
+</script>
+
+<!-- ============ NAVBAR ============ -->
+<header id="nav" class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-100">
+  <div class="max-w-[1180px] mx-auto px-6 sm:px-10">
+    <div class="h-16 flex items-center justify-between lg:grid lg:grid-cols-3 gap-4">
+      <a href="#hero" class="flex items-center gap-2 flex-shrink-0 lg:justify-self-start">
+        <img src="/products/porterra/logo-mark.webp" class="h-8 w-auto" alt="پُرتـِــــرا">
+      </a>
+
+      <nav class="hidden lg:flex justify-center items-center gap-7 min-w-0">
+        <a class="nav-link whitespace-nowrap" href="#features">ویژگی‌ها</a>
+        <a class="nav-link whitespace-nowrap" href="#modules">ماژول‌ها</a>
+        <a class="nav-link whitespace-nowrap" href="#faq">سوالات متداول</a>
+        <a class="nav-link whitespace-nowrap" href="#contact">تماس</a>
+      </nav>
+
+      <div class="hidden lg:flex items-center gap-3 flex-shrink-0 justify-self-end">
+        <a href="tel:09941684873" class="inline-flex items-center gap-2 font-bold text-navy text-[15px] hover:text-navy transition-colors whitespace-nowrap" dir="ltr">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          09941684873
+        </a>
+        <a href="#contact" class="btn btn-primary">درخواست دمو</a>
+      </div>
+
+      <div class="flex lg:hidden items-center gap-3 flex-shrink-0 justify-self-end">
+        <a href="tel:09941684873" aria-label="تماس تلفنی" class="inline-flex items-center gap-2 font-bold text-navy text-[13px] whitespace-nowrap" dir="ltr">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </a>
+        <button id="hamburger" aria-label="منو" class="w-10 h-10 rounded-xl border border-slate-200 flex items-center justify-center">
+          <svg id="hamIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2e327d" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="mobileMenu" class="hidden-menu lg:hidden border-t border-slate-100 bg-white px-6 py-4">
+    <nav class="flex flex-col gap-1">
+      <a class="nav-link py-2.5 border-b border-slate-50" href="#features">ویژگی‌ها</a>
+      <a class="nav-link py-2.5 border-b border-slate-50" href="#modules">ماژول‌ها</a>
+      <a class="nav-link py-2.5 border-b border-slate-50" href="#faq">سوالات متداول</a>
+      <a class="nav-link py-2.5" href="#contact">تماس</a>
+      <a href="#contact" class="btn btn-primary mt-3 justify-center">درخواست دمو</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section id="hero" class="relative bg-white">
+  <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 pt-6 pb-20 relative">
+
+    <div aria-hidden="true" class="hero-side right-2 hidden lg:block"></div>
+    <div aria-hidden="true" class="hero-side left-2 hidden lg:block"></div>
+
+    <div class="relative">
+      <svg class="hero-notch" viewBox="0 0 200 46" fill="none" aria-hidden="true" preserveAspectRatio="none">
+        <path d="M0,0 L62,0 C84,0 80,42 100,42 C120,42 116,0 138,0 L200,0 Z" fill="#fff"/>
+      </svg>
+
+      <div class="hero-card overflow-hidden">
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0" style="background-image:radial-gradient(rgba(255,255,255,.5) 1px,transparent 1px);background-size:32px 32px;opacity:.12"></div>
+        <div aria-hidden="true" class="absolute -top-20 right-[10%] w-80 h-80 rounded-full blur-3xl pointer-events-none" style="background:radial-gradient(closest-side,rgba(37,207,214,.4),transparent)"></div>
+        <div aria-hidden="true" class="absolute -bottom-32 left-[6%] w-[28rem] h-[28rem] rounded-full blur-3xl pointer-events-none" style="background:radial-gradient(closest-side,rgba(0,174,186,.35),transparent)"></div>
+
+        <div class="relative px-6 sm:px-10 pt-16 pb-44 text-center">
+          <div class="max-w-[760px] mx-auto">
+            <a href="#features" class="reveal inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/25 bg-white/10 text-[12px] font-bold text-white mb-7 backdrop-blur">
+              <span class="px-2 py-0.5 rounded-full text-white text-[10px]" style="background:var(--emerald)">جدید</span>
+              جست‌وجو در کل زنجیره‌ی تأمین، در یک کادر
+              <span aria-hidden="true">›</span>
+            </a>
+
+            <h1 class="h-hero reveal" style="color:#fff">
+              کسب‌وکارِ شما،<br>
+              در یک <span id="rotator" class="rotator"><span class="rw">نگاه</span></span>
+            </h1>
+
+            <p class="reveal mt-6 text-[16px] text-white/80 leading-8 max-w-[560px] mx-auto">
+              با یک جست‌وجو، به تمام سوابق معاملاتی در مراحل زنجیره‌ی تأمین دسترسی داشته باشید؛<br>
+              <span class="text-[13.5px] text-white/60">از درخواست و سفارش تا فاکتور، پرداخت و محموله؛ بدون ورود مجدد داده و با هوش تجاری کاربردی</span>
+            </p>
+
+            <div class="reveal mt-8 flex items-center justify-center gap-3 flex-wrap">
+              <a href="#contact" class="btn btn-primary text-[15px] px-8 py-4">درخواست دمو</a>
+              <a href="/products/porterra/porterra.pdf" target="_blank" rel="noreferrer" class="btn btn-ghost-dark text-[15px] px-8 py-4">دانلود کاتالوگ</a>
+            </div>
+
+            <p class="reveal mt-7 text-[12.5px] text-white/50">
+              محصولی از <a href="https://persolbs.com" class="font-bold text-cream hover:underline">راهکارهای کسب و کار پرسال</a>
+            </p>
+          </div>
+
+          <!-- floating animated UI cards -->
+          <div class="floaty hidden xl:block absolute z-10 top-28 left-20 w-[150px]">
+            <svg class="absolute -top-9 left-8 opacity-50" width="38" height="32" viewBox="0 0 46 38" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6 C30 2 42 14 31 31"/><path d="M22 25l9 7 8-8"/></svg>
+            <div class="bg-white rounded-2xl shadow-xl border border-slate-100 p-3">
+              <p class="font-head font-black text-[11.5px] text-navy text-center mb-2">گزارش‌های ساخته‌شده</p>
+              <svg viewBox="0 0 180 46" class="w-full h-9" fill="none" aria-hidden="true">
+                <path d="M3 32 C18 32 22 12 38 12 C54 12 58 30 74 30 C90 30 96 6 114 6 C130 6 138 30 152 26 L177 18 L177 46 L3 46 Z" fill="var(--cream)" fill-opacity=".6"/>
+                <path d="M3 32 C18 32 22 12 38 12 C54 12 58 30 74 30 C90 30 96 6 114 6 C130 6 138 30 152 26 L177 18" stroke="var(--emerald)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div class="flex items-center justify-center gap-1.5 mt-2">
+                <span class="w-2 h-2 rounded-full" style="background:var(--emerald)"></span>
+                <span class="font-head font-black text-[11.5px] text-navy">۸۹٫۴٪</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--emerald)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="floaty2 hidden xl:block absolute z-10 top-[280px] right-20">
+            <svg class="absolute -top-8 right-6 opacity-50 -scale-x-100" width="38" height="30" viewBox="0 0 46 38" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6 C30 2 42 14 31 31"/><path d="M22 25l9 7 8-8"/></svg>
+            <div class="flex items-center gap-2 bg-white rounded-xl shadow-xl border border-slate-100 px-3 py-2.5">
+              <span class="relative inline-grid place-items-center w-7 h-7 rounded-lg shrink-0" style="background:var(--amber)">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+                <span class="absolute -top-1 -right-1 w-2 h-2 rounded-full ring-2 ring-white" style="background:var(--emerald)"></span>
+              </span>
+              <div class="text-right"><p class="font-head font-black text-[11.5px] text-navy">تطبیق در ۸ مرحله</p><p class="text-[10px] text-slate-400">با یک جست‌وجو</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- device frame: floating tabs + scroll-driven tilt, panels built inline (no external screenshots) -->
+      <div class="reveal relative z-[2] -mt-32 max-w-[1000px] mx-auto px-4 sm:px-0">
+        <div class="device-wrap">
+          <div id="heroDevice" class="device">
+            <div class="device-inner">
+              <div class="device-tabs" role="group">
+                <button type="button" class="device-tab active" data-panel="panel-dash">
+                  <span class="ic" style="background:#25cfd6">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 13H7"/><path d="M19 9h-4"/><path d="M3 3v16a2 2 0 0 0 2 2h16"/><rect x="15" y="5" width="4" height="12" rx="1"/><rect x="7" y="8" width="4" height="9" rx="1"/></svg>
+                  </span>
+                  داشبورد
+                </button>
+                <button type="button" class="device-tab" data-panel="panel-orders">
+                  <span class="ic" style="background:#00aeba">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+                  </span>
+                  جست‌وجو
+                </button>
+                <button type="button" class="device-tab" data-panel="panel-inventory">
+                  <span class="ic" style="background:#3b82f6">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                  </span>
+                  تحلیل
+                </button>
+              </div>
+
+              <!-- panel: dashboard -->
+              <div id="panel-dash" class="rel-panel relative aspect-[1500/833] overflow-hidden">
+                <img src="/products/porterra/images/hero-dashboard.webp" alt="داشبورد پُرتـِـرا" class="absolute inset-0 w-full h-full object-cover object-top" loading="lazy">
+              </div>
+
+              <!-- panel: universal search -->
+              <div id="panel-orders" class="rel-panel hidden relative aspect-[1500/833] overflow-hidden bg-white">
+                <img src="/products/porterra/images/hero-search.webp" alt="جست‌وجوی پُرتـِـرا" class="absolute inset-0 w-full h-full object-contain object-top" loading="lazy">
+              </div>
+
+              <!-- panel: analysis / risk -->
+              <div id="panel-inventory" class="rel-panel hidden relative aspect-[1500/833] overflow-hidden bg-white">
+                <img src="/products/porterra/images/hero-analysis.webp" alt="تحلیل پُرتـِـرا" class="absolute inset-0 w-full h-full object-cover object-top" loading="lazy">
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- connector -->
+<div class="connector reveal" aria-hidden="true"><div class="dline"></div><div class="ddot"></div></div>
+
+<!-- ============ VALUE-PROP ============ -->
+<section class="relative bg-white">
+  <div class="max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-24 py-16">
+    <div class="text-center max-w-[640px] mx-auto reveal">
+      <span class="eyebrow inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-ice text-navy">
+        <img loading="lazy" decoding="async" src="/vendor/icons/ok.svg" alt="" class="w-4 h-4">
+        نتایج اثرگذار
+      </span>
+      <h2 class="h-xl mt-4">چرا کسب‌وکارها <span class="ink">پُرتـِــــرا</span> را انتخاب می‌کنند</h2>
+      <p class="mt-3 text-[14px] text-slate-500">پُرتـِــــرا فراتر از یک ابزار است؛ تجربهٔ روزانهٔ کار با اسناد و اطلاعات زنجیره‌ی تأمین را عوض می‌کند.</p>
+    </div>
+
+    <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="reveal why-card p-7 text-center">
+        <span class="why-ic" style="background:rgba(46,50,125,.08)"><img loading="lazy" decoding="async" src="/vendor/icons/search.svg" alt="" class="w-9 h-9" onerror="this.src='/vendor/icons/services.svg'"></span>
+        <h3 class="mt-4 font-head font-black text-[15px]">جست‌وجوی جامع و هوشمند</h3>
+        <p class="mt-2 text-[13px] leading-6">با یک شماره، به کل سوابق در تمام مراحل زنجیره تأمین دسترسی پیدا کنید.</p>
+      </div>
+      <div class="reveal why-card p-7 text-center">
+        <span class="why-ic" style="background:rgba(37,207,214,.14)"><img loading="lazy" decoding="async" src="/vendor/icons/synchronize.svg" alt="" class="w-9 h-9"></span>
+        <h3 class="mt-4 font-head font-black text-[15px]">اتوماسیون بدون ورود مجدد داده</h3>
+        <p class="mt-2 text-[13px] leading-6">اسناد پیرو به‌صورت خودکار از سند مبدأ فراخوانی می‌شوند.</p>
+      </div>
+      <div class="reveal why-card p-7 text-center">
+        <span class="why-ic" style="background:rgba(0,174,186,.12)"><img loading="lazy" decoding="async" src="/vendor/icons/combo_chart.svg" alt="" class="w-9 h-9"></span>
+        <h3 class="mt-4 font-head font-black text-[15px]">هوش تجاری کاربردی</h3>
+        <p class="mt-2 text-[13px] leading-6">پایش معوقات، ریسک ارزی و تمرکز بر تأمین‌کنندگان، بدون نیاز به دانش تخصصی.</p>
+      </div>
+      <div class="reveal why-card p-7 text-center">
+        <span class="why-ic" style="background:rgba(184,0,243,.12)"><img loading="lazy" decoding="async" src="/vendor/icons/template.svg" alt="" class="w-9 h-9"></span>
+        <h3 class="mt-4 font-head font-black text-[15px]">شخصی‌سازی کامل بدون کدنویسی</h3>
+        <p class="mt-2 text-[13px] leading-6">فیلد، فرم و گردش‌کار دلخواه را خودتان و بدون برنامه‌نویس تعریف کنید.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPANIES STRIP ============ -->
+<section class="bg-white">
+  <div class="max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-24 py-12 text-center">
+    <p class="text-[18px] font-black text-slate-600 mb-8 reveal">کسب‌وکارهایی که به پُرتـِــــرا اعتماد کرده‌اند</p>
+    <div class="marquee-wrap overflow-hidden reveal" style="mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)">
+    <div class="marquee items-center" style="gap:0">
+     <div class="logo-set flex items-center" style="gap:3.5rem; padding-inline-end:3.5rem">
+      <div class="brand inline-flex items-center"><img loading="lazy" decoding="async" src="/products/porterra/logos/fateh.png" alt="فاتح"></div>
+      <div class="brand inline-flex items-center"><img loading="lazy" decoding="async" src="/products/porterra/logos/persol.png" alt="پرسال"></div>
+      <div class="brand inline-flex items-center"><img loading="lazy" decoding="async" src="/products/porterra/logos/bazorg.png" alt="بازرگ"></div>
+      <div class="brand inline-flex items-center"><img loading="lazy" decoding="async" src="/products/porterra/logos/persore.webp" alt="پرسور"></div>
+      <div class="brand inline-flex items-center"><img loading="lazy" decoding="async" src="/products/porterra/logos/pishtaz-solar.png" alt="پیشتاز خورشید انرژی"></div>
+      <div class="brand inline-flex items-center"><img loading="lazy" decoding="async" src="/products/porterra/logos/atiye-rooyan.png" alt="آتیه رویان تجارت آریا"></div>
+      <div class="brand inline-flex items-center"><img loading="lazy" decoding="async" src="/products/porterra/logos/shimiaei-zanjan.png" alt="فراوری شیمیایی زنجان"></div>
+     </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NUMBERS ============ -->
+<section class="relative bg-white overflow-hidden">
+  <div aria-hidden="true" class="absolute inset-0 pointer-events-none" style="background-image:linear-gradient(rgba(37,207,214,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(37,207,214,.08) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 20%,#000 80%,transparent 100%),linear-gradient(to right,transparent 0%,#000 22%,#000 78%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent 0%,#000 20%,#000 80%,transparent 100%),linear-gradient(to right,transparent 0%,#000 22%,#000 78%,transparent 100%);mask-composite:intersect"></div>
+  <div aria-hidden="true" class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse 42% 44% at 50% 50%, rgba(217,201,125,.35), transparent)"></div>
+
+  <div class="relative max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-24 py-24">
+    <div id="statsRow" class="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12 text-center">
+      <div class="stat-item">
+        <div class="stat-num text-navy" data-count="250" data-prefix="+">۰</div>
+        <p class="mt-3 text-[14px] font-bold text-slate-800">کاربرِ فعال</p>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num text-navy" data-count="18">۰</div>
+        <p class="mt-3 text-[14px] font-bold text-slate-800">ماژولِ آماده استفاده</p>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num text-navy" data-count="100" data-suffix="٪">۰</div>
+        <p class="mt-3 text-[14px] font-bold text-slate-800">فارسی و قابل سفارشی‌سازی</p>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num text-navy" data-count="97" data-suffix="٪">۰</div>
+        <p class="mt-3 text-[14px] font-bold text-slate-800">رضایتِ کاربران</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURES — tab bar + detail panel ============ -->
+<section id="features" class="relative isolate overflow-hidden bg-white">
+  <div class="max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-24 py-16 relative">
+    <div class="text-center max-w-[620px] mx-auto reveal">
+      <span class="eyebrow inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-ice text-navy">قابلیت‌های متمایز</span>
+      <h2 class="h-xl mt-4">ده حوزه‌ی قابلیت که <span class="ink">پُرتـِــــرا را متفاوت می‌کند</span></h2>
+    </div>
+
+    <div id="featRoot" class="mt-10">
+      <!-- static first tab fallback (loads instantly, React takes over when ready) -->
+      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1" id="featTabs"></div>
+      <div class="feat-card mt-6 grid lg:grid-cols-5 gap-0 items-stretch" id="featContent">
+        <div class="p-8 flex flex-col justify-center order-2 lg:order-1 lg:col-span-2">
+          <h3 class="font-head font-black text-xl text-navy">جست‌وجوی جامع و هوشمند</h3>
+          <p class="mt-3 text-[14px] text-slate-600 leading-7">با درج یک شماره، اطلاعات مرتبط هم‌زمان در تمام ۸ مرحله‌ی زنجیره‌ی تأمین تطبیق داده می‌شود.</p>
+        </div>
+        <div class="order-1 lg:order-2 lg:col-span-3 relative aspect-[19/10] overflow-hidden rounded-2xl"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODULES GRID ============ -->
+<section id="modules">
+  <div class="max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-24 py-16">
+    <div class="text-center max-w-[620px] mx-auto reveal">
+      <span class="eyebrow inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-ice text-navy">قابلیت‌ها و ویژگی‌ها</span>
+      <h2 class="h-xl mt-4">۱۸ ماژول، <span class="ink">یک پلتفرم</span></h2>
+      <p class="mt-3 text-[14px] text-slate-500">هر ماژول مستقل، آماده و قابلِ فعال‌سازی؛ آن‌چه را نیاز دارید انتخاب کنید.</p>
+    </div>
+    <div id="moduleGrid" class="mt-10 flex flex-wrap justify-center gap-2.5 max-w-[860px] mx-auto"></div>
+  </div>
+</section>
+
+<!-- ============ CUSTOMIZATION ============ -->
+<section id="whitelabel" class="relative overflow-hidden bg-white">
+  <div aria-hidden="true" class="absolute top-12 right-10 w-28 h-24 dotgrid opacity-70 hidden md:block"></div>
+  <div aria-hidden="true" class="absolute bottom-10 left-[44%] w-24 h-20 dotgrid opacity-70 hidden md:block"></div>
+
+  <div class="relative max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-24 py-16">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+
+      <div class="reveal text-center lg:text-right">
+        <span class="eyebrow inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-ice text-emerald">سفارشی‌سازی</span>
+        <div class="flex items-center gap-4 justify-center lg:justify-start mt-4">
+          <span class="inline-grid place-items-center w-14 h-14 rounded-2xl shrink-0" style="background:rgba(37,207,214,.08)"><img loading="lazy" decoding="async" src="/vendor/icons/template.svg" alt="" class="w-9 h-9"></span>
+          <h2 class="h-xl">سفارشی‌سازی اختصاصیِ <span class="ink">پُرتـِــــرا</span><br>برای هر کسب‌وکار</h2>
+        </div>
+        <p class="mt-4 text-[15px] text-slate-500 leading-8">پُرتـِــــرا را با نام، لوگو و هویت بصری برند خودتان، و چینش دلخواه هر ماژول سفارشی‌سازی کنید؛ تجربه‌ای یکپارچه برای همکاران خلق کنید.</p>
+        <a href="#contact" class="btn btn-emerald mt-7 text-[15px] px-8">همین حالا سفارش دهید</a>
+      </div>
+
+      <div class="reveal grid sm:grid-cols-2 gap-5">
+        <div class="card lift p-6 text-center">
+          <span class="inline-grid place-items-center w-12 h-12 rounded-2xl mx-auto mb-4" style="background:rgba(37,207,214,.08)"><img loading="lazy" decoding="async" src="/vendor/icons/edit_image.svg" alt="" class="w-8 h-8"></span>
+          <div class="grid place-items-center h-10 mb-5">
+            <div dir="ltr" class="flex h-3 rounded-full overflow-hidden w-full max-w-[190px]" style="box-shadow:0 3px 9px -3px rgba(14,17,48,.45)">
+              <span class="flex-1" style="background:#2e327d"></span>
+              <span class="flex-1" style="background:#4f54a3"></span>
+              <span class="flex-1" style="background:#00aeba"></span>
+              <span class="flex-1" style="background:#4cc8d2"></span>
+              <span class="flex-1" style="background:#25cfd6"></span>
+              <span class="flex-1" style="background:#a9ecf0"></span>
+              <span class="flex-1" style="background:#efefef"></span>
+            </div>
+          </div>
+          <h3 class="font-head font-black text-[16px] text-navy">تغییر رنگ تم</h3>
+          <p class="mt-2 text-[13px] text-slate-600 leading-7">امکان سفارشی‌سازی رنگ تمِ پُرتـِــــرا به رنگ سازمانیِ موردِ نظر.</p>
+        </div>
+        <div class="card lift p-6 text-center">
+          <span class="inline-grid place-items-center w-12 h-12 rounded-2xl mx-auto mb-4" style="background:rgba(37,207,214,.08)"><img loading="lazy" decoding="async" src="/vendor/icons/synchronize.svg" alt="" class="w-8 h-8"></span>
+          <div class="grid place-items-center h-10 mb-5">
+            <span class="font-head font-black text-[26px] text-emerald" style="letter-spacing:-.02em">Logo</span>
+          </div>
+          <h3 class="font-head font-black text-[16px] text-navy">تغییر لوگو و چینش ماژول‌ها</h3>
+          <p class="mt-2 text-[13px] text-slate-600 leading-7">امکان تغییر لوگو و چینش دلخواه ماژول‌ها متناسب با هر واحد سازمانی.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="bg-white">
+  <div class="max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-24 py-16">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div class="reveal text-center lg:text-right">
+        <span class="eyebrow inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-ice text-navy">دربارهٔ ما</span>
+        <h2 class="h-xl mt-4">داستان <span class="ink">پُرتـِــــرا</span></h2>
+        <p class="mt-5 text-[14px] text-slate-600 leading-8">داستان Porterra از یک نیاز ساده اما واقعی در پرسال شروع شد؛ اسناد یک معامله در طول زنجیره‌ی تأمین بین چند سیستم و پوشه پراکنده می‌شد و پیدا کردن وضعیت واقعی یک پرونده، ساعت‌ها زمان می‌برد. برای حل این مسئله، ابزاری داخلی طراحی کردیم که با یک جست‌وجو، تمام مراحل مرتبط با یک شماره را هم‌زمان نشان می‌داد. استقبال تیم‌های داخلی از این راهکار، ایده‌ای بزرگ‌تر را شکل داد: بستری یکپارچه که در آن اتوماسیون، هوش تجاری و شخصی‌سازی کامل، در کنار هم قرار بگیرند. به‌تدریج قابلیت‌هایی مانند صدور خودکار اسناد پیرو، تحلیل ریسک ارزی، فیلدهای سفارشی بدون کدنویسی و ده‌ها قابلیت دیگر به آن اضافه شد. با استقبال کسب‌وکارهای دیگر، این راهکار داخلی به محصولی مستقل و حرفه‌ای تبدیل شد: <b>Porterra</b>؛ نامی برگرفته از Port (دروازه) و Terra (سرزمین)، دروازه‌ای واحد به سرزمینِ اطلاعات و اسناد زنجیره‌ی تأمین. امروز Porterra در مسیر تبدیل‌شدن به یک پلتفرم قدرتمندِ مدیریت اسناد تجاری قرار دارد؛ پلتفرمی هوشمند، یکپارچه و کاملاً منعطف.</p>
+        <div class="mt-8 relative text-center lg:text-right">
+          <svg aria-hidden="true" class="absolute -top-4 right-2 lg:right-auto lg:left-[38%] w-4 h-4" viewBox="0 0 16 16"><path d="M8 1 C8.6 6 10 7.4 15 8 C10 8.6 8.6 10 8 15 C7.4 10 6 8.6 1 8 C6 7.4 7.4 6 8 1 Z" fill="var(--amber)"/></svg>
+          <p class="font-head font-black leading-tight" dir="ltr" style="font-size:30px;letter-spacing:-.01em;background:linear-gradient(90deg,var(--amber),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent">One platform, Every process.</p>
+          <svg aria-hidden="true" class="absolute -bottom-3 left-2 lg:left-auto lg:right-[36%] w-3 h-3" viewBox="0 0 16 16"><path d="M8 1 C8.6 6 10 7.4 15 8 C10 8.6 8.6 10 8 15 C7.4 10 6 8.6 1 8 C6 7.4 7.4 6 8 1 Z" fill="var(--emerald)"/></svg>
+          <p class="mt-3 text-[13px] text-slate-500">یک پلتفرم، برای هر فرآیند</p>
+        </div>
+      </div>
+
+      <!-- story lottie animation -->
+      <div class="reveal flex items-center justify-center" style="min-height:480px">
+        <div id="storyAnimation" style="width:100%; max-width:500px; height:450px;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" class="bg-white">
+  <div class="max-w-[820px] mx-auto px-6 sm:px-10 lg:px-24 py-16">
+    <div class="text-center reveal">
+      <span class="eyebrow inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-slate-200 text-emerald">
+        <img loading="lazy" decoding="async" src="/vendor/icons/faq.svg" alt="" class="w-4 h-4">
+        سوالات متداول
+      </span>
+      <h2 class="h-xl mt-4">پاسخِ <span class="ink">پرسش‌های پرتکرار</span></h2>
+    </div>
+    <div id="faqList" class="mt-10 space-y-3"></div>
+    <div id="faqMoreWrap" class="text-center mt-7">
+      <button id="faqMore" type="button" class="btn btn-ghost px-8">مشاهده بیشتر</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="bg-white">
+  <div class="max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-24 py-16">
+    <div class="grid lg:grid-cols-2 gap-12">
+      <div class="reveal lg:flex lg:flex-col">
+        <span class="eyebrow inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cream text-navy self-start">درخواست دمو</span>
+        <h2 class="h-xl mt-4">آماده‌ی <span class="ink">شروع</span> هستید؟</h2>
+        <p class="mt-3 text-[14px] text-slate-600 leading-7">درخواست خود را ثبت کنید تا کارشناسان ما برای یک دموی رایگان تماس بگیرند.</p>
+
+        <div class="mt-8 space-y-4">
+          <div class="flex items-center gap-3">
+            <img loading="lazy" decoding="async" src="/vendor/icons/phone.svg" class="w-6 h-6" alt="">
+            <div><p class="text-[13px] font-bold text-navy">۰۲۱-۷۹۸۸۵ <span class="text-slate-400 font-normal">(داخلی ۳۰۶)</span></p></div>
+          </div>
+          <div class="flex items-center gap-3">
+            <img loading="lazy" decoding="async" src="/vendor/icons/feedback.svg" class="w-6 h-6" alt="">
+            <p class="text-[13px] font-bold text-navy">info@persolbs.com</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <img loading="lazy" decoding="async" src="/vendor/icons/home.svg" class="w-6 h-6" alt="">
+            <p class="text-[13px] text-slate-700">تهران، الهیه، خیابان بیدار، پلاک ۵، طبقه ۷، واحد ۳۹</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <img loading="lazy" decoding="async" src="/vendor/icons/alarm_clock.svg" class="w-6 h-6" alt="">
+            <p class="text-[13px] text-slate-700">پاسخگویی در کمتر از ۲۴ ساعت کاری</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal card p-7" style="background:#f5f6fb">
+        <form id="demoForm" class="space-y-4" data-contact-form>
+          <a href="/?proposal=porterra" class="btn btn-primary w-full justify-center">ارسال درخواست</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+</main>
+
+<footer class="relative overflow-hidden text-white" style="background:var(--hero-grad)">
+  <svg class="absolute top-0 left-1/2 -translate-x-1/2" style="width:200px;height:46px;z-index:3" viewBox="0 0 200 46" fill="none" aria-hidden="true" preserveAspectRatio="none">
+    <path d="M0,0 L62,0 C84,0 80,42 100,42 C120,42 116,0 138,0 L200,0 Z" fill="#fff"/>
+  </svg>
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0" style="background-image:radial-gradient(rgba(255,255,255,.5) 1px,transparent 1px);background-size:32px 32px;opacity:.12"></div>
+  <div aria-hidden="true" class="absolute -bottom-28 right-[8%] w-96 h-96 rounded-full blur-3xl pointer-events-none" style="background:radial-gradient(closest-side,rgba(37,207,214,.4),transparent)"></div>
+  <div aria-hidden="true" class="absolute -top-10 left-[6%] w-[26rem] h-[26rem] rounded-full blur-3xl pointer-events-none" style="background:radial-gradient(closest-side,rgba(0,174,186,.35),transparent)"></div>
+
+  <div class="relative z-10 max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-24 pt-28 pb-14">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div>
+        <div class="flex items-center gap-2 mb-3">
+          <img loading="lazy" decoding="async" src="/products/porterra/logo-mark-footer.webp" class="h-8 w-auto" alt="پُرتـِــــرا">
+        </div>
+        <p class="text-[13px] text-ice leading-6">پلتفرم مدیریت اسناد زنجیره تأمین: جست‌وجوی هوشمند، اتوماسیون و هوش تجاری، با برندِ شما.</p>
+        <p class="mt-3 text-[12px] text-ice">محصولی از <a href="https://persolbs.com" class="font-bold text-white hover:underline">راهکارهای کسب و کار پرسال</a></p>
+      </div>
+      <div>
+        <h3 class="font-head font-black text-[14px] mb-3">دسترسی سریع</h3>
+        <ul class="space-y-2 text-[13px] text-ice">
+          <li><a href="#features" class="hover:text-white">ویژگی‌ها</a></li>
+          <li><a href="#modules" class="hover:text-white">ماژول‌ها</a></li>
+          <li><a href="#faq" class="hover:text-white">سوالات متداول</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-head font-black text-[14px] mb-3">تماس</h3>
+        <ul class="space-y-2 text-[13px] text-ice">
+          <li>۰۲۱-۷۹۸۸۵ (داخلی ۳۰۶)</li>
+          <li>info@persolbs.com</li>
+          <li>تهران، الهیه، خیابان بیدار، پلاک ۵، طبقه ۷، واحد ۳۹</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-head font-black text-[14px] mb-3">شبکه‌های اجتماعی</h3>
+        <div class="flex gap-3">
+          <a href="https://www.linkedin.com/showcase/pbs-proterra/" target="_blank" rel="noopener noreferrer" aria-label="لینکدین" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M4 4h4v16H4zM6 2a2 2 0 110 4 2 2 0 010-4zM10 8h4v2c.7-1.3 2-2.3 4-2.3 3 0 4 2 4 5V20h-4v-6c0-1.5-.5-2.5-2-2.5s-2.3 1-2.3 2.5V20H10z"/></svg></a>
+        </div>
+        <div class="mt-5 flex gap-2 flex-wrap">
+          <span class="flex items-center gap-1.5 text-[11px] bg-white/10 rounded-full px-3 py-1.5"><i data-lucide="lock" class="w-4 h-4"></i>داده‌ی امن</span>
+          <span class="flex items-center gap-1.5 text-[11px] bg-white/10 rounded-full px-3 py-1.5"><i data-lucide="shield-check" class="w-4 h-4"></i>میزبانی داخلی</span>
+        </div>
+      </div>
+    </div>
+    <div class="mt-12 pt-6 border-t border-white/10 text-center text-[12px] text-ice">© ۲۰۲۶ پُرتـِــــرا — تمامی حقوق محفوظ است.</div>
+  </div>
+</footer>
+
+<script>
+/* ---------- hero rotating word ---------- */
+(function(){
+  const rot=document.getElementById('rotator');
+  if(!rot) return;
+  const words=['نگاه','پلتفرم','کنترل','جست‌وجو'];
+  let i=0;
+  const reduceR=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduceR) return;
+  setInterval(()=>{
+    rot.classList.add('swap');
+    setTimeout(()=>{
+      i=(i+1)%words.length;
+      rot.querySelector('.rw').textContent=words[i];
+      rot.classList.remove('swap');
+    },400);
+  },2600);
+})();
+
+/* ---------- device: scroll tilt + tab switching (inline panels, no external images) ---------- */
+(function(){
+  const device=document.getElementById('heroDevice');
+  if(!device) return;
+  const reduceD=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const MAX_ROT=22, DIST=480;
+  if(!reduceD){
+    let ticking=false;
+    const apply=()=>{
+      const sc=window.scrollY||window.pageYOffset||0;
+      const p=Math.min(Math.max(sc/DIST,0),1);
+      const rot=(MAX_ROT*p).toFixed(2);
+      const scale=(1+0.05*p).toFixed(4);
+      device.style.transform=`rotateX(${rot}deg) scale(${scale})`;
+      ticking=false;
+    };
+    const onScroll=()=>{ if(!ticking){ requestAnimationFrame(apply); ticking=true; } };
+    window.addEventListener('scroll',onScroll,{passive:true});
+    apply();
+  }
+  document.querySelectorAll('.device-tab').forEach(tab=>{
+    tab.addEventListener('click',()=>{
+      document.querySelectorAll('.device-tab').forEach(t=>t.classList.remove('active'));
+      tab.classList.add('active');
+      const target=tab.getAttribute('data-panel');
+      document.querySelectorAll('.rel-panel').forEach(p=>p.classList.add('hidden'));
+      const el=document.getElementById(target);
+      if(el) el.classList.remove('hidden');
+    });
+  });
+})();
+
+/* ---------- module data ---------- */
+const modules = [
+  {n:'جست‌وجوی یکپارچه', i:'services'}, {n:'نمای ۳۶۰ درجه پرونده', i:'document'},
+  {n:'صدور خودکار اسناد پیرو', i:'synchronize'}, {n:'شماره‌گذاری یکتای اسناد', i:'key'},
+  {n:'پایش معوقات', i:'alarm_clock'}, {n:'تحلیل ریسک ارزی', i:'combo_chart'},
+  {n:'فیلد سفارشی بدون کد', i:'template'}, {n:'مدیریت گردش‌کار', i:'approval'},
+  {n:'میزکار اختصاصی نقش', i:'businessman'}, {n:'پشتیبانی ۳ زبانه و RTL', i:'collaboration'},
+  {n:'تقویم شمسی و میلادی', i:'calendar'}, {n:'میانبر و پین اختصاصی', i:'link'},
+  {n:'راهنمای درون‌برنامه‌ای', i:'faq'}, {n:'دسترسی مبتنی بر نقش', i:'privacy'},
+  {n:'ثبت سوابق فعالیت', i:'folder'}, {n:'پیوست و یادداشت پرونده', i:'conference_call'},
+  {n:'خروجی Excel و PDF', i:'survey'}, {n:'طراحی واکنش‌گرا و موبایل', i:'phone'},
+];
+const CDN='/vendor/icons/';
+const grid=document.getElementById('moduleGrid');
+modules.forEach((m)=>{
+  const el=document.createElement('span');
+  el.className='reveal inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-[13.5px] font-medium text-slate-600 border border-slate-200 bg-white transition hover:border-emerald hover:text-navy';
+  el.innerHTML=`<img src="${CDN}${m.i}.svg" alt="" class="w-4 h-4 shrink-0">${m.n}`;
+  grid.appendChild(el);
+});
+
+/* ---------- FAQ data ---------- */
+const faqs=[
+  ['آیا امکان سفارشی‌سازی پُرتـِــــرا برای کسب‌وکار ما وجود دارد؟','بله. پُرتـِــــرا امکان سفارشی‌سازی ظاهر نرم‌افزار شامل لوگو، پالت رنگی، چینش ماژول‌ها و فرم‌های اختصاصی را فراهم می‌کند. این قابلیت در پلن‌های تجاری و سازمانی ارائه می‌شود.'],
+  ['نحوه استقرار (Deployment) نرم‌افزار چگونه است؟','در حال حاضر پُرتـِــــرا به‌صورت SaaS ارائه نمی‌شود. نرم‌افزار متناسب با زیرساخت کسب‌وکار شما به‌صورت On-Premise یا بر بستر Platform as a Service (PaaS) پیاده‌سازی و راه‌اندازی خواهد شد.'],
+  ['اطلاعات و بخشنامه‌های فعلیِ ما چگونه وارد پُرتـِــــرا می‌شود؟','پس از استقرار نرم‌افزار، تیم پُرتـِــــرا در کنار شما خواهد بود تا فرآیند مهاجرت داده از فایل‌های اکسل، ایمیل یا سامانه فعلی به‌درستی انجام شود.'],
+  ['آیا نرم‌افزار پُرتـِــــرا استانداردهای امنیتی را رعایت می‌کند؟','بله. امنیت یکی از مهم‌ترین اصول طراحی پُرتـِــــرا بوده است؛ از استانداردهای روز امنیتی، کنترل سطوح دسترسی، احراز هویت و ثبت رویدادها استفاده شده تا اطلاعات کسب‌وکار با بالاترین سطح حفاظت نگهداری شود.'],
+  ['آیا خرید نرم‌افزار شامل خدمات پشتیبانی است؟','بله. در طول مدت اشتراک، خدمات پشتیبانی و رفع مشکلات ارائه می‌شود. پس از پایان مدت اشتراک، برای ادامه دریافت به‌روزرسانی‌ها و پشتیبانی لازم است اشتراک تمدید شود.'],
+  ['آیا امکان توسعه قابلیت‌های اختصاصی برای کسب‌وکار ما وجود دارد؟','بله، در صورت نیاز به قابلیت یا ماژول اختصاصی، درخواست شما توسط تیم فنی و محصول بررسی می‌شود و در صورت تأیید، به نرم‌افزار اضافه خواهد شد.'],
+  ['آیا امکان اتصال پُرتـِــــرا به سایر نرم‌افزارهای سازمان وجود دارد؟','بله. پُرتـِــــرا قابلیت یکپارچه‌سازی با سامانه‌های مختلف مانند اتوماسیون اداری، Active Directory، منابع انسانی، حضور و غیاب و سایر سرویس‌ها را از طریق API دارد. این یکپارچه‌سازی به‌عنوان خدمات تکمیلی و با برآورد جداگانه ارائه می‌شود.'],
+  ['آیا کاربران می‌توانند سطح دسترسی متفاوت داشته باشند؟','بله. از طریق پنل مدیریت، مدیر سیستم می‌تواند دسترسی کاربران به بخش‌های مختلف پُرتـِــــرا مانند بخشنامه‌ها، ماژول‌ها و گزارش‌ها را مدیریت و تعیین کند.'],
+  ['آیا امکان افزودن ماژول‌های جدید در آینده وجود دارد؟','بله. پُرتـِــــرا یک پلتفرم توسعه‌پذیر است و ماژول‌های جدید به‌صورت مستمر به آن اضافه می‌شوند.'],
+  ['فرآیند پیاده‌سازی پُرتـِــــرا چقدر زمان می‌برد؟','پیاده‌سازی پُرتـِــــرا معمولاً بین دو تا چهار هفته پس از عقد قرارداد انجام می‌شود؛ شامل نصب، تنظیمات اولیه، مهاجرت داده و آموزش کاربران.'],
+  ['آیا امکان آزمایش نرم‌افزار قبل از خرید وجود دارد؟','بله. پس از جلسه معرفی محصول، امکان ارائه نسخه نمایشی (Demo) برای آشنایی با قابلیت‌های پُرتـِــــرا فراهم است.'],
+  ['آیا پس از خرید، به‌روزرسانی‌های نرم‌افزار را دریافت خواهیم کرد؟','بله. به‌روزرسانی‌ها بر اساس پلن خریداری‌شده در اختیار کسب‌وکار شما قرار می‌گیرد.'],
+  ['آیا اطلاعات کسب‌وکار ما محرمانه باقی می‌ماند؟','بله. تمامی اطلاعات متعلق به کسب‌وکار شماست و در صورت نیاز قرارداد عدم افشای اطلاعات (NDA) نیز منعقد خواهد شد.'],
+  ['آیا محدودیتی در تعداد کاربران وجود دارد؟','تعداد کاربران مجاز بر اساس پلن انتخابی شما تعیین می‌شود. در صورت نیاز به افزایش، این امکان از طریق ارتقای پلن فراهم است.'],
+];
+const faqList=document.getElementById('faqList');
+faqs.forEach((f,idx)=>{
+  const item=document.createElement('div');
+  item.className='reveal card bg-white overflow-hidden'+(idx>=5?' faq-extra hidden':'');
+  item.innerHTML=`<button class="faq-q w-full flex items-center justify-between gap-3 text-right p-5">
+      <span class="text-[14px] font-bold text-navy">${f[0]}</span>
+      <span class="faq-ic text-emerald text-xl leading-none transition-transform">+</span>
+    </button>
+    <div class="faq-body"><p class="px-5 pb-5 text-[13px] text-slate-600 leading-7">${f[1]}</p></div>`;
+  faqList.appendChild(item);
+});
+const faqMore=document.getElementById('faqMore');
+if(faqMore){
+  faqMore.addEventListener('click',()=>{
+    document.querySelectorAll('.faq-extra').forEach(el=>{el.classList.remove('hidden'); el.classList.add('in');});
+    document.getElementById('faqMoreWrap').classList.add('hidden');
+  });
+}
+document.querySelectorAll('.faq-q').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const body=btn.nextElementSibling;
+    const ic=btn.querySelector('.faq-ic');
+    const open=body.style.maxHeight && body.style.maxHeight!=='0px';
+    document.querySelectorAll('.faq-body').forEach(b=>{b.style.maxHeight='0px';});
+    document.querySelectorAll('.faq-ic').forEach(i=>{i.style.transform='none'; i.textContent='+';});
+    if(!open){ body.style.maxHeight=body.scrollHeight+'px'; ic.style.transform='rotate(45deg)'; }
+  });
+});
+
+/* ---------- feature glass-scene cards (React + Framer Motion) ---------- */
+const themes=[
+  {t:'جست‌وجوی جامع و هوشمند', kind:'search', d:'با درج یک شماره، اطلاعات مرتبط هم‌زمان در تمام ۸ مرحله‌ی زنجیره‌ی تأمین تطبیق داده می‌شود.', color:'#25cfd6'},
+  {t:'اتوماسیون بدون ورود مجدد داده', kind:'sync', d:'صدور سفارش از روی درخواست؛ تمام اقلام و شروط به‌صورت خودکار از سند مبدأ فراخوانی می‌شوند.', color:'#00aeba'},
+  {t:'هوشمندی و پیش‌بینی روندها', kind:'chart', d:'فهرست‌سازی خودکار موارد دارای تأخیر و تحلیل وابستگی به تأمین‌کنندگان و ارزها.', color:'#2e327d'},
+  {t:'انعطاف‌پذیری و شخصی‌سازی پیشرفته', kind:'sliders', d:'افزودن فیلد دلخواه و تعریف گردش‌کار اختصاصی؛ همه بدون نیاز به دانش برنامه‌نویسی.', color:'#b800f3'},
+  {t:'پشتیبانی کامل از تجارت بین‌الملل', kind:'globe', d:'پشتیبانی هم‌زمان از فارسی، انگلیسی و فرانسوی، و صدور اسناد استاندارد بین‌الملل.', color:'#25cfd6'},
+  {t:'تجربه کاربری هوشمند و شخصی‌سازی‌شده', kind:'layout', d:'فضای کاری منعطف و منطبق با ترجیحات هر کاربر؛ از میانبرهای شخصی تا ابزارهای تمرکز.', color:'#00aeba'},
+  {t:'امنیت داده‌ها و مدیریت دسترسی', kind:'shield', d:'کنترل دقیق مجوزها، ثبت کامل فعالیت‌ها و امکان بازیابی اطلاعات حذف‌شده.', color:'#2e327d'},
+  {t:'تعامل تیمی و مدیریت گردش‌کار', kind:'chat', d:'پیوست فایل، گفتگوی داخلی روی هر پرونده و هشدارهای قابل‌تنظیم برای تیم‌های همکار.', color:'#b800f3'},
+  {t:'گزارش‌گیری جامع و استخراج داده‌ها', kind:'file', d:'دریافت خروجی از تمام جداول، صدور اسناد رسمی PDF و فیلتر دقیق در حجم بالای اطلاعات.', color:'#25cfd6'},
+  {t:'سهولت استفاده و دسترسی‌پذیری', kind:'device', d:'عملکرد یکسان روی دسکتاپ، تبلت و موبایل، با فرم‌های هوشمند و پیمایش سریع.', color:'#00aeba'},
+];
+document.getElementById('featRoot').dataset.themes=JSON.stringify(themes);
+
+/* ---------- companies marquee ---------- */
+document.querySelectorAll('.marquee').forEach(mq=>{
+  const set=mq.querySelector('.logo-set');
+  if(set){
+    set.innerHTML+=set.innerHTML;
+    const clone=set.cloneNode(true); clone.setAttribute('aria-hidden','true'); mq.appendChild(clone);
+  }
+});
+
+/* ---------- mobile menu ---------- */
+const ham=document.getElementById('hamburger');
+const menu=document.getElementById('mobileMenu');
+ham.addEventListener('click',()=>menu.classList.toggle('hidden-menu'));
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.add('hidden-menu')));
+
+/* ---------- Persian digit helper ---------- */
+const faNum=s=>String(s).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+
+/* ---------- story lottie animation ---------- */
+(function(){
+  const container=document.getElementById('storyAnimation');
+  if(!container) return;
+
+  const loadStoryAnim=()=>{
+    if(typeof lottie==='undefined'){ setTimeout(loadStoryAnim,100); return; }
+    fetch('/products/porterra/animations/story-animation.json')
+      .then(r=>r.json())
+      .then(data=>{
+        lottie.setIDPrefix('story-');
+        lottie.loadAnimation({
+          container:container,
+          renderer:'svg',
+          loop:true,
+          autoplay:true,
+          animationData:data,
+          rendererSettings:{preserveAspectRatio:'xMidYMid meet'}
+        });
+      })
+      .catch(e=>console.error('Failed to load story animation:',e));
+  };
+  loadStoryAnim();
+})();
+
+/* ---------- contact form ---------- */
+// Convert Persian/Arabic digits to English
+function normalizeDigits(s){
+  var fa='۰۱۲۳۴۵۶۷۸۹',ar='٠١٢٣٤٥٦٧٨٩';
+  return String(s).replace(/[۰-۹]/g,function(c){return fa.indexOf(c);})
+                   .replace(/[٠-٩]/g,function(c){return ar.indexOf(c);});
+}
+function isValidIranMobile(raw){
+  if(!raw) return false;
+  var s=normalizeDigits(raw).replace(/[\s\-.()]/g,'');
+  return /^(?:0098|\+?98|0)?9\d{9}$/.test(s);
+}
+function setFieldError(input,msg){
+  var errEl=input.nextElementSibling;
+  if(errEl&&errEl.classList.contains('field-err')){errEl.remove();}
+  input.classList.remove('border-red-400');
+  if(msg){
+    input.classList.add('border-red-400');
+    errEl=document.createElement('p');
+    errEl.className='field-err text-[12px] text-red-600 mt-1';
+    errEl.textContent=msg;
+    input.parentNode.insertBefore(errEl,input.nextSibling);
+  }
+}
+async function submitContactForm(form, submitBtn, successEl, errorEl) {
+  var hasError=false;
+  var fullName=form.querySelector('[name="full_name"]');
+  if(fullName&&fullName.value.trim().length<2){setFieldError(fullName,'نام و نام خانوادگی باید حداقل ۲ حرف باشد.');hasError=true;}
+  else if(fullName) setFieldError(fullName,null);
+  var email=form.querySelector('[name="email"]');
+  if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())){setFieldError(email,'ایمیل معتبر وارد کنید.');hasError=true;}
+  else if(email) setFieldError(email,null);
+  var phone=form.querySelector('[name="phone_number"]');
+  if(phone){
+    if(!phone.value.trim()){setFieldError(phone,'شماره تماس الزامی است.');hasError=true;}
+    else if(!isValidIranMobile(phone.value.trim())){setFieldError(phone,'شماره موبایل معتبر وارد کنید. مثال: ۰۹۱۲۳۴۵۶۷۸۹');hasError=true;}
+    else setFieldError(phone,null);
+  }
+  var company=form.querySelector('[name="company_name"]');
+  if(company&&company.value.trim().length<1){setFieldError(company,'نام سازمان الزامی است.');hasError=true;}
+  else if(company) setFieldError(company,null);
+  if(hasError) return;
+
+  var formData = new FormData(form);
+  var data = Object.fromEntries(formData.entries());
+  if (data.text === '') delete data.text;
+
+  submitBtn.textContent = 'در حال ارسال...';
+  submitBtn.style.opacity = '.7';
+  submitBtn.disabled = true;
+  if (errorEl) { errorEl.classList.add('hidden'); errorEl.classList.remove('flex'); }
+
+  try {
+    var resp = await fetch('/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data),
+    });
+    if (resp.ok) {
+      form.querySelectorAll('input:not([type=hidden]),textarea').forEach(function(i){ i.value=''; });
+      submitBtn.classList.add('hidden');
+      successEl.classList.remove('hidden');
+      successEl.classList.add('flex');
+    } else {
+      var err = await resp.json().catch(function(){return {};});
+      var msg = 'خطا در ارسال فرم. لطفاً دوباره تلاش کنید.';
+      if (err.errors) {
+        var firstKey = Object.keys(err.errors)[0];
+        msg = err.errors[firstKey][0] || msg;
+      } else if (err.message) {
+        msg = err.message;
+      }
+      if (errorEl) {
+        errorEl.textContent = msg;
+        errorEl.classList.remove('hidden');
+        errorEl.classList.add('flex');
+      }
+      submitBtn.textContent = 'ارسال درخواست';
+      submitBtn.style.opacity = '1';
+      submitBtn.disabled = false;
+    }
+  } catch (e) {
+    if (errorEl) {
+      errorEl.textContent = 'خطای شبکه. لطفاً اتصال اینترنت را بررسی کنید.';
+      errorEl.classList.remove('hidden');
+      errorEl.classList.add('flex');
+    }
+    submitBtn.textContent = 'ارسال درخواست';
+    submitBtn.style.opacity = '1';
+    submitBtn.disabled = false;
+  }
+}
+
+const form=document.getElementById('demoForm');
+const submitBtn=document.getElementById('submitBtn');
+const success=document.getElementById('formSuccess');
+const formError=document.getElementById('formError');
+if (form) {
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    submitContactForm(form, submitBtn, success, formError);
+  });
+  var phoneInput=form.querySelector('[name="phone_number"]');
+  if(phoneInput){
+    phoneInput.addEventListener('blur',function(){
+      var v=phoneInput.value.trim();
+      if(v && !isValidIranMobile(v)){setFieldError(phoneInput,'شماره موبایل معتبر وارد کنید. مثال: ۰۹۱۲۳۴۵۶۷۸۹');}
+      else{setFieldError(phoneInput,null);}
+    });
+  }
+}
+
+/* ---------- scroll reveal ---------- */
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} });
+},{threshold:.12});
+const observeReveals=()=>document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el));
+observeReveals();
+
+/* ---------- animated counters ---------- */
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function runCounter(el){
+  const target=+el.dataset.count;
+  const suf=el.dataset.suffix||''; const pre=el.dataset.prefix||'';
+  const render=v=>el.textContent=pre+faNum(String(v).replace(/\B(?=(\d{3})+(?!\d))/g,'٬'))+suf;
+  if(reduce){ render(target); return; }
+  const dur=1400, t0=performance.now();
+  const ease=p=>1-Math.pow(2,-10*p);
+  const tick=now=>{
+    const p=Math.min((now-t0)/dur,1);
+    render(Math.round(ease(p)*target));
+    if(p<1){ requestAnimationFrame(tick); }
+    else { render(target); el.classList.add('stat-pop'); }
+  };
+  requestAnimationFrame(tick);
+}
+const statsRow=document.getElementById('statsRow');
+if(statsRow){
+  const items=[...statsRow.querySelectorAll('.stat-item')];
+  const show=()=>items.forEach((it,i)=>{
+    const go=()=>{ it.classList.add('in'); const n=it.querySelector('[data-count]'); if(n) runCounter(n); };
+    reduce?go():setTimeout(go,i*380);
+  });
+  const sio=new IntersectionObserver((ens)=>{
+    ens.forEach(en=>{ if(en.isIntersecting){ sio.disconnect(); show(); } });
+  },{threshold:.35});
+  sio.observe(statsRow);
+}
+
+/* ---------- render Lucide line icons ---------- */
+if(window.lucide){ lucide.createIcons({attrs:{'stroke-width':1.75}}); }
+</script>
+
+<!-- ---------- feature cards: React + preview videos ---------- -->
+<script type="module">
+let React, createRoot;
+try {
+  const [reactMod, domMod] = await Promise.all([
+    import('react'), import('react-dom/client')
+  ]);
+  React = reactMod.default;
+  createRoot = domMod.createRoot;
+} catch (err) {
+  const g = document.getElementById('featRoot');
+  if (g) g.innerHTML = '<pre style="color:red;white-space:pre-wrap;font-size:12px">IMPORT FAILED: ' + (err && err.stack || err) + '</pre>';
+  throw err;
+}
+const h = React.createElement;
+
+const VIDEO_DIR = '/products/porterra/Poertrra-preview-video/';
+const VIDEO_MAP = {
+  search: '01_search.webm',
+  sync: '02_no_reentry_automation.webm',
+  chart: '03_forecasting.webm',
+  sliders: '04_customization.webm',
+  globe: '05_international_trade.webm',
+  layout: '06_personalized_ux.webm',
+  shield: '07_security_access.webm',
+  chat: '08_teamwork_workflow.webm',
+  file: '09_reporting_export.webm',
+  device: '10_ease_of_use.webm',
+};
+
+// plays only while the section is on screen; when a clip ends, onEnded advances to the next tab
+function FeatureVideo({ src, visible, onEnded }) {
+  const ref = React.useRef(null);
+
+  React.useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    if (visible) v.play().catch(() => {});
+    else v.pause();
+  }, [src, visible]);
+
+  return h('video', {
+    ref,
+    src,
+    muted: true,
+    playsInline: true,
+    autoPlay: visible,
+    preload: 'auto',
+    onEnded,
+    className: 'absolute inset-0 w-full h-full object-contain',
+  });
+}
+
+function GlassScene({ kind, visible, onEnded }) {
+  return h('div', { className: 'relative aspect-[19/10] overflow-hidden' },
+    h(FeatureVideo, { src: VIDEO_DIR + VIDEO_MAP[kind], visible, onEnded }),
+  );
+}
+
+function FeaturesManager({ themes, rootEl }) {
+  const [active, setActive] = React.useState(0);
+  const [visible, setVisible] = React.useState(false);
+  const tabsRef = React.useRef(null);
+  const theme = themes[active];
+
+  React.useEffect(() => {
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.35 });
+    io.observe(rootEl);
+    return () => io.disconnect();
+  }, [rootEl]);
+
+  // keep the active tab centered in the bar without scrolling the page (rect math works in RTL)
+  React.useEffect(() => {
+    const bar = tabsRef.current;
+    const tab = bar && bar.children[active];
+    if (!tab) return;
+    const b = bar.getBoundingClientRect(), r = tab.getBoundingClientRect();
+    bar.scrollBy({ left: (r.left + r.width / 2) - (b.left + b.width / 2), behavior: 'smooth' });
+  }, [active]);
+
+  // which ends of the bar still have hidden tabs; RTL scrollLeft runs from 0 down to negative
+  const [edges, setEdges] = React.useState({ start: false, end: false });
+  React.useEffect(() => {
+    const bar = tabsRef.current;
+    const update = () => {
+      const pos = Math.abs(bar.scrollLeft), max = bar.scrollWidth - bar.clientWidth;
+      setEdges({ start: pos > 2, end: pos < max - 2 });
+    };
+    update();
+    bar.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => { bar.removeEventListener('scroll', update); window.removeEventListener('resize', update); };
+  }, []);
+
+  // vertical mouse wheel scrolls the bar sideways, but hands back to the page once an end is reached
+  React.useEffect(() => {
+    const bar = tabsRef.current;
+    const onWheel = e => {
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      const pos = Math.abs(bar.scrollLeft), max = bar.scrollWidth - bar.clientWidth;
+      if ((e.deltaY > 0 && pos >= max - 1) || (e.deltaY < 0 && pos <= 1)) return;
+      e.preventDefault();
+      bar.scrollLeft -= e.deltaY;
+    };
+    bar.addEventListener('wheel', onWheel, { passive: false });
+    return () => bar.removeEventListener('wheel', onWheel);
+  }, []);
+
+  // click-and-drag with the mouse; a real drag swallows the click so it doesn't switch tabs
+  const drag = React.useRef(null);
+  const onPointerDown = e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    drag.current = { x: e.clientX, left: tabsRef.current.scrollLeft, moved: false };
+  };
+  const onPointerMove = e => {
+    const d = drag.current;
+    if (!d) return;
+    const dx = e.clientX - d.x;
+    if (!d.moved && Math.abs(dx) > 5) {
+      d.moved = true;
+      tabsRef.current.classList.add('dragging');
+      tabsRef.current.setPointerCapture(e.pointerId);
+    }
+    if (d.moved) tabsRef.current.scrollLeft = d.left - dx;
+  };
+  const endDrag = () => {
+    if (!drag.current) return;
+    tabsRef.current.classList.remove('dragging');
+    drag.current = null;
+  };
+
+  const page = dir => tabsRef.current.scrollBy({ left: dir * tabsRef.current.clientWidth * 0.7, behavior: 'smooth' });
+  const chevron = d => h('svg', { width: 18, height: 18, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2.4, strokeLinecap: 'round', strokeLinejoin: 'round' }, h('path', { d }));
+
+  return h(React.Fragment, null,
+    h('div', { className: 'relative' },
+      h('div', { className: 'feat-fade right-0', style: { opacity: edges.start ? 1 : 0, background: 'linear-gradient(to left, #fff 30%, transparent)' } }),
+      h('div', { className: 'feat-fade left-0', style: { opacity: edges.end ? 1 : 0, background: 'linear-gradient(to right, #fff 30%, transparent)' } }),
+      h('button', { type: 'button', 'aria-label': 'تب‌های قبلی', className: 'feat-arrow hidden md:grid right-0', disabled: !edges.start, onClick: () => page(1) }, chevron('m9 18 6-6-6-6')),
+      h('button', { type: 'button', 'aria-label': 'تب‌های بعدی', className: 'feat-arrow hidden md:grid left-0', disabled: !edges.end, onClick: () => page(-1) }, chevron('m15 18-6-6 6-6')),
+      h('div', {
+        ref: tabsRef,
+        className: 'feat-tabs flex gap-2 overflow-x-auto no-scrollbar pb-1',
+        onPointerDown, onPointerMove, onPointerUp: endDrag, onPointerCancel: endDrag,
+        onDragStart: e => e.preventDefault(),
+      },
+        themes.map((t, i) => h('button', {
+          key: t.t,
+          type: 'button',
+          className: 'feat-tab' + (i === active ? ' active' : ''),
+          onClick: () => setActive(i),
+        }, t.t))
+      ),
+    ),
+    h('div', {
+      className: 'feat-card mt-6 grid lg:grid-cols-5 gap-0 items-stretch',
+    },
+      h('div', { className: 'p-8 flex flex-col justify-center order-2 lg:order-1 lg:col-span-2' },
+        h('h3', { className: 'font-head font-black text-xl text-navy' }, theme.t),
+        h('p', { className: 'mt-3 text-[14px] text-slate-600 leading-7' }, theme.d),
+      ),
+      h('div', { className: 'order-1 lg:order-2 lg:col-span-3 flex items-center' },
+        h('div', { className: 'w-full rounded-2xl overflow-hidden' },
+          h(GlassScene, {
+            key: theme.kind, kind: theme.kind, visible,
+            onEnded: () => setActive(i => (i + 1) % themes.length),
+          }),
+        ),
+      ),
+    )
+  );
+}
+
+const root = document.getElementById('featRoot');
+if (root) {
+  try {
+    const themes = JSON.parse(root.dataset.themes || '[]');
+    createRoot(root).render(h(FeaturesManager, { themes, rootEl: root }));
+  } catch (err) {
+    root.innerHTML = '<pre style="color:red;white-space:pre-wrap;font-size:12px">' + (err && err.stack || err) + '</pre>';
+  }
+}
+window.addEventListener('error', e => {
+  const g = document.getElementById('featRoot');
+  if (g) g.innerHTML += '<pre style="color:red;white-space:pre-wrap;font-size:11px">' + (e.message||e) + (e.filename?(' @ '+e.filename+':'+e.lineno):'') + '</pre>';
+});
+</script>
+<script src="/products/shared/a11y.js" defer></script>
+</body>
+</html>

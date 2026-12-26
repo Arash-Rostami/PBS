@@ -1,3 +1,4 @@
+import { filterRecords, present, toCsv } from '../../src/lib/adminRecords';
 import { describe, it, expect } from 'vitest';
 import { SIDEBAR_NAV_ITEMS, isTypingTarget } from '../../src/data/navigation';
 import { COLOR_THEMES, getColorThemeOption } from '../../src/data/colorThemes';
@@ -9,7 +10,7 @@ import en from '../../src/lang/en.json';
 
 describe('navigation data', () => {
   it('exposes the full sidebar with unique ids, labels, icons and shortcuts', () => {
-    expect(SIDEBAR_NAV_ITEMS.length).toBeGreaterThanOrEqual(9);
+    expect(SIDEBAR_NAV_ITEMS.length).toBeGreaterThanOrEqual(8);
     const ids = SIDEBAR_NAV_ITEMS.map((item) => item.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const item of SIDEBAR_NAV_ITEMS) {
@@ -103,5 +104,23 @@ describe('language catalogs', () => {
 
   it('keeps Persian and English keys identical', () => {
     expect(paths(fa).sort()).toEqual(paths(en).sort());
+  });
+});
+
+describe('admin records', () => {
+  const row = { id: 1, created_at: '2020-01-01 10:00:00', name: '=HYPERLINK("x")', phone: '09123456789', details: 'علي', handled: 0 };
+  const all = { query: '', kind: '', range: 'all', state: 'all' };
+
+  it('searches across Persian digits and letter variants', () => {
+    const records = [present(row, 'fa')];
+    expect(filterRecords(records, { ...all, query: '۰۹۱۲ علی' })).toHaveLength(1);
+    expect(filterRecords(records, { ...all, range: 'today' })).toHaveLength(0);
+    expect(filterRecords(records, { ...all, state: 'handled' })).toHaveLength(0);
+  });
+
+  it('exports text that a spreadsheet cannot run as a formula', () => {
+    const csv = toCsv([present(row, 'en')], 'en');
+    expect(csv).toContain('"\'=HYPERLINK(""x"")"');
+    expect(csv).toContain('"\t09123456789"');
   });
 });

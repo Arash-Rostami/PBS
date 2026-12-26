@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
-function useAnimatedPresence(isOpen, exitDuration = 220) {
+import { EXIT_MS, motionMs } from "../lib/ui";
+function useAnimatedPresence(isOpen) {
   const [shouldRender, setShouldRender] = useState(isOpen);
   const [isClosing, setIsClosing] = useState(false);
   useEffect(() => {
@@ -11,10 +12,10 @@ function useAnimatedPresence(isOpen, exitDuration = 220) {
       const timer = setTimeout(() => {
         setShouldRender(false);
         setIsClosing(false);
-      }, exitDuration);
+      }, motionMs(EXIT_MS));
       return () => clearTimeout(timer);
     }
-  }, [isOpen, exitDuration, shouldRender]);
+  }, [isOpen, shouldRender]);
   return { shouldRender, isClosing };
 }
 export {

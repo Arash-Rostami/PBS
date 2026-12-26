@@ -16,6 +16,7 @@ import {
   X
 } from "lucide-react";
 import { useAnimatedPresence } from "../hooks/useAnimatedPresence";
+import { dialogRef } from "../lib/a11y";
 const HISTORY_LENGTH = 24;
 const formatUptime = (seconds, lang) => {
   const hrs = Math.floor(seconds / 3600);
@@ -121,14 +122,14 @@ const SystemResourceMonitor = ({
     onClick={onToggle}
     aria-expanded={isOpen}
     title={t(lang, "monitor.inspect_client_os_geoip")}
-    className={`flex items-center gap-2 px-2.5 py-1 rounded-lg border text-[11px] font-mono tabular-nums transition-colors cursor-pointer ${isOpen ? isLight ? "bg-slate-200 border-slate-400 text-slate-950 font-bold shadow-xs" : "bg-slate-800 border-slate-500 text-white font-bold" : isLight ? "bg-white/90 hover:bg-slate-200 border-slate-300 text-slate-700 hover:text-slate-950 shadow-xs" : "bg-slate-900/90 hover:bg-slate-800 border-slate-800 text-slate-300 hover:text-white"}`}
+    className={`flex items-center gap-2 px-2 sm:px-2.5 py-1 rounded-lg border text-[11px] font-mono tabular-nums whitespace-nowrap transition-colors cursor-pointer ${isOpen ? isLight ? "bg-slate-200 border-slate-400 text-slate-950 font-bold shadow-xs" : "bg-slate-800 border-slate-500 text-white font-bold" : isLight ? "bg-white/90 hover:bg-slate-200 border-slate-300 text-slate-700 hover:text-slate-950 shadow-xs" : "bg-slate-900/90 hover:bg-slate-800 border-slate-800 text-slate-300 hover:text-white"}`}
   >
       <Activity className="w-3.5 h-3.5 shrink-0" style={{ color: "var(--theme-accent)" }} />
       <span dir="ltr" className="font-semibold">
         {toLocalizedDigits(String(metrics.fps), lang)} FPS
       </span>
-      <span aria-hidden="true" className="hidden sm:inline opacity-40">·</span>
-      <span className={`hidden sm:inline ${metrics.online ? "" : "text-rose-500 font-semibold"}`}>
+      <span aria-hidden="true" className="hidden lg:inline opacity-40">·</span>
+      <span className={`hidden lg:inline ${metrics.online ? "" : "text-rose-500 font-semibold"}`}>
         {metrics.online ? t(lang, "monitor.sys_info"): t(lang, "monitor.offline")}
       </span>
     </button>;
@@ -141,11 +142,11 @@ const SystemInspectorModal = ({
   metrics
 }) => {
   const isLight = theme === "light";
-  const { shouldRender, isClosing } = useAnimatedPresence(isOpen, 220);
+  const { shouldRender, isClosing } = useAnimatedPresence(isOpen);
   const [deviceInfo, setDeviceInfo] = useState(() => {
     const parsed = parseBrowserAndOs();
     const tz = typeof Intl !== "undefined" ? Intl.DateTimeFormat().resolvedOptions().timeZone : "UTC";
-    const navAny = navigator;
+    const navAny = typeof navigator !== "undefined" ? navigator : {};
     const prefersDark = typeof window !== "undefined" && window.matchMedia?.("(prefers-color-scheme: dark)").matches;
     return {
       osName: parsed.osName,
@@ -315,6 +316,7 @@ const SystemInspectorModal = ({
   const barPct = metrics.heapPct !== null ? metrics.heapPct : domRatioPct;
   const maskedIp = clientGeo?.ip ? clientGeo.ip.includes(".") ? clientGeo.ip.replace(/\.\d+\.\d+$/, ".\u2022\u2022\u2022.\u2022\u2022\u2022") : `${clientGeo.ip.slice(0, 8)}\u2022\u2022\u2022\u2022` : "\u2014";
   return <div
+    ref={dialogRef}
     data-os-modal="true"
     role="dialog"
     aria-modal="true"
@@ -333,10 +335,10 @@ const SystemInspectorModal = ({
               <Activity className="w-5 h-5" style={{ color: "var(--theme-accent)" }} />
             </div>
             <div className="min-w-0">
-              <h3 className="text-sm sm:text-base font-bold text-white truncate">
+              <h2 className="text-sm sm:text-base font-bold text-white sm:truncate">
                 {t(lang, "monitor.client_environment_geoip_server")}
-              </h3>
-              <p className="text-[11px] text-slate-400 truncate">
+              </h2>
+              <p className="text-[11px] text-slate-400 sm:truncate">
                 {t(lang, "monitor.real_time_client_os")}
               </p>
             </div>
@@ -357,6 +359,7 @@ const SystemInspectorModal = ({
             <button
     type="button"
     onClick={onClose}
+    data-autofocus
     aria-label={t(lang, "monitor.close")}
     className="p-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white border border-slate-700 cursor-pointer"
   >
@@ -435,6 +438,7 @@ const SystemInspectorModal = ({
     type="button"
     onClick={() => setMaskIp((v) => !v)}
     title={maskIp ? t(lang, "monitor.show_ip"): t(lang, "monitor.mask_ip")}
+    aria-label={maskIp ? t(lang, "monitor.show_ip"): t(lang, "monitor.mask_ip")}
     className="text-slate-400 hover:text-white cursor-pointer"
   >
                       {maskIp ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
@@ -582,9 +586,9 @@ const SystemInspectorModal = ({
 
               <div className={`w-full h-1.5 rounded-full overflow-hidden ${isLight ? "bg-slate-200" : "bg-slate-800"}`}>
                 <div
-    className="h-full rounded-full transition-all duration-500"
+    className="h-full w-full rounded-full transition-transform duration-(--dur-enter) origin-left rtl:origin-right"
     style={{
-      width: `${barPct}%`,
+      transform: `scaleX(${barPct / 100})`,
       backgroundColor: "var(--theme-accent)"
     }}
   />

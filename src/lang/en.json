@@ -1,4 +1,16 @@
 {
+  "a11y": {
+    "skip": "Skip to main content",
+    "main_nav": "Site sections",
+    "previous_slide": "Previous slide",
+    "next_slide": "Next slide",
+    "slide": "Slide",
+    "device_view": "View mode",
+    "period": "Time period",
+    "booked": "booked",
+    "quick_prompts": "Conversation",
+    "copied": "Copied"
+  },
   "app": {
     "dir": "ltr",
     "brand": "PERSOL BUSINESS",
@@ -13,6 +25,8 @@
     "boot_ready": "[SYSTEM READY] Welcome.",
     "reload": "Reload Active Tab Content",
     "resync": "RE-SYNCING SIGNAL...",
+    "signal_status": "ONLINE",
+    "assistant_status": "AI ASSISTANT",
     "routes": {
       "home": "SYSTEM DASHBOARD",
       "ai-solutions": "AI SOLUTIONS ENGINE",
@@ -21,7 +35,6 @@
       "bpm-solutions": "BPM WORKFLOW ARCHITECTURE",
       "projects": "PROJECT PORTFOLIO",
       "blog": "INSIGHTS & KNOWLEDGE",
-      "about": "ORGANIZATION PROFILE",
       "contact": "COMMUNICATION CENTER"
     },
     "title": "Persol Business Solutions",
@@ -43,19 +56,24 @@
     "label_contact": "Address & Phone",
     "thinking": "Thinking & analyzing query...",
     "placeholder": "Type your message for Persol AI Assistant...",
-    "you": "You"
+    "you": "You",
+    "online": "ONLINE",
+    "muted": "Muted",
+    "sound_on": "Sound on"
   },
   "catalog": {
     "send_failed": "Could not send the catalog.",
-    "title": "Download Complete Catalog",
-    "subtitle": "AI, BI, Web Apps & BPM overview",
+    "title": "Download Product Catalogs",
+    "subtitle": "Winterra, Dataterra and Porterra",
     "ready_title": "Catalog Link Ready!",
-    "ready_body": "The complete catalog PDF link has been sent to your email.",
-    "downloading": "Downloading PDF Catalog...",
+    "ready_body": "Download the catalog you chose below.",
     "download_direct": "Download Catalog PDF Direct",
-    "body": "The PDF catalog includes full breakdown of AI agents, BI dashboard samples, and case studies.",
-    "email_label": "Your Email Address",
-    "submit": "Get Catalog PDF"
+    "body": "Choose a product catalog and enter your email or mobile number (or both).",
+    "body_product": "Enter your email or mobile number to get the catalog (or both).",
+    "email_label": "Email",
+    "submit": "Get Catalog",
+    "select_label": "Catalog",
+    "phone_label": "Mobile number"
   },
   "clock": {
     "locale": "en-US",
@@ -64,13 +82,19 @@
   "ring": {
     "processing": "Processing...",
     "ready": "AI Core Ready",
-    "inference_speed": "Inference Speed",
-    "active_agents": "Active Enterprise Agents"
+    "inference_speed": "AI Responses",
+    "active_agents": "Active Enterprise Agents",
+    "response_value": "On demand",
+    "badge": "AI CORE",
+    "areas": ["AI", "BI", "WEB", "BPM"],
+    "modes": ["CHAT", "DATA", "APPS", "FLOWS"]
   },
   "badge": {
     "rescan": "Rescan Biometric Auth",
     "title": "BIOMETRIC SECURE NODE",
-    "verified": "Encrypted Handshake Verified"
+    "verified": "Encrypted Handshake Verified",
+    "session": "Session Active",
+    "link": "LINK ACTIVE"
   },
   "dock": {
     "undock": "Undock Sidebar",
@@ -84,7 +108,7 @@
     "subtitle": "Navigate panes, modules, and overlays without leaving the keyboard",
     "close": "Close",
     "pane_heading": "Pane & Window Controls",
-    "modules_heading": "Direct Module Jump (Keys 1–9)",
+    "modules_heading": "Direct Module Jump (Keys 1–8)",
     "modules_hint": "Click or press key",
     "panes": [
       {
@@ -112,7 +136,7 @@
         "keys": [
           "1",
           "–",
-          "9"
+          "8"
         ],
         "text": "Switch directly between sidebar modules"
       },
@@ -135,7 +159,6 @@
     "title": "Modern, Secure & Scalable Enterprise Web Applications Built for Growth.",
     "body": "We architect and build tailored web applications, customer portals, and internal enterprise platforms engineered for speed, high security, and seamless user experience.",
     "order": "Order Custom Web App",
-    "catalog": "Software Solutions Catalog",
     "stack_chip": "TECHNOLOGY STACK & ARCHITECTURE",
     "stack_title": "Modern & Enterprise-Compliant Tech Stack",
     "stack_front": "Frontend & interface",
@@ -184,13 +207,6 @@
     "submitting": "Submitting...",
     "submit": "Submit Proposal Request"
   },
-  "about": {
-    "chip": "About Persol Business",
-    "title": "About Persol Business Solutions",
-    "body": "Persol Business Solutions specializes in management consulting, system deployment, software solutions, AI, and Business Intelligence (BI). Our holistic multidisciplinary approach drives sustainable digital transformation for Iranian enterprises.",
-    "proposal": "Request Proposal",
-    "values_title": "Core Values & Strategic Approaches"
-  },
   "prompt": {
     "title": "Persol Smart AI Input",
     "placeholder": "Ask AI assistant anything about Persol digital transformation...",
@@ -221,7 +237,7 @@
       },
       "services": {
         "label": "Running AI Services",
-        "change": "99.9% uptime",
+        "change": "Active",
         "subtext": "Operational AI cloud services"
       }
     },
@@ -576,9 +592,6 @@
       "blog": {
         "label": "Articles & Insights"
       },
-      "about": {
-        "label": "About Organization"
-      },
       "contact": {
         "label": "Contact Center"
       }
@@ -782,7 +795,7 @@
     "live_uptime_monitor": "Live Uptime Monitor",
     "core_values_approach": "CORE VALUES & APPROACH",
     "services_along_digital_transformation": "Services Along Digital Transformation with Valued Approaches",
-    "making_change_meaningful_through": "Making change meaningful through deep understanding of value and tech.",
+    "making_change_meaningful_through": "Persol Business Solutions specializes in management consulting, system deployment, software solutions, AI, and Business Intelligence (BI). Our holistic multidisciplinary approach drives sustainable digital transformation for Iranian enterprises.",
     "core_service_modules": "CORE SERVICE MODULES",
     "web_solutions_bpm": "Web Solutions & BPM",
     "view_full_service_specs": "View Full Service Specs",
@@ -825,7 +838,6 @@
     "persol_enterprise_bi_engine": "PERSOL ENTERPRISE BI ENGINE",
     "persol_bi_system_seamlessly": "Persol BI System seamlessly connects to your ERP and databases to deliver real-time executive dashboards, OLAP analytics, and automated decision alerts.",
     "request_bi_demo_proposal": "Request BI Demo & Proposal",
-    "download_bi_catalog": "Download BI Catalog",
     "live_dashboard_preview": "LIVE DASHBOARD PREVIEW",
     "live_analytics_enterprise_trends": "Live Analytics & Enterprise Trends",
     "bi_domain_modules": "BI DOMAIN MODULES",
@@ -845,7 +857,6 @@
     "streamline_automate_optimize_your": "Streamline, Automate & Optimize Your Enterprise Workflows End-to-End.",
     "our_bpm_bpms_solutions": "Our BPM & BPMS solutions model, automate, and continuously optimize cross-departmental business workflows, eliminating operational friction and paper-based delays.",
     "request_bpm_deployment": "Request BPM Deployment",
-    "download_bpm_manual": "Download BPM Manual",
     "bpm_deployment_lifecycle": "BPM DEPLOYMENT LIFECYCLE",
     "4_steps_to_complete": "4 Steps to Complete Organizational Process Transformation"
   },
@@ -893,8 +904,8 @@
     "get_in_touch_with": "Get in touch with Persol Business experts for AI, BI, and ERP consulting, or book a discovery session directly.",
     "book_a_30_min": "Book a 30-Min Discovery Consultation",
     "sat_wed_08_30": "Sat–Wed · 08:30–17:00",
-    "discovery_meeting_reserved": "Discovery Meeting Reserved",
-    "a_calendar_invite_and": "A calendar invite and meeting details will be sent shortly.",
+    "discovery_meeting_reserved": "Meeting Request Received",
+    "a_calendar_invite_and": "We will contact you to confirm the time.",
     "date_time": "Date & Time",
     "topic_format": "Topic & Format",
     "online": "Online",
@@ -910,7 +921,6 @@
     "format": "Format:",
     "office": "Office",
     "your_full_name": "Your full name *",
-    "email_or_phone_number": "Email or phone number *",
     "contact_details": "Contact Details",
     "direct_channels": "Direct Channels",
     "main_office_address": "Main Office Address",
@@ -961,7 +971,9 @@
     "system_canvas_pattern": "SYSTEM CANVAS PATTERN",
     "ai_portal": "AI Portal",
     "theme_to_light": "Switch to Light Mode",
-    "theme_to_dark": "Switch to Dark Mode"
+    "theme_to_dark": "Switch to Dark Mode",
+    "share": "Share",
+    "link_copied": "Link copied"
   },
   "charts": {
     "live_bi_data_analytics": "Live BI Data Analytics Dashboard",
@@ -1007,7 +1019,7 @@
     "request_proposal": "Request Proposal",
     "download_catalog": "Download Catalog",
     "contact_center": "Contact Center",
-    "tehran_elahiyeh_bidar_st": "Tehran, Elahiyeh, Bidar St.",
+    "tehran_elahiyeh_bidar_st": "Tehran, Elahiyeh, Bidar St, No. 5",
     "terminal_telemetry": "Terminal Telemetry",
     "keyboard_shortcuts": "Keyboard Shortcuts (?)",
     "keyboard_shortcuts_2": "Keyboard Shortcuts",
@@ -1057,10 +1069,6 @@
     "active_dom_nodes": "Active DOM Nodes:",
     "session": "Session:"
   },
-  "api": {
-    "catalog_sent": "The complete Persol Business catalog download link has been sent to your email.",
-    "proposal_sent": "Your proposal request was submitted. Persol Business experts will contact you shortly."
-  },
   "fallback": {
     "ai": "Persol Business AI solutions include enterprise AI agents, process automation, natural language processing (NLP), and predictive analytics. With 24/7 agents we reduce costs and raise productivity for your organization.",
     "bi": "Persol Business BI services include interactive dashboard design and development, Slice & Dice, data storytelling, and KPI analysis, so strategic decisions rest on accurate live data.",
@@ -1068,5 +1076,104 @@
     "webapps": "For enterprise web applications we start with deep analysis of data flow and user needs, then design agile systems with a smooth user experience and AI-assisted data entry.",
     "bpm": "Persol Business BPM services cover identifying, modeling, removing redundant work, and standardizing processes to reach an agile, traceable organization.",
     "welcome": "Welcome to the Persol Business AI assistant portal. We can guide you on digital transformation, AI solutions, BI dashboards, enterprise systems, and BPM. Ask your question or use the suggested buttons."
+  },
+  "products": {
+    "view": "View",
+    "soon": "coming soon",
+    "demo": "Demo:",
+    "catalog": "Catalog:",
+    "winterra": {
+      "name": "Winterra"
+    },
+    "porterra": {
+      "name": "Porterra"
+    },
+    "dataterra": {
+      "name": "Dataterra"
+    }
+  },
+  "validation": {
+    "too_many": "Too many requests. Please try again in a minute.",
+    "name": "Name must be 2 to 100 characters.",
+    "email": "Enter a valid email.",
+    "phone": "Enter a valid Iranian mobile number.",
+    "company": "Company is required (150 characters at most).",
+    "details": "Message must be 5 to 2000 characters.",
+    "unavailable": "Your request could not be sent. Please call 021-79885.",
+    "contact_required": "Enter an email or a mobile number.",
+    "meeting": "That meeting time is not valid; please pick again.",
+    "slot_taken": "That time was just booked; please pick another.",
+    "booking_limit": "This number already has two upcoming meetings; please call us."
+  },
+  "admin": {
+    "title": "Data Admin",
+    "subtitle": "Leads, chats and catalog requests",
+    "key_label": "Admin key",
+    "enter": "Enter",
+    "wrong_key": "Wrong key.",
+    "not_configured": "The admin key is not set on the server.",
+    "load_failed": "Could not load the data.",
+    "search": "Search name, company, phone, email, text...",
+    "refresh": "Refresh",
+    "empty": "No records.",
+    "tables": {
+      "leads": "Leads",
+      "chats": "Chats",
+      "catalog_requests": "Catalog"
+    },
+    "columns": {
+      "id": "#",
+      "created_at": "Time",
+      "product": "Product",
+      "service": "Service",
+      "name": "Name",
+      "company": "Company",
+      "email": "Email",
+      "phone": "Phone",
+      "details": "Details",
+      "form": "Form",
+      "message": "Question",
+      "reply": "Reply",
+      "source": "Source",
+      "subject": "Subject",
+      "meeting_date": "Meeting date",
+      "meeting_time": "Time",
+      "meeting_format": "Meeting type"
+    },
+    "forms": {
+      "proposal": "Proposal",
+      "message": "Message",
+      "booking": "Booking"
+    },
+    "sources": {
+      "ai": "AI",
+      "knowledge_base": "Canned reply"
+    },
+    "all": "All",
+    "new": "New",
+    "copy": "Copy",
+    "handled": "Handled",
+    "delete": "Delete",
+    "confirm_delete": "Click again to delete",
+    "export": "Export to Excel",
+    "upcoming": "Upcoming meetings",
+    "ranges": {
+      "all": "Any time",
+      "today": "Today",
+      "week": "Last 7 days",
+      "month": "Last 30 days"
+    },
+    "states": {
+      "all": "Any status",
+      "open": "Not handled",
+      "handled": "Handled"
+    },
+    "clear": "Clear filters",
+    "pages": "Pagination",
+    "first": "First page",
+    "previous": "Previous page",
+    "next": "Next page",
+    "last": "Last page",
+    "per_page": "per page"
   }
 }

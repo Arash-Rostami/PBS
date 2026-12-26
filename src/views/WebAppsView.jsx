@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { t } from "../lib/lang";
 import { SlideCarousel } from "../components/SlideCarousel";
+import { ProductShowcase } from "../components/ProductShowcase";
 import {
   Layout,
   Code2,
@@ -9,13 +10,11 @@ import {
   Lock,
   Globe,
   Send,
-  Download,
   CheckCircle2
 } from "lucide-react";
 const WebAppsView = ({
   lang,
-  onOpenProposalModal,
-  onOpenCatalogModal
+  onOpenProposalModal
 }) => {
   const [activeTab, setActiveTab] = useState("portals");
   const WEB_APP_TYPES = [
@@ -24,7 +23,7 @@ const WebAppsView = ({
       titleKey: "webapps.types.portals.title",
       bodyKey: "webapps.types.portals.body",
       icon: Layout,
-      tags: ["React 18", "TypeScript", "Tailwind", "Responsive"]
+      tags: ["React 19", "TypeScript", "Tailwind", "Responsive"]
     },
     {
       id: "microservices",
@@ -55,7 +54,7 @@ const WebAppsView = ({
         <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-slate-200 via-slate-400 to-slate-600" />
         <div className="absolute -right-20 -bottom-20 w-80 h-80 bg-slate-400/10 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="relative z-10 max-w-3xl space-y-4">
+        <div className="relative z-10 max-w-4xl space-y-4">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 text-xs font-mono">
             <Layout className="w-4 h-4 text-slate-300 animate-pulse" />
             <span>{t(lang, "webapps.chip")}</span>
@@ -78,13 +77,7 @@ const WebAppsView = ({
               <span>{t(lang, "webapps.order")}</span>
             </button>
 
-            <button
-    onClick={onOpenCatalogModal}
-    className="py-3 px-6 rounded-lg bg-slate-900 text-slate-200 hover:text-white border border-slate-700 text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer"
-  >
-              <Download className="w-4 h-4 text-slate-300" />
-              <span>{t(lang, "webapps.catalog")}</span>
-            </button>
+            <ProductShowcase lang={lang} id="winterra" />
           </div>
         </div>
       </section>
@@ -95,7 +88,7 @@ const WebAppsView = ({
     const Icon = app.icon;
     return <div
       key={app.id}
-      className="glass-panel p-6 rounded-lg border border-slate-800 hover:border-slate-600 transition-all space-y-4 group h-[300px] flex flex-col justify-between"
+      className="glass-panel p-6 rounded-lg border border-slate-800 hover:border-slate-600 transition space-y-4 group h-[300px] flex flex-col justify-between"
     >
               <div className="flex items-center justify-between">
                 <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-200 group-hover:scale-110 transition-transform">
@@ -107,9 +100,9 @@ const WebAppsView = ({
               </div>
 
               <div>
-                <h3 className="text-lg font-bold text-white group-hover:text-slate-200 transition-colors line-clamp-1">
+                <h2 className="text-lg font-bold text-white group-hover:text-slate-200 transition-colors line-clamp-2">
                   {t(lang, app.titleKey)}
-                </h3>
+                </h2>
                 <p className="text-xs text-slate-400 mt-2 leading-relaxed hover-electric-vibrate line-clamp-3">
                   {t(lang, app.bodyKey)}
                 </p>
@@ -130,7 +123,7 @@ const WebAppsView = ({
     const Icon = app.icon;
     return <div
       key={app.id}
-      className="glass-panel p-6 rounded-lg border border-slate-800 hover:border-slate-600 transition-all space-y-4 group h-[300px] flex flex-col justify-between"
+      className="glass-panel p-6 rounded-lg border border-slate-800 hover:border-slate-600 transition space-y-4 group h-[300px] flex flex-col justify-between"
     >
               <div className="flex items-center justify-between">
                 <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-200 group-hover:scale-110 transition-transform">
@@ -142,9 +135,9 @@ const WebAppsView = ({
               </div>
 
               <div>
-                <h3 className="text-lg font-bold text-white group-hover:text-slate-200 transition-colors line-clamp-1">
+                <h2 className="text-lg font-bold text-white group-hover:text-slate-200 transition-colors line-clamp-2">
                   {t(lang, app.titleKey)}
-                </h3>
+                </h2>
                 <p className="text-xs text-slate-400 mt-2 leading-relaxed hover-electric-vibrate line-clamp-3">
                   {t(lang, app.bodyKey)}
                 </p>
@@ -165,9 +158,9 @@ const WebAppsView = ({
           <span className="text-xs font-mono text-slate-400 uppercase font-bold">
             {t(lang, "webapps.stack_chip")}
           </span>
-          <h3 className="text-xl font-black text-white">
+          <h2 className="text-xl font-black text-white">
             {t(lang, "webapps.stack_title")}
-          </h3>
+          </h2>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -177,7 +170,7 @@ const WebAppsView = ({
               <span>{t(lang, "webapps.stack_front")}</span>
             </div>
             <ul className="text-xs text-slate-400 space-y-1.5 font-mono">
-              <li className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-slate-400" /> React 18 / Next.js</li>
+              <li className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-slate-400" /> React 19 / Next.js</li>
               <li className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-slate-400" /> TypeScript Type Safety</li>
               <li className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-slate-400" /> Tailwind CSS UI Systems</li>
               <li className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-slate-400" /> PWA / Mobile Responsive</li>

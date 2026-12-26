@@ -1,17 +1,16 @@
 import { useState } from "react";
 import { pickLang, t } from "../lib/lang";
 import { SlideCarousel } from "../components/SlideCarousel";
+import { ProductShowcase } from "../components/ProductShowcase";
 import {
   GitMerge,
   CheckSquare,
   Zap,
-  Send,
-  Download
+  Send
 } from "lucide-react";
 const BpmSolutionsView = ({
   lang,
-  onOpenProposalModal,
-  onOpenCatalogModal
+  onOpenProposalModal
 }) => {
   const [activeProcessStep, setActiveProcessStep] = useState(1);
   const processSteps = t(lang, "content.processSteps");
@@ -24,7 +23,7 @@ const BpmSolutionsView = ({
         <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-slate-200 via-slate-400 to-slate-600" />
         <div className="absolute -right-20 -bottom-20 w-80 h-80 bg-slate-400/10 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="relative z-10 max-w-3xl space-y-4">
+        <div className="relative z-10 max-w-4xl space-y-4">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 text-xs font-mono">
             <GitMerge className="w-4 h-4 text-slate-300 animate-pulse" />
             <span>{t(lang, "bpm.persol_business_process_management")}</span>
@@ -47,13 +46,7 @@ const BpmSolutionsView = ({
               <span>{t(lang, "bpm.request_bpm_deployment")}</span>
             </button>
 
-            <button
-    onClick={onOpenCatalogModal}
-    className="py-3 px-6 rounded-lg bg-slate-900 text-slate-200 hover:text-white border border-slate-700 text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer"
-  >
-              <Download className="w-4 h-4 text-slate-300" />
-              <span>{t(lang, "bpm.download_bpm_manual")}</span>
-            </button>
+            <ProductShowcase lang={lang} id="porterra" />
           </div>
         </div>
       </section>
@@ -64,20 +57,21 @@ const BpmSolutionsView = ({
           <span className="text-xs font-mono text-slate-400 uppercase font-bold">
             {t(lang, "bpm.bpm_deployment_lifecycle")}
           </span>
-          <h3 className="text-xl font-black text-white">
+          <h2 className="text-xl font-black text-white">
             {t(lang, "bpm.4_steps_to_complete")}
-          </h3>
+          </h2>
         </div>
 
 
         <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
           {processSteps.map((s, i) => <button
     key={i}
+    aria-pressed={activeProcessStep === i + 1}
     onClick={() => setActiveProcessStep(i + 1)}
-    className={`p-4 rounded-lg border transition-all text-right cursor-pointer ${activeProcessStep === i + 1 ? "bg-slate-800 border-slate-500 text-white shadow-lg" : "bg-slate-950/80 border-slate-800 text-slate-400 hover:text-slate-200"}`}
+    className={`p-4 rounded-lg border transition text-right cursor-pointer ${activeProcessStep === i + 1 ? "bg-slate-800 border-slate-500 text-white shadow-lg" : "bg-slate-950/80 border-slate-800 text-slate-400 hover:text-slate-200"}`}
   >
               <span className="text-[10px] font-mono opacity-60 block">STEP 0{i + 1}</span>
-              <h4 className="text-xs font-bold mt-1">{s.title}</h4>
+              <span className="block text-xs font-bold mt-1">{s.title}</span>
             </button>)}
         </div>
 
@@ -97,7 +91,7 @@ const BpmSolutionsView = ({
       <section className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
         {benefits.slice(0, 2).map((b, idx) => <div
     key={idx}
-    className="glass-panel p-6 rounded-lg border border-slate-800 hover:border-slate-700 transition-all space-y-3 h-[180px] flex flex-col justify-center"
+    className="glass-panel p-6 rounded-lg border border-slate-800 hover:border-slate-700 transition space-y-3 h-[180px] flex flex-col justify-center"
   >
             <div className="flex items-center gap-2 text-slate-200 font-bold text-sm">
               <Zap className="w-4 h-4 text-amber-400 shrink-0" />
@@ -113,7 +107,7 @@ const BpmSolutionsView = ({
       <section className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
         {benefits.slice(2, 4).map((b, idx) => <div
     key={idx}
-    className="glass-panel p-6 rounded-lg border border-slate-800 hover:border-slate-700 transition-all space-y-3 h-[180px] flex flex-col justify-center"
+    className="glass-panel p-6 rounded-lg border border-slate-800 hover:border-slate-700 transition space-y-3 h-[180px] flex flex-col justify-center"
   >
             <div className="flex items-center gap-2 text-slate-200 font-bold text-sm">
               <Zap className="w-4 h-4 text-amber-400 shrink-0" />

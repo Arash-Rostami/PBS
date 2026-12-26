@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { t } from "./lib/lang";
 import {
   Wifi,
@@ -17,8 +17,10 @@ import { TerminalSideDock } from "./components/TerminalSideDock";
 import { AiAssistantModal } from "./components/AiAssistantModal";
 import { ProposalModal } from "./components/ProposalModal";
 import { CatalogModal } from "./components/CatalogModal";
+import { AdminModal } from "./components/AdminModal";
 import { KeyboardShortcutsModal } from "./components/KeyboardShortcutsModal";
-import { DeviceModeContext } from "./components/SlideCarousel";
+import { DeviceModeContext, LangContext } from "./components/SlideCarousel";
+import { CatalogContext } from "./components/ProductShowcase";
 import { SystemBackground } from "./components/SystemBackground";
 import { SIDEBAR_NAV_ITEMS, isTypingTarget } from "./data/navigation";
 import { HomeView } from "./views/HomeView";
@@ -28,14 +30,18 @@ import { WebAppsView } from "./views/WebAppsView";
 import { BpmSolutionsView } from "./views/BpmSolutionsView";
 import { ProjectsView } from "./views/ProjectsView";
 import { BlogView } from "./views/BlogView";
-import { AboutView } from "./views/AboutView";
 import { ContactView } from "./views/ContactView";
 import { COLOR_THEMES } from "./data/colorThemes";
+import { PRODUCTS } from "./data/products";
+import { toView, viewMeta, viewUrl } from "./lib/views";
 import { BACKGROUND_PATTERNS } from "./data/backgroundPatterns";
-function App() {
-  const [isBooting, setIsBooting] = useState(true);
+import { useAnimatedPresence } from "./hooks/useAnimatedPresence";
+import { ENTER_MS, EXIT_MS, motionMs } from "./lib/ui";
+function App({ initialView = "" }) {
+  const [isBooting, setIsBooting] = useState(!initialView);
   const [bootProgress, setBootProgress] = useState(0);
   useEffect(() => {
+    if (initialView) return;
     let progress = 0;
     const interval = setInterval(() => {
       progress += Math.random() * 20;
@@ -48,10 +54,10 @@ function App() {
     }, 150);
     return () => clearInterval(interval);
   }, []);
-  const [currentTab, setCurrentTab] = useState("home");
+  const [currentTab, setCurrentTab] = useState(initialView || "home");
   const [lang, setLang] = useState("fa");
-  const [theme, setTheme] = useState("dark");
-  const [colorTheme, setColorTheme] = useState("navy");
+  const [theme, setTheme] = useState("light");
+  const [colorTheme, setColorTheme] = useState("cyan");
   const [bgPattern, setBgPattern] = useState("matrix-grid");
   const prefsReady = useRef(false);
   const [deviceMode, setDeviceMode] = useState("expanded");
@@ -106,28 +112,65 @@ function App() {
   const [isAiPortalOpen, setIsAiPortalOpen] = useState(false);
   const [aiPrompt, setAiPrompt] = useState("");
   const [isProposalOpen, setIsProposalOpen] = useState(false);
+  const [proposalService, setProposalService] = useState("");
+  const [isAdminOpen, setIsAdminOpen] = useState(false);
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    setIsAdminOpen(params.has("admin"));
+    const service = params.get("proposal");
+    if (!Object.hasOwn(PRODUCTS, service ?? "")) return;
+    setProposalService(service);
+    setIsProposalOpen(true);
+  }, []);
   const [isCatalogOpen, setIsCatalogOpen] = useState(false);
+  const [catalogProduct, setCatalogProduct] = useState("");
+  const openCatalog = useCallback((id) => {
+    setCatalogProduct(id);
+    setIsCatalogOpen(true);
+  }, []);
   const [isShortcutsOpen, setIsShortcutsOpen] = useState(false);
   const [selectedArticleId, setSelectedArticleId] = useState();
   const handleSelectArticle = (artId) => {
     setSelectedArticleId(artId);
     handleTabChange("blog");
   };
+  const glitchTimer = useRef(null);
+  const targetTab = useRef(currentTab);
   const glitchThen = (apply) => {
+    clearTimeout(glitchTimer.current);
+    setIsStabilizing(false);
     setIsGlitching(true);
-    setTimeout(() => {
+    glitchTimer.current = setTimeout(() => {
       apply();
       setIsGlitching(false);
       setIsStabilizing(true);
-      setTimeout(() => {
-        setIsStabilizing(false);
-      }, 220);
-    }, 180);
+      glitchTimer.current = setTimeout(() => setIsStabilizing(false), motionMs(ENTER_MS));
+    }, motionMs(EXIT_MS));
+  };
+  useEffect(() => () => clearTimeout(glitchTimer.current), []);
+  const showTab = (newTab) => {
+    targetTab.current = newTab;
+    glitchThen(() => {
+      setCurrentTab(newTab);
+      requestAnimationFrame(() => document.activeElement === document.body && document.getElementById("main")?.focus({ preventScroll: true }));
+    });
   };
   const handleTabChange = (newTab) => {
-    if (newTab === currentTab && !isGlitching) return;
-    glitchThen(() => setCurrentTab(newTab));
+    if (newTab === targetTab.current) return;
+    window.history.pushState(null, "", viewUrl(newTab));
+    showTab(newTab);
   };
+  useEffect(() => {
+    const showUrlView = () => {
+      const view = toView(new URLSearchParams(window.location.search).get("view")) || "home";
+      if (view !== targetTab.current) showTab(view);
+    };
+    window.addEventListener("popstate", showUrlView);
+    return () => window.removeEventListener("popstate", showUrlView);
+  }, []);
+  useEffect(() => {
+    document.title = viewMeta(currentTab, lang).title;
+  }, [currentTab, lang]);
   useEffect(() => {
     if (isBooting) return;
     const getDigitIndex = (e) => {
@@ -172,11 +215,11 @@ function App() {
     if (isGlitching) return;
     glitchThen(() => setStageRefreshKey((prev) => prev + 1));
   };
-  if (isBooting) {
-    return <div
+  const { shouldRender: showBoot, isClosing: isBootClosing } = useAnimatedPresence(isBooting);
+  const bootScreen = <div
       dir={t(lang, "app.dir")}
       data-color-theme={colorTheme}
-      className={`fixed inset-0 flex flex-col items-center justify-center p-6 font-mono z-[100] animate-fadeIn ${theme === "light" ? "light-theme bg-[#f1f3f7] text-slate-900" : "bg-slate-950 text-slate-300"}`}
+      className={`fixed inset-0 flex flex-col items-center justify-center p-6 font-mono z-[100] ${isBootClosing ? "animate-fadeOut" : ""} ${theme === "light" ? "light-theme bg-[#f1f3f7] text-slate-900" : "bg-slate-950 text-slate-300"}`}
     >
         <div className="w-full max-w-md space-y-6 os-packet-in">
           <div className="flex items-center justify-between gap-3">
@@ -185,9 +228,9 @@ function App() {
                 <Cpu className="w-6 h-6 text-slate-300" />
               </div>
               <div className="space-y-1">
-                <h2 className="text-base font-bold text-white tracking-widest">
+                <p className="text-base font-bold text-white tracking-widest">
                   {t(lang, "app.brand")}
-                </h2>
+                </p>
                 <p className="text-xs text-slate-500">
                   {t(lang, "app.kernel")}
                 </p>
@@ -210,15 +253,15 @@ function App() {
               <span>{t(lang, "app.boot")}</span>
               <span dir="ltr">{Math.floor(bootProgress)}%</span>
             </div>
-            <div className="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
+            <div role="progressbar" aria-label={t(lang, "app.boot")} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.floor(bootProgress)} className="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
               <div
-      className="h-full bg-slate-300 shadow-[0_0_10px_rgba(255,255,255,0.3)] transition-all duration-150 ease-out"
-      style={{ width: `${bootProgress}%` }}
+      className="h-full w-full bg-slate-300 shadow-[0_0_10px_rgba(255,255,255,0.3)] transition-transform origin-left rtl:origin-right"
+      style={{ transform: `scaleX(${bootProgress / 100})` }}
     />
             </div>
           </div>
 
-          <div className="h-28 overflow-hidden text-xs text-slate-600 font-mono space-y-1.5 border-t border-slate-800 pt-4">
+          <div className="h-32 overflow-hidden text-xs text-slate-600 font-mono space-y-1.5 border-t border-slate-800 pt-4">
             <p className={bootProgress > 10 ? "text-slate-400" : "opacity-0"}>
               {t(lang, "app.boot_modules")}
             </p>
@@ -237,14 +280,12 @@ function App() {
           </div>
         </div>
       </div>;
-  }
   const openAiPortal = (prompt) => {
     if (typeof prompt === "string") setAiPrompt(prompt);
     setIsAiPortalOpen(true);
   };
   const openProposal = () => setIsProposalOpen(true);
-  const openCatalog = () => setIsCatalogOpen(true);
-  const solutionProps = { lang, onOpenProposalModal: openProposal, onOpenCatalogModal: openCatalog };
+  const solutionProps = { lang, onOpenProposalModal: openProposal };
   const stageView = <>
       {currentTab === "home" && <HomeView
         lang={lang}
@@ -259,14 +300,18 @@ function App() {
       {currentTab === "bpm-solutions" && <BpmSolutionsView {...solutionProps} />}
       {currentTab === "projects" && <ProjectsView lang={lang} onOpenProposalModal={openProposal} />}
       {currentTab === "blog" && <BlogView lang={lang} selectedArticleId={selectedArticleId} onOpenProposalModal={openProposal} />}
-      {currentTab === "about" && <AboutView lang={lang} onOpenProposalModal={openProposal} />}
       {currentTab === "contact" && <ContactView lang={lang} onOpenProposalModal={openProposal} />}
     </>;
-  return <div
+  return <>
+    {showBoot && bootScreen}
+    <div
+    inert={isBooting}
     dir={t(lang, "app.dir")}
     data-color-theme={colorTheme}
-    className={`h-screen w-screen overflow-hidden flex flex-col font-sans selection:bg-slate-300 selection:text-slate-900 relative antialiased transition-colors duration-300 ${theme === "light" ? "light-theme bg-[#f1f3f7] text-slate-900" : "bg-[#0e1015] text-[#e2e8f0]"}`}
+    className={`h-screen w-screen overflow-hidden flex flex-col font-sans selection:bg-slate-300 selection:text-slate-900 relative antialiased transition-colors ${theme === "light" ? "light-theme bg-[#f1f3f7] text-slate-900" : "bg-[#0e1015] text-[#e2e8f0]"}`}
   >
+
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:start-2 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-slate-200 focus:text-slate-950 focus:text-sm focus:font-bold">{t(lang, "a11y.skip")}</a>
 
       <SystemBackground pattern={bgPattern} theme={theme} />
 
@@ -289,11 +334,11 @@ function App() {
   />
 
 
-      <div className="flex-1 min-h-0 flex overflow-hidden relative z-10">
-        
+      <div className="flex-1 min-h-0 flex overflow-hidden relative">
+
 
         <div
-    className={`h-full flex-shrink-0 transition-all duration-300 ${isSidebarDocked ? "relative" : "absolute z-30"} ${!isSidebarDocked ? (lang === "fa" ? (isSidebarHovered ? "right-0" : "-right-20 sm:-right-24") : (isSidebarHovered ? "left-0" : "-left-20 sm:-left-24")) : ""}`}
+    className={`h-full flex-shrink-0 transition-transform duration-(--dur-enter) ${isSidebarDocked ? "relative z-20" : `absolute z-30 start-0 ${isSidebarHovered ? "" : lang === "fa" ? "translate-x-20 sm:translate-x-24" : "-translate-x-20 sm:-translate-x-24"}`}`}
     onMouseEnter={() => !isSidebarDocked && setIsSidebarHovered(true)}
     onMouseLeave={() => !isSidebarDocked && setIsSidebarHovered(false)}
   >
@@ -302,8 +347,8 @@ function App() {
     onSelectTab={handleTabChange}
     lang={lang}
     theme={theme}
-    isGlitching={isGlitching}
     isDocked={isSidebarDocked}
+    onOpenAdmin={() => setIsAdminOpen(true)}
     onToggleDock={() => {
       setIsSidebarDocked((prev) => {
         const next = !prev;
@@ -322,31 +367,32 @@ function App() {
 
 
 
-        <main className="flex-1 h-full min-h-0 overflow-hidden relative flex flex-col bg-slate-950/20">
+        <main id="main" tabIndex={-1} className="flex-1 h-full min-h-0 overflow-hidden relative flex flex-col bg-slate-950/20">
           
 
           <div className={`px-3 py-2 border-b flex items-center justify-between text-xs font-mono transition-colors ${theme === "light" ? "bg-slate-200/90 border-slate-300 text-slate-800" : "bg-slate-900/90 border-slate-800 text-slate-300"}`}>
 
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-slate-300 animate-pulse" />
-              <span className="font-bold tracking-wider">
+              <span dir="ltr" lang="en" className="font-bold tracking-wider">
                 PERSOL://STAGE/{currentTab.toUpperCase()}
               </span>
               <span className="hidden sm:inline opacity-60">
                 — {t(lang, `app.routes.${currentTab}`)}
               </span>
+              <span role="status" className="sr-only">{t(lang, `app.routes.${currentTab}`)}</span>
             </div>
 
 
             <div className="flex items-center gap-2.5 sm:gap-3">
-              <div className="hidden md:flex items-center gap-1.5 opacity-80 text-[11px]">
+              <div aria-hidden="true" className="hidden md:flex items-center gap-1.5 opacity-80 text-[11px]">
                 <Radio className="w-3 h-3 text-slate-300 animate-pulse" />
-                <span>SIGNAL 99.8%</span>
+                <span>{t(lang, "app.signal_status")}</span>
               </div>
 
-              <div className="hidden lg:flex items-center gap-1.5 opacity-80 text-[11px]">
+              <div aria-hidden="true" className="hidden lg:flex items-center gap-1.5 opacity-80 text-[11px]">
                 <Zap className="w-3 h-3 text-amber-400" />
-                <span>12.4ms</span>
+                <span>{t(lang, "app.assistant_status")}</span>
               </div>
 
 
@@ -356,6 +402,7 @@ function App() {
     disabled={isGlitching}
     className="p-1.5 rounded-lg hover:bg-slate-500/20 transition-colors cursor-pointer"
     title={t(lang, "app.reload")}
+    aria-label={t(lang, "app.reload")}
   >
                 <RefreshCw className={`w-3.5 h-3.5 ${isGlitching ? "animate-spin" : ""}`} />
               </button>
@@ -363,7 +410,9 @@ function App() {
           </div>
 
 
+          <LangContext.Provider value={lang}>
           <DeviceModeContext.Provider value={deviceMode}>
+          <CatalogContext.Provider value={openCatalog}>
           <div className="flex-1 min-h-0 overflow-hidden relative flex flex-col">
             
 
@@ -376,10 +425,10 @@ function App() {
 
 
             {deviceMode === "mobile" ? <div className="h-full overflow-hidden p-3 sm:p-4 flex items-center justify-center">
-                <div className="max-w-md w-full my-auto transition-all duration-300 h-full max-h-[820px]">
-                  <div className={`relative h-full rounded-[40px] border-[6px] p-2.5 sm:p-3.5 overflow-hidden transition-all duration-300 flex flex-col ${theme === "light" ? "border-slate-300 bg-[#f8fafc] shadow-2xl ring-1 ring-slate-300" : "border-slate-800 bg-[#12151c] shadow-[0_0_50px_rgba(226,232,240,0.12)] ring-1 ring-slate-700/60"}`}>
+                <div className="max-w-md w-full my-auto h-full max-h-[820px] animate-fadeIn">
+                  <div className={`relative h-full rounded-[40px] border-[6px] p-2.5 sm:p-3.5 overflow-hidden transition-colors duration-(--dur-enter) flex flex-col ${theme === "light" ? "border-slate-300 bg-[#f8fafc] shadow-2xl ring-1 ring-slate-300" : "border-slate-800 bg-[#12151c] shadow-[0_0_50px_rgba(226,232,240,0.12)] ring-1 ring-slate-700/60"}`}>
 
-                    <div className={`flex items-center justify-between px-3.5 pt-1 pb-2.5 text-[11px] font-mono border-b mb-2.5 rounded-lg transition-colors shrink-0 ${theme === "light" ? "text-slate-700 border-slate-200 bg-slate-200/70" : "text-slate-300 border-slate-800 bg-slate-900/80"}`}>
+                    <div aria-hidden="true" className={`flex items-center justify-between px-3.5 pt-1 pb-2.5 text-[11px] font-mono border-b mb-2.5 rounded-lg transition-colors shrink-0 ${theme === "light" ? "text-slate-700 border-slate-200 bg-slate-200/70" : "text-slate-300 border-slate-800 bg-slate-900/80"}`}>
                       <div className="flex items-center gap-1.5 font-bold">
                         <span>PERSOL AI</span>
                         <span className="w-2 h-2 rounded-full bg-slate-300 animate-ping inline-block" />
@@ -419,7 +468,9 @@ function App() {
   )}
 
           </div>
+          </CatalogContext.Provider>
           </DeviceModeContext.Provider>
+          </LangContext.Provider>
 
         </main>
       </div>
@@ -430,7 +481,7 @@ function App() {
     theme={theme}
     setCurrentTab={handleTabChange}
     onOpenProposalModal={() => setIsProposalOpen(true)}
-    onOpenCatalogModal={() => setIsCatalogOpen(true)}
+    onOpenCatalogModal={() => openCatalog("")}
     onOpenShortcuts={() => setIsShortcutsOpen(true)}
   />
 
@@ -444,14 +495,22 @@ function App() {
   />
 
       <ProposalModal
-    isOpen={isProposalOpen}
+    isOpen={isProposalOpen && !isBooting}
+    initialService={proposalService}
     onClose={() => setIsProposalOpen(false)}
     lang={lang}
   />
 
       <CatalogModal
     isOpen={isCatalogOpen}
+    initialProduct={catalogProduct}
     onClose={() => setIsCatalogOpen(false)}
+    lang={lang}
+  />
+
+      <AdminModal
+    isOpen={isAdminOpen && !isBooting}
+    onClose={() => setIsAdminOpen(false)}
     lang={lang}
   />
 
@@ -464,7 +523,8 @@ function App() {
     onSelectTab={handleTabChange}
   />
 
-    </div>;
+    </div>
+  </>;
 }
 export {
   App as default
