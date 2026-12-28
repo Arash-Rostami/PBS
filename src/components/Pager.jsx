@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from "lucide-react";
+import { IconArt } from "./IconArt";
 import { t, toLocalizedDigits } from "../lib/lang";
 import { IconInput } from "./IconInput";
 
@@ -6,7 +6,7 @@ export const PAGE_SIZES = [10, 20, 50];
 
 const Pager = ({ page, pages, size, onPage, onSize, lang }) => <nav aria-label={t(lang, "admin.pages")} className="flex flex-wrap items-center justify-between gap-2 shrink-0">
     <div className="flex items-center gap-1.5">
-      {[["first", ChevronsLeft, 1], ["previous", ChevronLeft, page - 1], ["next", ChevronRight, page + 1], ["last", ChevronsRight, pages]].map(([name, Icon, target], index) => <button
+      {[["first", "chevrons-left", 1], ["previous", "chevron-left", page - 1], ["next", "chevron-right", page + 1], ["last", "chevrons-right", pages]].map(([name, icon, target], index) => <button
           key={name}
           type="button"
           onClick={() => onPage(target)}
@@ -15,7 +15,7 @@ const Pager = ({ page, pages, size, onPage, onSize, lang }) => <nav aria-label={
           title={t(lang, `admin.${name}`)}
           className={`size-[46px] grid place-items-center rounded-lg border border-slate-700 bg-slate-900 text-slate-200 hover:text-white cursor-pointer disabled:opacity-35 disabled:cursor-default ${index === 2 ? "order-2" : index === 3 ? "order-3" : ""}`}
         >
-          <Icon className="w-4 h-4 rtl:rotate-180" />
+          <IconArt name={icon} still className="rtl:rotate-180" />
         </button>)}
       <span className="order-1 px-2 text-[13px] text-slate-200">{toLocalizedDigits(page, lang)} / {toLocalizedDigits(pages, lang)}</span>
     </div>

@@ -1,208 +1,107 @@
-import { useState } from "react";
-import { t } from "../lib/lang";
+import { t, toLocalizedDigits } from "../lib/lang";
 import { SlideCarousel } from "../components/SlideCarousel";
-import { ProductShowcase } from "../components/ProductShowcase";
-import {
-  Layout,
-  Code2,
-  ShieldCheck,
-  Server,
-  Lock,
-  Globe,
-  Send,
-  CheckCircle2
-} from "lucide-react";
+import { ProductCards } from "../components/ProductCards";
+import { FeatureTicker } from "../components/FeatureTicker";
+import { TabPanels } from "../components/IconTabs";
+import { StepArt } from "../components/StepArt";
+import { SlideHero } from "../components/SlideHero";
+import { PainToGain } from "../components/PainToGain";
+import { AppShowcase } from "../components/AppShowcase";
+import { IntegrationFlow } from "../components/IntegrationFlow";
+import { CtaBand } from "../components/CtaBand";
+import { IconArt } from "../components/IconArt";
+import { CARD_SCAN, PRIMARY_BUTTON } from "../lib/ui";
+
+const TYPE_ICONS = { portals: "web-apps", security: "shield" };
+const STACK_ICONS = ["globe", "server", "sparkles", "lock"];
+const PAIN_ICONS = ["spreadsheet", "refresh", "zap"];
+const GAIN_ICONS = ["target", "key", "palette", "zap", "trend", "shield", "pie", "call", "check-square"];
+const EDGE_ICONS = ["bot", "document", "code", "key", "lock", "smartphone", "radio", "zap", "network", "building", "grid", "book", "download", "palette"];
+
 const WebAppsView = ({
   lang,
-  onOpenProposalModal
+  onOpenProposalModal,
+  setCurrentTab
 }) => {
-  const [activeTab, setActiveTab] = useState("portals");
-  const WEB_APP_TYPES = [
-    {
-      id: "portals",
-      titleKey: "webapps.types.portals.title",
-      bodyKey: "webapps.types.portals.body",
-      icon: Layout,
-      tags: ["React 19", "TypeScript", "Tailwind", "Responsive"]
-    },
-    {
-      id: "microservices",
-      titleKey: "webapps.types.microservices.title",
-      bodyKey: "webapps.types.microservices.body",
-      icon: Server,
-      tags: ["Docker", "Kubernetes", "Node.js", "Redis"]
-    },
-    {
-      id: "security",
-      titleKey: "webapps.types.security.title",
-      bodyKey: "webapps.types.security.body",
-      icon: ShieldCheck,
-      tags: ["OAuth2", "JWT", "AES-256", "Audit Trail"]
-    },
-    {
-      id: "api",
-      titleKey: "webapps.types.api.title",
-      bodyKey: "webapps.types.api.body",
-      icon: Code2,
-      tags: ["REST", "GraphQL", "Swagger", "WebSockets"]
-    }
-  ];
   return <SlideCarousel>
       
 
-      <section className="relative glass-panel p-6 sm:p-8 rounded-lg border border-slate-700 overflow-hidden w-full">
-        <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-slate-200 via-slate-400 to-slate-600" />
-        <div className="absolute -right-20 -bottom-20 w-80 h-80 bg-slate-400/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="w-full space-y-4">
+        <SlideHero icon="web-apps" chip={t(lang, "webapps.chip")} title={t(lang, "webapps.title")} body={t(lang, "webapps.body")}>
+          <button type="button" onClick={onOpenProposalModal} className={PRIMARY_BUTTON}>
+            <IconArt name="send" still className="text-slate-950" />
+            <span>{t(lang, "webapps.order")}</span>
+          </button>
+        </SlideHero>
 
-        <div className="relative z-10 max-w-4xl space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 text-xs font-mono">
-            <Layout className="w-4 h-4 text-slate-300 animate-pulse" />
-            <span>{t(lang, "webapps.chip")}</span>
-          </div>
+        <ProductCards lang={lang} />
+      </div>
 
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white leading-tight tracking-tight">
-            {t(lang, "webapps.title")}
-          </h1>
 
-          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed hover-electric-vibrate font-sans">
-            {t(lang, "webapps.body")}
-          </p>
+      <div className="w-full space-y-4">
+        <AppShowcase lang={lang} />
+        <FeatureTicker title={t(lang, "webapps.edgeTitle")} items={t(lang, "webapps.edge")} icons={EDGE_ICONS} />
+      </div>
 
-          <div className="flex flex-wrap gap-3 pt-2">
-            <button
-    onClick={onOpenProposalModal}
-    className="py-3 px-6 rounded-lg bg-gradient-to-r from-slate-100 via-slate-200 to-slate-300 hover:from-white hover:to-slate-200 text-slate-950 font-bold text-xs sm:text-sm flex items-center gap-2 shadow-md cursor-pointer"
-  >
-              <Send className="w-4 h-4 text-slate-950" />
-              <span>{t(lang, "webapps.order")}</span>
-            </button>
 
-            <ProductShowcase lang={lang} id="winterra" />
-          </div>
-        </div>
+      <PainToGain
+        questionsTitle={t(lang, "webapps.questionsTitle")}
+        questions={t(lang, "webapps.questions")}
+        painIcons={PAIN_ICONS}
+        gainsTitle={t(lang, "webapps.benefitsTitle")}
+        gains={t(lang, "webapps.benefits").map((text) => ({ text }))}
+        gainIcons={GAIN_ICONS}
+      />
+
+
+      <section className="w-full space-y-5">
+        <h2 className="text-xl sm:text-2xl font-black text-white text-center">{t(lang, "webapps.stepsTitle")}</h2>
+        <ol className="stage-cards grid grid-cols-2 lg:grid-cols-4 gap-4">
+          {t(lang, "webapps.steps").map((step, index) => <li key={step.title} className={`glass-panel p-5 rounded-lg border border-slate-700 space-y-3 art-step text-center ${CARD_SCAN}`} style={{ animationDelay: `${index * 0.25}s` }}>
+              <StepArt step={index} className="w-full h-28" />
+              <div className="flex items-center justify-center gap-2">
+                <span className="icon-tile w-7 h-7 font-mono text-xs font-black">{toLocalizedDigits(index + 1, lang)}</span>
+                <h3 className="text-sm font-bold text-white">{step.title}</h3>
+              </div>
+              <p className="text-xs text-slate-400 leading-relaxed">{step.desc}</p>
+            </li>)}
+        </ol>
       </section>
 
 
-      <section className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
-        {WEB_APP_TYPES.slice(0, 2).map((app) => {
-    const Icon = app.icon;
-    return <div
-      key={app.id}
-      className="glass-panel p-6 rounded-lg border border-slate-800 hover:border-slate-600 transition space-y-4 group h-[300px] flex flex-col justify-between"
-    >
-              <div className="flex items-center justify-between">
-                <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-200 group-hover:scale-110 transition-transform">
-                  <Icon className="w-5 h-5 text-slate-200" />
+      <IntegrationFlow lang={lang} />
+
+
+      <section className="w-full space-y-4">
+        <TabPanels tabs={[
+    { id: "stack", art: "code", label: t(lang, "tabs.stack"), content: <div className="glass-panel p-5 rounded-lg border border-slate-800 space-y-3">
+          <h2 className="text-base font-black text-white text-center">{t(lang, "webapps.stack_title")}</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {t(lang, "webapps.stack").map((group, index) => <div key={group.title} className="p-3 rounded-lg bg-slate-950/80 border border-slate-800 hover:border-slate-500 transition space-y-2.5">
+                <div className="flex items-center gap-2 text-slate-200 font-bold text-sm">
+                  <div className="icon-tile p-1.5"><IconArt name={STACK_ICONS[index]} /></div>
+                  <span>{group.title}</span>
                 </div>
-                <span className="text-[10px] font-mono bg-slate-950 px-2.5 py-1 rounded-lg text-slate-400 border border-slate-800">
-                  ENTERPRISE GRADE
-                </span>
-              </div>
-
-              <div>
-                <h2 className="text-lg font-bold text-white group-hover:text-slate-200 transition-colors line-clamp-2">
-                  {t(lang, app.titleKey)}
-                </h2>
-                <p className="text-xs text-slate-400 mt-2 leading-relaxed hover-electric-vibrate line-clamp-3">
-                  {t(lang, app.bodyKey)}
-                </p>
-              </div>
-
-              <div className="flex flex-wrap gap-1.5 pt-2 border-t border-slate-800/80 mt-auto">
-                {app.tags.map((tag, idx) => <span key={idx} className="text-[10px] font-mono px-2 py-0.5 rounded-lg bg-slate-900 text-slate-300 border border-slate-800">
-                    {tag}
-                  </span>)}
-              </div>
-            </div>;
-  })}
-      </section>
-
-
-      <section className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
-        {WEB_APP_TYPES.slice(2, 4).map((app) => {
-    const Icon = app.icon;
-    return <div
-      key={app.id}
-      className="glass-panel p-6 rounded-lg border border-slate-800 hover:border-slate-600 transition space-y-4 group h-[300px] flex flex-col justify-between"
-    >
-              <div className="flex items-center justify-between">
-                <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-200 group-hover:scale-110 transition-transform">
-                  <Icon className="w-5 h-5 text-slate-200" />
-                </div>
-                <span className="text-[10px] font-mono bg-slate-950 px-2.5 py-1 rounded-lg text-slate-400 border border-slate-800">
-                  ENTERPRISE GRADE
-                </span>
-              </div>
-
-              <div>
-                <h2 className="text-lg font-bold text-white group-hover:text-slate-200 transition-colors line-clamp-2">
-                  {t(lang, app.titleKey)}
-                </h2>
-                <p className="text-xs text-slate-400 mt-2 leading-relaxed hover-electric-vibrate line-clamp-3">
-                  {t(lang, app.bodyKey)}
-                </p>
-              </div>
-
-              <div className="flex flex-wrap gap-1.5 pt-2 border-t border-slate-800/80 mt-auto">
-                {app.tags.map((tag, idx) => <span key={idx} className="text-[10px] font-mono px-2 py-0.5 rounded-lg bg-slate-900 text-slate-300 border border-slate-800">
-                    {tag}
-                  </span>)}
-              </div>
-            </div>;
-  })}
-      </section>
-
-
-      <section className="glass-panel p-6 sm:p-8 rounded-lg border border-slate-800 space-y-6 w-full">
-        <div className="text-center max-w-xl mx-auto space-y-2">
-          <span className="text-xs font-mono text-slate-400 uppercase font-bold">
-            {t(lang, "webapps.stack_chip")}
-          </span>
-          <h2 className="text-xl font-black text-white">
-            {t(lang, "webapps.stack_title")}
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="p-5 rounded-lg bg-slate-950/80 border border-slate-800 space-y-3">
-            <div className="flex items-center gap-2 text-slate-200 font-bold text-sm">
-              <Globe className="w-4 h-4 text-slate-300" />
-              <span>{t(lang, "webapps.stack_front")}</span>
-            </div>
-            <ul className="text-xs text-slate-400 space-y-1.5 font-mono">
-              <li className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-slate-400" /> React 19 / Next.js</li>
-              <li className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-slate-400" /> TypeScript Type Safety</li>
-              <li className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-slate-400" /> Tailwind CSS UI Systems</li>
-              <li className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-slate-400" /> PWA / Mobile Responsive</li>
-            </ul>
+                <ul className="flex flex-wrap gap-1.5">
+                  {group.items.map((item) => <li key={item} className="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-[11px] font-mono text-slate-300 hover:text-white hover:border-slate-300 hover:-translate-y-0.5 transition">
+                      <bdi>{item}</bdi>
+                    </li>)}
+                </ul>
+              </div>)}
           </div>
+        </div> },
+    { id: "types", art: "shield", label: t(lang, "tabs.types"), content: <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {Object.entries(TYPE_ICONS).map(([id, icon]) => <div key={id} className="glass-panel p-4 rounded-lg border border-slate-800 hover:border-slate-600 transition flex items-start gap-3 group">
+              <div className="icon-tile p-2 shrink-0 group-hover:scale-110 transition-transform"><IconArt name={icon} size="lg" /></div>
+              <div className="space-y-1">
+                <h2 className="text-sm font-bold text-white">{t(lang, `webapps.types.${id}.title`)}</h2>
+                <p className="text-xs text-slate-400 leading-relaxed">{t(lang, `webapps.types.${id}.body`)}</p>
+              </div>
+            </div>)}
+        </div> }
+  ]} />
 
-          <div className="p-5 rounded-lg bg-slate-950/80 border border-slate-800 space-y-3">
-            <div className="flex items-center gap-2 text-slate-200 font-bold text-sm">
-              <Server className="w-4 h-4 text-slate-300" />
-              <span>{t(lang, "webapps.stack_back")}</span>
-            </div>
-            <ul className="text-xs text-slate-400 space-y-1.5 font-mono">
-              <li className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-slate-400" /> Node.js / Express / NestJS</li>
-              <li className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-slate-400" /> PostgreSQL & MongoDB</li>
-              <li className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-slate-400" /> Redis In-Memory Caching</li>
-              <li className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-slate-400" /> RabbitMQ Message Broker</li>
-            </ul>
-          </div>
-
-          <div className="p-5 rounded-lg bg-slate-950/80 border border-slate-800 space-y-3">
-            <div className="flex items-center gap-2 text-slate-200 font-bold text-sm">
-              <Lock className="w-4 h-4 text-slate-300" />
-              <span>{t(lang, "webapps.stack_ops")}</span>
-            </div>
-            <ul className="text-xs text-slate-400 space-y-1.5 font-mono">
-              <li className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-slate-400" /> Docker Containerization</li>
-              <li className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-slate-400" /> CI/CD Automated Pipeline</li>
-              <li className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-slate-400" /> TLS 1.3 / SSL Encryption</li>
-              <li className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-slate-400" /> Automated Daily Backups</li>
-            </ul>
-          </div>
-        </div>
+        <CtaBand lang={lang} setCurrentTab={setCurrentTab} onOpenProposalModal={onOpenProposalModal} />
       </section>
 
     </SlideCarousel>;

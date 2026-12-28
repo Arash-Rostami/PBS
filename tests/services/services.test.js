@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import Database from 'better-sqlite3';
 import { DatabaseService } from '../../src/services/DatabaseService';
+import { isDayOff } from '../../src/lib/option';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
 beforeEach(() => {
@@ -43,12 +44,19 @@ describe('ChatService (knowledge-base fallback)', () => {
     process.env.GEMINI_API_KEY = 'test-key';
     process.env.GEMINI_BASE_URL = 'https://ai.test/v1/';
     const { ChatService } = await import('../../src/services/ChatService');
-    const result = await ChatService.generateReply('hello');
+    const result = await ChatService.generateReply('hello', [{ role: 'assistant', content: 'earlier' }]);
     expect(result).toEqual({ reply: 'پاسخ مدل', source: 'ai' });
     const [url, options] = fetchMock.mock.calls[0];
+    expect(JSON.parse(options.body).messages[1].content).toBe('earlier');
     expect(url).toBe('https://ai.test/v1/chat/completions');
     expect(options.headers.authorization).toBe('Bearer test-key');
     expect(JSON.parse(options.body).model).toBe('test-model');
+    const system = JSON.parse(options.body).messages[0].content;
+    expect(system).toContain('هوش تجاری (BI)');
+    expect(system).toContain('سازیبا');
+    expect(system).toContain('Model Context Protocol');
+    expect(system).toContain('/?view=blog');
+    expect(system).not.toMatch(/\]\(site:|## Internal|\[object|۶۵ درصد|\n(content|about|contact)\./);
   });
 
   it('falls back to the knowledge base when the AI endpoint fails', async () => {
@@ -140,7 +148,7 @@ describe('TelemetryService', () => {
 describe('ContactService bookings and messages', () => {
   const lead = { name: 'Arash', company: 'Persol', email: 'A@B.co', phone: '9123456789', lang: 'en' };
   const day = new Date(Date.now() + 7 * 86400000);
-  while ([4, 5].includes(day.getUTCDay())) day.setUTCDate(day.getUTCDate() + 1);
+  while (isDayOff(day)) day.setUTCDate(day.getUTCDate() + 1);
   const meeting = { form: 'booking', service: 'bi-solutions', meetingDate: day.toISOString().slice(0, 10), meetingTime: '10:30', meetingFormat: 'online' };
 
   it('saves a booking in its own columns', async () => {
@@ -184,7 +192,7 @@ describe('SeoService', () => {
     expect(bi.title).not.toBe(SeoService.metadata('').title);
     expect(bi.description.length).toBeLessThanOrEqual(160);
     expect(JSON.parse(SeoService.structuredData('bi-solutions'))['@graph'].map((n) => n['@type'])).toContain('Service');
-    expect(SeoService.sitemap()).toHaveLength(8);
+    expect(SeoService.sitemap()).toHaveLength(7);
     expect(SeoService.llmsText()).toContain('https://persolbs.com/?view=contact');
   });
 });

@@ -1,11 +1,6 @@
 import { pickLang, t, withText } from "../lib/lang";
-import {
-  PanelLeftClose,
-  PanelLeftOpen,
-  PanelRightClose,
-  PanelRightOpen,
-  ShieldCheck
-} from "lucide-react";
+import { IconArt } from "./IconArt";
+import { StatusLed } from "./StatusLed";
 import { SIDEBAR_NAV_ITEMS } from "../data/navigation";
 import { viewUrl } from "../lib/views";
 const TerminalSideDock = ({
@@ -31,7 +26,7 @@ const TerminalSideDock = ({
     title={isDocked ? t(lang, "dock.undock") : t(lang, "dock.dock")}
   >
         <span className={`p-1.5 rounded-lg border flex items-center justify-center transition-colors ${theme === "light" ? "bg-slate-100 border-slate-300 group-hover:bg-slate-600/15" : "bg-slate-900 border-slate-800 group-hover:bg-slate-800"}`}>
-          {pickLang(lang, isDocked ? <PanelRightClose className={`w-4 h-4 transition-transform group-hover:scale-105 ${theme === "light" ? "text-slate-700" : "text-slate-300"}`} /> : <PanelRightOpen className={`w-4 h-4 transition-transform group-hover:scale-105 ${theme === "light" ? "text-slate-700" : "text-slate-300"}`} />, isDocked ? <PanelLeftClose className={`w-4 h-4 transition-transform group-hover:scale-105 ${theme === "light" ? "text-slate-700" : "text-slate-300"}`} /> : <PanelLeftOpen className={`w-4 h-4 transition-transform group-hover:scale-105 ${theme === "light" ? "text-slate-700" : "text-slate-300"}`} />)}
+          {pickLang(lang, isDocked ? <IconArt name="panel-right-close" still className={`transition-transform group-hover:scale-105 ${theme ==="light"? "text-slate-700":"text-slate-300"}`} /> : <IconArt name="panel-right-open" still className={`transition-transform group-hover:scale-105 ${theme ==="light"? "text-slate-700":"text-slate-300"}`} />, isDocked ? <IconArt name="panel-left-close" still className={`transition-transform group-hover:scale-105 ${theme ==="light"? "text-slate-700":"text-slate-300"}`} /> : <IconArt name="panel-left-open" still className={`transition-transform group-hover:scale-105 ${theme ==="light"? "text-slate-700":"text-slate-300"}`} />)}
         </span>
         <span className={`text-[9px] font-mono uppercase font-semibold tracking-tighter transition-opacity ${isDocked ? "opacity-80" : "opacity-60 group-hover:opacity-100"}`}>
           {isDocked ? t(lang, "dock.pinned") : t(lang, "dock.floating")}
@@ -39,9 +34,8 @@ const TerminalSideDock = ({
       </button>
 
 
-      <nav aria-label={t(lang, "a11y.main_nav")} className="flex flex-col gap-1.5 my-auto w-full">
+      <nav aria-label={t(lang, "a11y.main_nav")} className="flex flex-col gap-1.5 mt-2 mb-auto w-full">
         {navItems.map((item) => {
-    const Icon = item.icon;
     const isActive = currentTab === item.id;
     return <div key={item.id} className="relative group flex items-center justify-center">
               <a
@@ -52,14 +46,14 @@ const TerminalSideDock = ({
         onSelectTab(item.id);
       }}
       aria-current={isActive ? "page" : undefined}
-      className={`relative w-10 h-10 sm:w-11 sm:h-11 rounded-lg flex items-center justify-center transition cursor-pointer ${isActive ? theme === "light" ? "bg-slate-300 border-2 border-slate-400 text-white font-bold shadow-md scale-105" : "bg-slate-200 border-2 border-white text-slate-950 font-bold shadow-[0_0_15px_rgba(255,255,255,0.4)] scale-105" : theme === "light" ? "bg-white/80 hover:bg-slate-200 border border-slate-300 text-slate-700 hover:text-slate-950" : "bg-slate-900/80 hover:bg-slate-800/80 border border-slate-800 text-slate-400 hover:text-slate-100"}`}
+      className={`relative w-10 h-10 sm:w-11 sm:h-11 rounded-lg flex items-center justify-center transition cursor-pointer ${isActive ? theme === "light" ? "bg-slate-300 border-2 border-slate-400 text-white font-bold shadow-md scale-105" : "bg-slate-200 border-2 border-white text-slate-950 font-bold shadow-[0_0_15px_rgba(var(--theme-glow-rgb),0.4)] scale-105" : theme === "light" ? "bg-white/80 hover:bg-slate-200 border border-slate-300 text-slate-700 hover:text-slate-950" : "bg-slate-900/80 hover:bg-slate-800/80 border border-slate-800 text-slate-400 hover:text-slate-100"}`}
       title={item.label}
       aria-label={item.label}
     >
-                <Icon className={`w-4 h-4 sm:w-5 sm:h-5 transition-transform group-hover:scale-110 ${isActive ? theme === "light" ? "text-white" : "text-slate-950" : ""}`} />
+                <IconArt name={item.icon} size="md" className={`transition-transform group-hover:scale-110 ${isActive ? theme === "light" ? "text-white" : "text-slate-950" : ""}`} />
 
 
-                {isActive && <span className={`absolute -top-0.5 -end-0.5 w-2.5 h-2.5 rounded-full border ${theme === "light" ? "bg-slate-900 border-white" : "bg-slate-200 border-slate-900 shadow-[0_0_8px_rgba(255,255,255,0.8)]"}`} />}
+                {isActive && <span className="absolute -top-0.5 -end-0.5 flex"><StatusLed /></span>}
               </a>
 
 
@@ -83,9 +77,9 @@ const TerminalSideDock = ({
     aria-label={t(lang, "admin.title")}
     className={`p-1.5 rounded-lg border flex items-center justify-center cursor-pointer transition-colors ${theme === "light" ? "bg-slate-100 border-slate-300 text-slate-700 hover:bg-slate-600/15" : "bg-slate-900 border-slate-800 text-slate-400 hover:bg-slate-800 hover:text-slate-100"}`}
   >
-          <ShieldCheck className="w-3.5 h-3.5" />
+          <IconArt name="shield" size="xs" />
         </button>
-        <div className="w-1.5 h-1.5 rounded-full bg-slate-300 animate-pulse" />
+        <StatusLed />
       </div>
     </aside>;
 };

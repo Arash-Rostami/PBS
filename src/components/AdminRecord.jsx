@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Check, Trash2 } from "lucide-react";
+import { IconArt } from "./IconArt";
 import { t, toLocalizedDigits } from "../lib/lang";
 import { FIELDS } from "../lib/adminRecords";
 import { CopyButton } from "./CopyButton";
@@ -37,11 +37,11 @@ const AdminRecord = ({ record: { raw, view }, lang, isNew, onHandle, onDelete })
       </dl>
       <div className="flex justify-end gap-2">
         {"handled" in raw && <button type="button" aria-pressed={Boolean(raw.handled)} onClick={onHandle} className={`${ACTION} ${raw.handled ? "bg-slate-200 border-slate-300 text-slate-950 font-bold" : IDLE}`}>
-            <Check className="w-3.5 h-3.5" />
+            <IconArt name="check" size="xs" still />
             {t(lang, "admin.handled")}
           </button>}
         <button type="button" onClick={() => confirming ? onDelete() : setConfirming(true)} onBlur={() => setConfirming(false)} className={`${ACTION} ${confirming ? "border-red-600 bg-red-600 text-red-50 font-bold" : IDLE}`}>
-          <Trash2 className="w-3.5 h-3.5" />
+          <IconArt name="trash" size="xs" still />
           <span className={`inline-flex ${HOLD_WIDTH}`} data-alt={t(lang, confirming ? "admin.delete" : "admin.confirm_delete")}>{t(lang, confirming ? "admin.confirm_delete" : "admin.delete")}</span>
         </button>
       </div>

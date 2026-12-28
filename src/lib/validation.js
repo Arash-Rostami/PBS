@@ -1,11 +1,11 @@
-import { BOOKING_WINDOW_DAYS, MEETING_FORMATS, TIME_SLOTS } from './option';
+import { BOOKING_WINDOW_DAYS, MEETING_FORMATS, TIME_SLOTS, isDayOff } from './option';
 
 export const toEnglishDigits = (value) =>
   value.replace(/[۰-۹٠-٩]/g, (d) => d.charCodeAt(0) & 0xf);
 
-export const isEmail = (value) => value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+const isEmail = (value) => value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 
-export const isIranMobile = (value) => /^(?:0098|\+?98|0)?9\d{9}$/.test(value.replace(/[\s\-.()]/g, ''));
+const isIranMobile = (value) => /^(?:0098|\+?98|0)?9\d{9}$/.test(value.replace(/[\s\-.()]/g, ''));
 
 const HIDDEN = /[\u0000-\u0008\u000B-\u001F\u007F-\u009F\u200B\u202A-\u202E\u2066-\u2069\uFEFF]/g;
 
@@ -56,7 +56,7 @@ const isMeetingDate = (value) => {
   const date = new Date(`${value}T00:00:00Z`);
   if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value) return false;
   const latest = new Date(Date.now() + BOOKING_WINDOW_DAYS * 86400000);
-  return value >= new Date().toISOString().slice(0, 10) && value <= latest.toISOString().slice(0, 10) && ![4, 5].includes(date.getUTCDay());
+  return value >= new Date().toISOString().slice(0, 10) && value <= latest.toISOString().slice(0, 10) && !isDayOff(date);
 };
 
 export const validateMeeting = ({ meetingDate, meetingTime, meetingFormat }) =>

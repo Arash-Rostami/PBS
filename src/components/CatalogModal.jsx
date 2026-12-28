@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Download, CheckCircle2, Mail, Phone } from "lucide-react";
+import { IconArt } from "./IconArt";
 import { t } from "../lib/lang";
 import { ModalFrame } from "./ModalFrame";
 import { ModalHeader } from "./ModalHeader";
@@ -7,12 +7,13 @@ import { IconInput } from "./IconInput";
 import { FieldError } from "./FieldError";
 import { LIMITS, validateContact } from "../lib/validation";
 import { PRODUCTS } from "../data/products";
-import { SUBMIT } from "../lib/ui";
+import { MODAL_PANEL, PRIMARY_BUTTON, SUBMIT } from "../lib/ui";
+import { PrivacyNote } from "./PrivacyNote";
 import { focusInvalid } from "../lib/a11y";
 
 const FIELDS = [
-  { key: "email", type: "email", Icon: Mail, placeholder: "name@company.com" },
-  { key: "phone", type: "tel", Icon: Phone, placeholder: "09123456789" },
+  { key: "email", type: "email", icon: "mail", placeholder: "name@company.com" },
+  { key: "phone", type: "tel", icon: "call", placeholder: "09123456789" },
 ];
 
 const CatalogModal = ({ isOpen, onClose, lang, initialProduct }) => {
@@ -59,12 +60,12 @@ const CatalogModal = ({ isOpen, onClose, lang, initialProduct }) => {
     <ModalFrame
       isOpen={isOpen}
       onClose={onClose}
-      panelClassName="w-full max-w-md glass-panel p-6 rounded-lg border border-slate-600/40 shadow-[0_0_50px_rgba(255,255,255,0.25)] relative overflow-hidden text-xs"
+      panelClassName={`w-full max-w-md text-xs ${MODAL_PANEL}`}
     >
-      <ModalHeader Icon={Download} title={t(lang, "catalog.title")} subtitle={t(lang, initialProduct ? `products.${initialProduct}.name` : "catalog.subtitle")} onClose={onClose} lang={lang} />
+      <ModalHeader icon="download" title={t(lang, "catalog.title")} subtitle={t(lang, initialProduct ? `products.${initialProduct}.name` : "catalog.subtitle")} onClose={onClose} lang={lang} />
       {catalogs ? (
         <div role="status" className="text-center py-6 space-y-3 os-packet-in">
-          <CheckCircle2 className="w-12 h-12 text-slate-300 mx-auto animate-bounce" />
+          <IconArt name="check-circle" size="xl" className="mx-auto animate-bounce" />
           <h3 className="text-sm font-bold text-white">
             {t(lang, "catalog.ready_title")}
           </h3>
@@ -75,9 +76,9 @@ const CatalogModal = ({ isOpen, onClose, lang, initialProduct }) => {
             href={catalogs.find((catalog) => catalog.id === selected)?.url}
             target="_blank"
             rel="noreferrer"
-            className="flex items-center justify-center gap-2 py-2.5 px-5 rounded-lg bg-slate-200 text-slate-950 font-bold hover:bg-white transition cursor-pointer shadow-[0_0_15px_rgba(255,255,255,0.3)]"
+            className={PRIMARY_BUTTON}
           >
-            <Download className="w-4 h-4 text-slate-950" />
+            <IconArt name="download" still className="text-slate-950" />
             <span>{t(lang, "catalog.download_direct")} · {t(lang, `products.${selected}.name`)}</span>
           </a>
         </div>
@@ -91,9 +92,9 @@ const CatalogModal = ({ isOpen, onClose, lang, initialProduct }) => {
                 {t(lang, `products.${id}.name`)}{product.catalogUrl ? "" : ` — ${t(lang, "products.soon")}`}
               </option>)}
           </IconInput>
-          {FIELDS.map(({ key, type, Icon, placeholder }) => <IconInput
+          {FIELDS.map(({ key, type, icon, placeholder }) => <IconInput
               key={key}
-              Icon={Icon}
+              icon={icon}
               label={t(lang, `catalog.${key}_label`)}
               error={fieldErrors[key] ? t(lang, `validation.${fieldErrors[key]}`) : ""}
               aria-invalid={Boolean(fieldErrors[key] || fieldErrors.contact)}
@@ -111,9 +112,10 @@ const CatalogModal = ({ isOpen, onClose, lang, initialProduct }) => {
             disabled={loading}
             className={SUBMIT}
           >
-            <Download className="w-4 h-4 text-slate-950" />
+            <IconArt name="download" still className="text-slate-950" />
             <span>{t(lang, "catalog.submit")}</span>
           </button>
+          <PrivacyNote lang={lang} />
         </form>
       )}
     </ModalFrame>

@@ -41,18 +41,21 @@ src/
 │   ├── layout.js             # Root layout: lang=fa dir=rtl, fonts, metadata
 │   ├── page.js               # Mounts the SPA (<App />)
 │   └── api/                  # Backend — one folder per endpoint
-│       ├── chat/route.js         # POST  AI chat (falls back to knowledge base)
-│       ├── proposal/route.js     # POST  Proposal request
+│       ├── chat/route.js         # POST  AI chat with short history (falls back to knowledge base)
+│       ├── proposal/route.js     # POST  Lead: proposal, message or meeting booking
+│       ├── booking/route.js      # GET   Taken meeting slots
 │       ├── catalog/route.js      # POST  Catalog download
+│       ├── admin/route.js        # Table reads behind ADMIN_KEY
 │       └── system-info/route.js  # GET   Server telemetry
 ├── components/               # Reusable UI components (all client-side)
 ├── views/                    # Page-level views (HomeView, ContactView, …) —
 │                             #   switched inside App.jsx, NOT by the router
 ├── data/                     # Static content: navigation, colorThemes,
 │                             #   backgroundPatterns, persolContent, products
-├── hooks/                    # Shared hooks (useAnimatedPresence, useEscapeKey, useLeadForm)
-├── lang/                     # All fa/en text (fa.json, en.json)
-├── lib/                      # Shared helpers: lang (t, digits), option, validation
+│   └── business.md           # Business decisions; the AI assistant reads it (record new ones here)
+├── hooks/                    # Shared hooks (useAnimatedPresence, useEscapeKey, useLeadForm, usePreference: saved only when the user chooses)
+├── lang/                     # All fa/en text (fa.json, en.json) and blog articles (articles.*.json)
+├── lib/                      # Shared helpers: lang (t, digits), option (contacts, holidays), ui (buttons), validation
 ├── services/                 # Server-side logic used by app/api routes
 │   ├── ChatService.js        # AI call + Persian fallback answers
 │   ├── SeoService.js         # Metadata, structured data, sitemap, robots, manifest, llms.txt
@@ -75,6 +78,32 @@ src/
 7. **Plain JS only.** Never add TypeScript, tsconfig, or type syntax.
 8. **No code comments.** If absolutely essential, one line only.
 9. **One source of truth.** Reuse existing components. Nothing is repeated. Code, once written, is refactored severely, not mildly, and kept performant.
+
+## Shared pieces (use these, do not restyle)
+
+| Need | Use |
+|---|---|
+| Main buttons | `PRIMARY_BUTTON`, `SMALL_BUTTON`, `SUBMIT`, `COMPACT_BUTTON`, `SEND_BUTTON` in `lib/ui.js` |
+| Dark buttons | `SECONDARY_BUTTON`, `GHOST_BUTTON` in `lib/ui.js` |
+| Selected / idle toggle | `SELECTED` with `TAB_IDLE` or `CHOICE_IDLE` |
+| Dialog panel | `MODAL_PANEL` |
+| Proposal + contact pair | `CtaButtons`, `CtaBand` |
+| Tick-list line | `CheckItem` |
+| Card top line and hover | `CardLine`, `CARD_HOVER`; showcase grids use `CARD_SHEEN`, sequence/technical grids `CARD_SCAN` (both in `lib/ui.js`) |
+| Slide headline | `SlideHero` (its h1 decodes on hover via `DecodeTitle`) |
+| Live status dot | `StatusLed`, only next to live data (clock) |
+| Automatic polish | scroll progress line in `SlideCarousel`, ticker pause on hover/focus (`.edge-ticker`), AI thinking caret (`.ai-caret`) |
+| Tabs inside a slide | `IconTabs`, `TabPanels`, `Panels` |
+| Scrolling strip | `Ticker`, `FeatureTicker` |
+| Phone, email, LinkedIn | `CONTACT`, `LINKEDIN_URL` in `lib/option.js` |
+| Days without meetings | `isDayOff` (Thursday, Friday, fixed solar holidays) |
+| Note under a form | `PrivacyNote` |
+
+Corners are `rounded-lg`. Glows use `rgba(var(--theme-glow-rgb),…)`, never fixed white.
+
+## Blog
+
+An article is an entry in `BLOG_POSTS` (newest first), its title and summary under `content.posts`, its text in both `articles.*.json` (sections start with `#### `), and its drawings in `components/ArticleArt.jsx`.
 
 ## Commands
 

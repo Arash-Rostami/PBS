@@ -40,7 +40,7 @@ describe('catalogue buttons', () => {
 
   it('a section button opens the form with that product chosen instead of leaving the page', async () => {
     render(<App initialView="web-apps" />);
-    fireEvent.click(document.querySelector('.lucide-download').closest('button'));
+    fireEvent.click(document.querySelector('main button:not([disabled]) [data-icon="download"]').closest('button'));
     const select = await screen.findByRole('combobox');
     expect(select.value).toBe('winterra');
     expect([...select.options].filter((option) => !option.disabled).map((option) => option.value)).toEqual(['winterra']);
@@ -55,7 +55,7 @@ describe('lite view', () => {
     localStorage.clear();
     const { container, unmount } = render(<App initialView="home" />);
     expect(container.querySelector('video').getAttribute('preload')).toBe('none');
-    fireEvent.click(container.querySelector('header button[aria-label="نسخه سبک"]'));
+    fireEvent.click(container.querySelector('header button[aria-label="رندر سبک"]'));
     expect(container.querySelector('video')).toBeNull();
     unmount();
     expect(render(<App initialView="home" />).container.querySelector('video')).toBeNull();

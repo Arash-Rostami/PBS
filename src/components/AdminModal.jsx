@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { SUBMIT } from "../lib/ui";
-import { Database, KeyRound, RefreshCw, Search, LogIn, FileDown } from "lucide-react";
+import { MODAL_PANEL, SUBMIT } from "../lib/ui";
+import { IconArt } from "./IconArt";
 import { t, toLocalizedDigits } from "../lib/lang";
 import { filterRecords, present, toCsv, RANGES, STATES } from "../lib/adminRecords";
 import { ModalFrame } from "./ModalFrame";
@@ -141,15 +141,15 @@ const AdminModal = ({ isOpen, onClose, lang }) => {
     <ModalFrame
       isOpen={isOpen}
       onClose={handleClose}
-      panelClassName={`w-full ${tables ? "max-w-5xl h-[90vh] flex flex-col" : "max-w-md"} glass-panel p-6 rounded-lg border border-slate-600/40 shadow-[0_0_50px_rgba(255,255,255,0.25)] relative overflow-hidden text-xs`}
+      panelClassName={`w-full ${tables ? "max-w-5xl h-[90vh] flex flex-col" : "max-w-md"} text-xs ${MODAL_PANEL}`}
     >
-      <ModalHeader Icon={Database} title={t(lang, "admin.title")} subtitle={t(lang, "admin.subtitle")} onClose={handleClose} lang={lang} />
+      <ModalHeader icon="database" title={t(lang, "admin.title")} subtitle={t(lang, "admin.subtitle")} onClose={handleClose} lang={lang} />
 
       {!tables ? (
         <form noValidate onSubmit={handleLogin} className="space-y-4">
-          <IconInput Icon={KeyRound} label={t(lang, "admin.key_label")} error={error} type="password" data-autofocus autoComplete="current-password" dir="ltr" value={key} onChange={(e) => setKey(e.target.value)} />
+          <IconInput icon="key" label={t(lang, "admin.key_label")} error={error} type="password" data-autofocus autoComplete="current-password" dir="ltr" value={key} onChange={(e) => setKey(e.target.value)} />
           <button type="submit" disabled={!key || loading} className={SUBMIT}>
-            <LogIn className="w-4 h-4" />
+            <IconArt name="login" still />
             <span>{t(lang, "admin.enter")}</span>
           </button>
         </form>
@@ -162,15 +162,15 @@ const AdminModal = ({ isOpen, onClose, lang }) => {
                 </Chip>)}
             </div>
             <button type="button" onClick={exportCsv} disabled={!visible.length} aria-label={t(lang, "admin.export")} title={t(lang, "admin.export")} className={TOOL}>
-              <FileDown className="w-4 h-4" />
+              <IconArt name="download" still />
             </button>
             <button type="button" onClick={() => request()} disabled={loading} aria-label={t(lang, "admin.refresh")} title={t(lang, "admin.refresh")} className={TOOL}>
-              <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin" : ""}`} />
+              <IconArt name="refresh" still className={`${loading ? "animate-spin":""}`} />
             </button>
           </div>
           <div className="flex flex-wrap gap-2 shrink-0">
             <div className="flex-1 min-w-[14rem]">
-              <IconInput Icon={Search} ref={searchRef} hint="/" aria-label={t(lang, "admin.search")} value={filters.query} onChange={(e) => filter({ query: e.target.value })} placeholder={t(lang, "admin.search")} />
+              <IconInput icon="search" ref={searchRef} hint="/" aria-label={t(lang, "admin.search")} value={filters.query} onChange={(e) => filter({ query: e.target.value })} placeholder={t(lang, "admin.search")} />
             </div>
             <IconInput as="select" aria-label={t(lang, "admin.ranges.all")} value={filters.range} onChange={(e) => filter({ range: e.target.value })}>
               {RANGES.map((value) => <option key={value} value={value}>{t(lang, `admin.ranges.${value}`)}</option>)}

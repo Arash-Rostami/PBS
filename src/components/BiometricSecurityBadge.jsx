@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { t } from "../lib/lang";
-import { Fingerprint, ShieldCheck, Radio, CheckCircle2 } from "lucide-react";
+import { IconArt } from "./IconArt";
 import { useSecure } from "./ClientOnly";
 const BiometricSecurityBadge = ({ lang }) => {
   const secure = useSecure();
@@ -25,7 +25,7 @@ const BiometricSecurityBadge = ({ lang }) => {
     title={t(lang, "badge.rescan")}
     className="relative p-2 rounded-lg bg-slate-900/90 border border-slate-600 text-slate-200 hover:border-slate-400 hover:shadow-[0_0_15px_rgba(226,232,240,0.3)] transition cursor-pointer shrink-0"
   >
-            <Fingerprint className={`w-5 h-5 ${isScanning ? "animate-bounce text-white" : "text-slate-200"}`} />
+            <IconArt name="fingerprint" size="md" className={`${isScanning ? "animate-bounce text-white":""}`} />
             <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-slate-300 animate-ping" />
           </button>
 
@@ -35,13 +35,13 @@ const BiometricSecurityBadge = ({ lang }) => {
                 {t(lang, "badge.title")}
               </span>
               {secure && <span className="flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded-lg bg-slate-800 text-slate-300 border border-slate-700">
-                <ShieldCheck className="w-3 h-3 text-slate-300" />
+                <IconArt name="shield" size="xs" />
                 256-BIT SSL
               </span>}
             </div>
             
             <p className="text-[11px] text-slate-300 mt-0.5 font-medium flex items-center gap-1.5">
-              <CheckCircle2 className="w-3 h-3 text-slate-300 shrink-0" />
+              <IconArt name="check-circle" size="xs" still className="text-slate-300" />
               <span className="sm:truncate">{t(lang, secure ? "badge.verified" : "badge.session")}</span>
             </p>
           </div>
@@ -51,7 +51,7 @@ const BiometricSecurityBadge = ({ lang }) => {
         <div className="hidden sm:flex items-center gap-2 text-right dir-ltr font-mono text-[10px] text-slate-400 bg-slate-950/60 px-2.5 py-1 rounded-lg border border-slate-800 shrink-0">
           <div className="flex flex-col items-end">
             <span className="text-slate-300 font-bold flex items-center gap-1">
-              <Radio className="w-3 h-3 animate-pulse text-slate-300" />
+              <IconArt name="radio" size="xs" className="animate-pulse" />
               {t(lang, "badge.link")}
             </span>
             <span dir="ltr" className="text-slate-400 text-[9px]">{secure ? "HTTPS / TLS" : "HTTP"}</span>

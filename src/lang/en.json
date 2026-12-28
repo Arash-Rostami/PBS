@@ -11,18 +11,20 @@
     "porterra": "Trade and supply chain on one continuous path",
     "ai": "Chat with your business AI assistant",
     "tab_persol": "Persol",
-    "tab_ai": "Assistant"
+    "tab_ai": "Aiterra"
   },
   "a11y": {
     "skip": "Skip to main content",
     "main_nav": "Site sections",
+    "toggle_dock": "Toggle side dock",
+    "previous_view": "Previous section",
+    "next_view": "Next section",
     "previous_slide": "Previous slide",
     "next_slide": "Next slide",
     "slide": "Slide",
     "device_view": "View mode",
     "period": "Time period",
     "booked": "booked",
-    "quick_prompts": "Conversation",
     "copied": "Copied"
   },
   "app": {
@@ -38,6 +40,7 @@
     "boot_ui": "[OK] Verifying UI components...",
     "boot_ready": "[SYSTEM READY] Welcome.",
     "reload": "Reload Active Tab Content",
+    "reload_short": "Reload",
     "resync": "RE-SYNCING SIGNAL...",
     "signal_status": "ONLINE",
     "assistant_status": "AI ASSISTANT",
@@ -46,7 +49,7 @@
       "ai-solutions": "AI SOLUTIONS ENGINE",
       "bi-solutions": "BI ANALYTICS ENGINE",
       "web-apps": "ENTERPRISE WEB APPS",
-      "bpm-solutions": "BPM WORKFLOW ARCHITECTURE",
+      "bpm-solutions": "MANAGEMENT SYSTEMS",
       "projects": "PROJECT PORTFOLIO",
       "blog": "INSIGHTS & KNOWLEDGE",
       "contact": "COMMUNICATION CENTER"
@@ -55,6 +58,10 @@
     "description": "Next-generation AI product experience & futuristic business dashboard for Persol Business Solutions"
   },
   "assistant": {
+    "ask_web": "What web applications do you build?",
+    "label_web": "Web applications",
+    "ask_bpm": "What process management services do you offer?",
+    "label_bpm": "Process management",
     "greeting": "Welcome to Persol AI Assistant Portal! We are here to streamline your enterprise management with AI agents, data analytics, and custom web applications. How can we assist you today?",
     "now": "Just now",
     "no_reply": "No response received.",
@@ -68,12 +75,17 @@
     "label_bi": "BI Dashboards",
     "ask_contact": "Persol contact info & address",
     "label_contact": "Address & Phone",
+    "ctx_home": "Where should my organization start?",
+    "ctx_ai-solutions": "Which AI agent fits my business?",
+    "ctx_bi-solutions": "What data does a BI dashboard need?",
+    "ctx_web-apps": "How is a custom web app built?",
+    "ctx_bpm-solutions": "Where do our processes stand in digitization?",
+    "ctx_blog": "Which article is best to start with data?",
+    "ctx_contact": "How do I book a consultation meeting?",
     "thinking": "Thinking & analyzing query...",
     "placeholder": "Type your message for Persol AI Assistant...",
     "you": "You",
-    "online": "ONLINE",
-    "muted": "Muted",
-    "sound_on": "Sound on"
+    "online": "ONLINE"
   },
   "catalog": {
     "send_failed": "Could not send the catalog.",
@@ -120,7 +132,6 @@
   "shortcuts": {
     "title": "OS Keyboard Shortcuts",
     "subtitle": "Navigate panes, modules, and overlays without leaving the keyboard",
-    "close": "Close",
     "pane_heading": "Pane & Window Controls",
     "modules_heading": "Direct Module Jump (Keys 1–8)",
     "modules_hint": "Click or press key",
@@ -170,30 +181,43 @@
   },
   "webapps": {
     "chip": "PERSOL ENTERPRISE WEB APPS",
-    "title": "Modern, Secure & Scalable Enterprise Web Applications Built for Growth.",
+    "title": "Digitize the processes that are unique to your organization",
     "body": "We architect and build tailored web applications, customer portals, and internal enterprise platforms engineered for speed, high security, and seamless user experience.",
     "order": "Order Custom Web App",
-    "stack_chip": "TECHNOLOGY STACK & ARCHITECTURE",
-    "stack_title": "Modern & Enterprise-Compliant Tech Stack",
-    "stack_front": "Frontend & interface",
-    "stack_back": "Backend & database",
-    "stack_ops": "DevOps & security",
+    "productsTitle": "Some of our ready-to-ship products",
+    "products": [
+      { "id": "winterra", "name": "Winterra", "desc": "The employee portal; your organization's digital home.", "points": ["HR, announcements and chat", "Documents, letters, tasks and tickets", "Room, desk, parking and car booking"] },
+      { "id": "porterra", "name": "Porterra", "desc": "Procurement and foreign trade management, in import and export editions.", "points": ["Approval workflows and full stage tracking", "Management reports and Excel export", "Persian, English and French"] },
+      { "id": "porterra-lite", "name": "Porterra Lite", "desc": "Sales and export documents for small teams.", "points": ["Leads, customers and price quotes", "Proformas, bills of lading and packing lists", "Report builder and sales dashboard"] }
+    ],
+    "questionsTitle": "Does this sound familiar?",
+    "questions": ["Still managing data in Excel and scattered files?", "Are some key processes still not automated?","Need something lighter and more flexible than an ERP?"],
+    "benefitsTitle": "Why a custom web app",
+    "benefits": ["Covers your own processes, beyond off-the-shelf software", "Full control over development, updates and maintenance", "Modern technology with a dedicated UI/UX design", "Fast changes and new capabilities", "Scales easily as the business grows", "Strong security, tailored to you", "Your own reporting and system connections", "Lower long-term cost, more competitive, 24/7 support", "Simple but precise, with no unneeded extras"],
+    "stepsTitle": "From needs analysis to deployment",
+    "steps": [
+      { "title": "Analysis and initial design", "desc": "Pin down the organization's needs and design the overall framework." },
+      { "title": "Development", "desc": "Build the modules to current standards and technology." },
+      { "title": "Testing and tuning", "desc": "Test thoroughly, fix faults and improve performance." },
+      { "title": "Deployment and support", "desc": "Go live, then keep supporting and updating." }
+    ],
+    "edgeTitle": "Distinctive features we have built into our web apps",
+    "edge": ["Built-in AI assistant", "Smart document reading", "Connects to your own AI agent", "Single sign-on (SSO)", "Multi-layer module lock", "One-time password login (OTP)", "Smart multi-channel notifications", "In-app app deployment", "Automatic API connection", "Multi-tenancy", "Fully responsive modules", "Content management (CMS)", "Installable", "Fully customizable"],
+    "stack_title": "What we build with",
+    "stack": [
+      { "title": "Frontend & interface", "items": ["HTML", "CSS", "JavaScript", "React", "Next.js", "Livewire", "Alpine.js", "Tailwind CSS", "Vite", "PWA"] },
+      { "title": "Backend & database", "items": ["PHP", "Laravel", "Node.js", "Express.js", "Python", "FastAPI", "MySQL", "MongoDB", "SQLite", "Docker"] },
+      { "title": "AI & data", "items": ["Language models", "Persian & English OCR", "AI document search", "Chart.js", "Excel & PDF export"] },
+      { "title": "Security & control", "items": ["Role-based access", "Activity history", "Single sign-on (SSO)", "Secure REST API"] }
+    ],
     "types": {
       "portals": {
         "title": "Enterprise Portals & Executive Dashboards",
         "body": "Custom customer portals, vendor management systems, internal ERP extensions, and executive control panels."
       },
-      "microservices": {
-        "title": "Scalable Microservices Architecture",
-        "body": "High-throughput Node.js / Go backend microservices designed for zero downtime and heavy concurrent enterprise traffic."
-      },
       "security": {
-        "title": "Advanced Enterprise Security & RBAC",
-        "body": "Multi-factor authentication (MFA), role-based access control, encrypted payload pipelines, and complete audit logging."
-      },
-      "api": {
-        "title": "Enterprise APIs & Service Mesh",
-        "body": "RESTful & GraphQL API architecture with full OpenAPI/Swagger documentation to interconnect legacy software."
+        "title": "Security & Access Control",
+        "body": "Role-based access and detailed event logging, shaped to your organization's structure."
       }
     }
   },
@@ -222,36 +246,24 @@
     "submit": "Submit Proposal Request"
   },
   "prompt": {
-    "title": "Persol Smart AI Input",
-    "placeholder": "Ask AI assistant anything about Persol digital transformation...",
-    "send": "Send",
-    "suggestions": [
-      "How does a BI dashboard improve executive decisions?",
-      "How do AI Agents reduce enterprise operational costs?",
-      "What are the 4 implementation steps for AI deployment?",
-      "Request a proposal for Enterprise Web Apps"
-    ]
+    "send": "Send"
   },
   "content": {
     "metrics": {
       "users": {
         "label": "Active System Users",
-        "change": "+100%",
         "subtext": "Active users on digital portal"
       },
       "projects": {
         "label": "Completed Projects",
-        "change": "Ready for phase 2",
         "subtext": "Deployed enterprise projects"
       },
       "dashboards": {
         "label": "Active BI Dashboards",
-        "change": "+200%",
         "subtext": "Live executive BI dashboards"
       },
       "services": {
         "label": "Running AI Services",
-        "change": "Active",
         "subtext": "Operational AI cloud services"
       }
     },
@@ -269,16 +281,22 @@
         "name": "Admont"
       },
       "SNP": {
-        "name": "Sinap"
+        "name": "Sina Protein"
       },
       "ZRN": {
         "name": "Zarin"
       },
-      "GSH": {
-        "name": "Goosh"
+      "PSL": {
+        "name": "Persol"
       },
       "NKH": {
-        "name": "Nakhdeh"
+        "name": "Nakhla"
+      },
+      "GTI": {
+        "name": "Gooshtiran"
+      },
+      "LQM": {
+        "name": "Liqui Moly"
       }
     },
     "values": {
@@ -337,7 +355,7 @@
         ]
       },
       "bpm-solutions": {
-        "title": "Business Process Management (BPM)",
+        "title": "Management Systems (BPM & ERP)",
         "subtitle": "Enterprise process management built on architecture and agility.",
         "shortDesc": "Discovering and optimizing processes from daily operations, benchmarking them against best practices, and standardizing to build an agile organization.",
         "fullDesc": "By documenting and modeling activity flows and hand-offs between units, we create full transparency. Removing redundant work and designing a continuous improvement cycle prepares your organization for sustainable digital transformation.",
@@ -368,17 +386,9 @@
       }
     },
     "advantages": {
-      "1": {
-        "title": "Smart Savings",
-        "desc": "Cost reduction through rapid, precise process automation"
-      },
       "2": {
         "title": "24/7 Availability",
         "desc": "Always-on chatbot for immediate customer interaction"
-      },
-      "3": {
-        "title": "Maximum Productivity",
-        "desc": "Enterprise assistant for fast internal knowledge access"
       },
       "4": {
         "title": "Targeted Sales",
@@ -391,10 +401,6 @@
       "6": {
         "title": "Unlimited Scalability",
         "desc": "Seamless scaling as customer volume grows"
-      },
-      "7": {
-        "title": "Continuous Learning",
-        "desc": "System becomes smarter as new data flows in"
       },
       "8": {
         "title": "Full Localization",
@@ -422,7 +428,7 @@
       },
       "14": {
         "title": "Continuous Improvement",
-        "desc": "Ongoing enhancement and tuning of AI models"
+        "desc": "Answers get more accurate with new data and feedback"
       }
     },
     "steps": {
@@ -438,13 +444,13 @@
         ]
       },
       "2": {
-        "title": "Development & Training",
-        "desc": "Core AI engine build, UI craft, and model fine-tuning",
+        "title": "Development & Tuning",
+        "desc": "Core AI engine build, UI craft, and tuning to your data",
         "subItems": [
           "Develop core AI logic",
           "Craft responsive intuitive UI",
           "Integrate with existing CRM/ERP",
-          "Train & fine-tune custom model",
+          "Tune the assistant to your data",
           "Initial debugging and unit testing"
         ]
       },
@@ -456,14 +462,14 @@
           "Real-world usability test",
           "Evaluate response accuracy",
           "Collect pilot group feedback",
-          "Algorithm fine-tuning"
+          "Final tuning of answers"
         ]
       },
       "4": {
         "title": "Deployment & Maintenance",
         "desc": "Full deployment, continuous monitoring, and ongoing updates",
         "subItems": [
-          "Secure server deployment",
+          "Secure deployment and access control",
           "Live uptime monitoring",
           "Continuous model updates",
           "24/7 technical and security support"
@@ -473,115 +479,31 @@
     "posts": {
       "post-1": {
         "title": "From Metrics to Key Performance Indicators (KPI)",
-        "readTime": "1 min read",
+        "readTime": "3 min read",
         "category": "BI & Data Analytics",
-        "date": "Aug 10, 2026",
-        "summary": "Understanding the essential difference between simple data metrics and strategic KPIs for business growth.",
-        "content": "\n### From Metrics to Key Performance Indicators (KPI)\n\nIn data analytics, one common mistake is confusing simple metrics with true Key Performance Indicators (KPIs).\n\nA **Metric** is any quantifiable value measured over time (e.g. daily pageviews, raw ticket count).\nA **KPI** is a critical metric directly linked to a core strategic business objective.\n\nIn Persol Business BI solutions, we synthesize raw organizational data streams into actionable executive KPIs that directly guide leadership decisions.\n"
+        "date": "May 31, 2025",
+        "summary": "Understanding the essential difference between simple data metrics and strategic KPIs for business growth."
       },
       "post-2": {
         "title": "Introduction to Data & Databases",
-        "readTime": "1 min read",
+        "readTime": "5 min read",
         "category": "Knowledge Base & DB",
-        "date": "Aug 08, 2026",
-        "summary": "Exploring core data structures, relational vs NoSQL databases, and enterprise data hygiene.",
-        "content": "\n### Introduction to Data & Databases\n\nData is the lifeblood of modern enterprise. Unprocessed data is like crude oil—it requires structured refining to deliver actionable value.\n\nPersol Business architects scalable relational (SQL) and analytical (Data Warehouse) databases ensuring seamless query performance and BI readiness.\n"
+        "date": "May 31, 2025",
+        "summary": "Exploring core data structures, relational vs NoSQL databases, and enterprise data hygiene."
+      },
+      "post-4": {
+        "title": "From SaaS to AaaS: when the agent does the work",
+        "readTime": "4 min read",
+        "category": "AI & Agents",
+        "date": "December 28, 2026",
+        "summary": "What agent-driven software and MCP change for organizations, where the safe limits are, and where to start."
       },
       "post-3": {
         "title": "Overview of Data Analytics Roles & Skills Roadmap",
-        "readTime": "1 min read",
+        "readTime": "6 min read",
         "category": "Data Career & Roadmap",
-        "date": "Aug 05, 2026",
-        "summary": "Detailed guide to data positions including Data Analyst, Data Engineer, BI Developer, Data Scientist, and Power BI & SQL skillsets.",
-        "content": "\n### Overview of Data Analytics Roles & Skills Roadmap\n\nData analytics positions are pivotal in modern digital transformation.\n\nCommon Industry Roles:\n1. Data Analyst\n2. Data Engineer\n3. DW Expert\n4. BI Developer\n5. Database Designer\n6. Database Administrator\n7. Data Scientist\n8. Data Visualizer\n\nEssential tools: SQL, Power BI, Python, and dimensional modeling. Persol Business BAPractices initiative supports training and framework establishment.\n"
-      }
-    },
-    "projects": {
-      "proj-1": {
-        "title": "Saziba Enterprise BI & Digital Transformation",
-        "client": "Saziba Co.",
-        "category": "BI & Enterprise Systems",
-        "status": "Operational / Live",
-        "desc": "Deployment of live BI dashboards, data warehouse integration, and sales process modeling."
-      },
-      "proj-2": {
-        "title": "Sazeh Sazan Enterprise AI Agent",
-        "client": "Sazeh Sazan",
-        "category": "AI Solutions",
-        "status": "In Final Tuning",
-        "desc": "24/7 AI customer agent and construction inquiry automation."
-      },
-      "proj-3": {
-        "title": "Persore Process Management App",
-        "client": "Persore",
-        "category": "Organizational Web App",
-        "status": "Operational / Live",
-        "desc": "Enterprise web application featuring AI auto-fill and agile reporting."
-      },
-      "proj-4": {
-        "title": "Sinap Smart Data Portal",
-        "client": "Sinap",
-        "category": "BI & AI Integration",
-        "status": "Phase 2 Live",
-        "desc": "Database consolidation with real-time analytical alert triggers."
-      }
-    },
-    "bi": {
-      "finance": {
-        "title": "Financial & Profitability Analytics",
-        "desc": "Real-time cashflow analysis, consolidated financial statements, break-even metrics, and automated budget forecasting.",
-        "metrics": [
-          {
-            "label": "Reporting error reduction",
-            "value": "99.4%"
-          },
-          {
-            "label": "Statement close speed",
-            "value": "3.5x"
-          }
-        ]
-      },
-      "sales": {
-        "title": "Sales & Marketing Intelligence",
-        "desc": "Sales funnel tracking, conversion rate analytics, branch performance comparison, and Customer Lifetime Value (CLV).",
-        "metrics": [
-          {
-            "label": "Targeted sales growth",
-            "value": "28%"
-          },
-          {
-            "label": "Live branch monitoring",
-            "value": "24/7"
-          }
-        ]
-      },
-      "hr": {
-        "title": "HR & Workforce Analytics",
-        "desc": "Human capital KPIs, turnover rate prediction, shift productivity metrics, and objective data-driven appraisals.",
-        "metrics": [
-          {
-            "label": "Retention improvement",
-            "value": "34%"
-          },
-          {
-            "label": "Hiring time reduction",
-            "value": "45%"
-          }
-        ]
-      },
-      "supply": {
-        "title": "Supply Chain & Inventory BI",
-        "desc": "Inventory turnover analytics, reorder point automation, warehouse optimization, and supplier SLA tracking.",
-        "metrics": [
-          {
-            "label": "Inventory capital reduction",
-            "value": "42%"
-          },
-          {
-            "label": "Stock-count accuracy",
-            "value": "99.8%"
-          }
-        ]
+        "date": "May 17, 2025",
+        "summary": "Detailed guide to data positions including Data Analyst, Data Engineer, BI Developer, Data Scientist, and Power BI & SQL skillsets."
       }
     },
     "nav": {
@@ -598,10 +520,7 @@
         "label": "Organizational Web Apps"
       },
       "bpm-solutions": {
-        "label": "Business Process Mgmt"
-      },
-      "projects": {
-        "label": "Enterprise Projects"
+        "label": "Management Systems"
       },
       "blog": {
         "label": "Articles & Insights"
@@ -652,88 +571,6 @@
         "desc": "Precision telemetry sine waves & frequency baseline"
       }
     },
-    "roles": {
-      "data-analyst": {
-        "title": "Data Analyst",
-        "focus": "Trends & Operational Insights",
-        "desc": "Examines structured organizational datasets, detects seasonal patterns, and translates raw operational figures into clear executive recommendations.",
-        "deliverables": [
-          "Sales trend & customer behavior analysis",
-          "Budget vs. actual variance tracking",
-          "Recurring decision-ready management briefs"
-        ]
-      },
-      "bi-developer": {
-        "title": "BI Developer",
-        "focus": "Interactive Dashboards & DAX",
-        "desc": "Designs interactive Power BI semantic models, KPI scorecards, and row-level security layers for multi-level leadership teams.",
-        "deliverables": [
-          "Interactive Slice & Dice executive dashboards",
-          "Dimensional Star Schema modeling",
-          "Row-Level Security (RLS) governance"
-        ]
-      },
-      "data-engineer": {
-        "title": "Data Engineer",
-        "focus": "ETL Pipelines & Integration",
-        "desc": "Builds automated extraction, transformation, and loading pipelines unifying ERP, CRM, and cloud APIs into clean analytical repositories.",
-        "deliverables": [
-          "Cross-system ERP/CRM pipeline consolidation",
-          "Automated data quality & freshness checks",
-          "High-throughput ingestion optimization"
-        ]
-      },
-      "data-scientist": {
-        "title": "Data Scientist",
-        "focus": "Forecasting & Machine Learning",
-        "desc": "Applies statistical modeling, demand forecasting, and churn prediction algorithms to turn historical data into forward-looking intelligence.",
-        "deliverables": [
-          "Demand & revenue time-series forecasting",
-          "Anomaly & risk detection models",
-          "Predictive customer segmentation"
-        ]
-      },
-      "dw-expert": {
-        "title": "DW Expert",
-        "focus": "Enterprise Data Warehousing",
-        "desc": "Architects normalized staging zones, Slowly Changing Dimensions (SCD), and enterprise-wide analytical single sources of truth.",
-        "deliverables": [
-          "Separating analytical load from OLTP",
-          "Historical Slowly Changing Dimensions",
-          "Standardized enterprise fact & dim tables"
-        ]
-      },
-      "db-designer": {
-        "title": "Database Designer",
-        "focus": "Relational Schema & Integrity",
-        "desc": "Models entities, cardinalities, constraints, and indexing strategies so core enterprise web applications scale without bottlenecks.",
-        "deliverables": [
-          "Normalized entity-relationship blueprints",
-          "Referential integrity constraints",
-          "High-concurrency schema design"
-        ]
-      },
-      "db-admin": {
-        "title": "Database Admin",
-        "focus": "Security, Backup & Tuning",
-        "desc": "Maintains high availability, automated disaster recovery, access auditing, and sub-second query tuning across production databases.",
-        "deliverables": [
-          "Role-based access & encryption hardening",
-          "Automated backup & disaster recovery drills",
-          "Real-time index & lock profiling"
-        ]
-      },
-      "data-visualizer": {
-        "title": "Data Visualizer",
-        "focus": "Data Storytelling & Clarity",
-        "desc": "Transforms complex multidimensional tables into clean visual narratives aligned with cognitive ergonomics and executive scannability.",
-        "deliverables": [
-          "Metric-matched visual chart selection",
-          "High signal-to-noise executive layouts",
-          "Instant visual anomaly highlighting"
-        ]
-      }
-    },
     "pillars": {
       "01": {
         "title": "Business Analysis Foundation",
@@ -748,42 +585,6 @@
         "desc": "Static historical reporting evolves into live interactive BI dashboards and AI-powered forward-looking recommendations."
       }
     },
-    "processSteps": [
-      {
-        "title": "Process Discovery & Diagnostics",
-        "desc": "Analyzing organizational process matrices, detecting operational bottlenecks, and modeling AS-IS states."
-      },
-      {
-        "title": "Process Redesign & Optimization",
-        "desc": "Eliminating non-value-added activities, standardizing workflows with BPMN 2.0, and engineering TO-BE models."
-      },
-      {
-        "title": "BPMS Engine Deployment",
-        "desc": "Deploying workflows on the BPMS engine, building dynamic forms, setting up approval matrices, and decision rules."
-      },
-      {
-        "title": "Online Monitoring & SLA Continuous Improvement",
-        "desc": "Monitoring process cycle times, analyzing SLA deviation rates, and executing agile process refinements."
-      }
-    ],
-    "bpmBenefits": [
-      {
-        "title": "65% Reduction in Cycle Time",
-        "desc": "Automated routing eliminates manual handoffs and paper trails to accelerate completion."
-      },
-      {
-        "title": "Total Transparency & Accountability",
-        "desc": "Every request is tracked live in user tasklists with complete history and zero document loss."
-      },
-      {
-        "title": "Precision SLA & Bottleneck Analysis",
-        "desc": "Live telemetry pinpoints units or steps causing process delays before they impact delivery."
-      },
-      {
-        "title": "Agile Business Rules Flexibility",
-        "desc": "Modify approval routing and forms swiftly via low-code rule engines without breaking production."
-      }
-    ],
     "topics": {
       "ai": {
         "label": "AI Agents"
@@ -801,27 +602,21 @@
   },
   "home": {
     "pioneering_digital_transformation_enterprise": "Pioneering Digital Transformation & Enterprise AI",
-    "ai_solutions": "AI Solutions",
-    "web_applications": "Web Applications",
-    "bi_intelligence": "BI Intelligence",
-    "process_systems": "Process Systems",
+    "journeyTitle": "The path we take with organizations",
+    "journey": ["Standardization", "Automation", "Intelligentization"],
+    "journeySupport": ["Consultancy", "Technology"],
+    "request_project": "Request a new project",
+    "why_us":"Why Persol Business",
+    "details": "Details",
+    "cta_title": "Start your digital transformation with us",
+    "cta_body": "Tell us what you need and we will prepare a proposal that fits your organization.",
     "key_enterprise_metrics_telemetry": "Key Enterprise Metrics & Telemetry",
-    "live_uptime_monitor": "Live Uptime Monitor",
-    "core_values_approach": "CORE VALUES & APPROACH",
     "services_along_digital_transformation": "Services Along Digital Transformation with Valued Approaches",
     "making_change_meaningful_through": "Persol Business Solutions specializes in management consulting, system deployment, software solutions, AI, and Business Intelligence (BI). Our holistic multidisciplinary approach drives sustainable digital transformation for Iranian enterprises.",
-    "core_service_modules": "CORE SERVICE MODULES",
-    "web_solutions_bpm": "Web Solutions & BPM",
     "view_full_service_specs": "View Full Service Specs",
     "get_proposal": "Get Proposal",
-    "smart_service_modules": "SMART SERVICE MODULES",
-    "artificial_business_intelligence": "Artificial & Business Intelligence",
     "partner_organizations_clients": "PARTNER ORGANIZATIONS & CLIENTS",
     "proudly_partner_of_enterprise": "Proudly partner of enterprise leaders",
-    "knowledge_base_blog": "KNOWLEDGE BASE & BLOG",
-    "latest_insights_learning_articles": "Latest Insights & Learning Articles",
-    "view_all_articles": "View All Articles",
-    "read_full_article": "Read Full Article",
     "hero_title": "Empowering Enterprise with",
     "hero_highlight": "Digital Transformation",
     "hero_subtitle": "Your Trusted Partner in the Digital Transformation Journey",
@@ -829,24 +624,33 @@
   },
   "ai": {
     "persol_enterprise_ai_agents": "Persol Enterprise AI Agents",
-    "experience_smarter_decision_making": "Experience smarter decision-making, higher speed, and superior productivity with Persol AI Agents.",
+    "experience_smarter_decision_making": "Agents handle the repetitive work, you make the decisions",
     "our_ai_solutions_go": "Our AI solutions go beyond generic models. We design dedicated enterprise agents that automate workflows, ensure 24/7 engagement, and deliver predictive analytics.",
     "test_live_ai_agent": "Test Live AI Agent",
     "request_agent_deployment": "Request Agent Deployment",
-    "smart_agent_core_benefits": "SMART AGENT CORE BENEFITS",
     "primary_benefits_of_enterprise": "Primary Benefits of Enterprise AI Agents",
-    "14_key_ai_advantages": "14 KEY AI ADVANTAGES (PART 1)",
-    "14_strategic_advantages_of": "14 Strategic Advantages of Persol AI",
-    "all": "All",
+    "productsTitle": "Some of our ready AI products",
+    "products": [
+      { "id": "ai-assistant", "name": "Enterprise AI assistant", "desc": "An assistant that sits inside your systems and answers from your own knowledge.", "points": ["Answers from documents and data, with sources", "Web search, email, reads images and PDFs", "Voice input and choice of models", "Embeds in your systems with single sign-on"] },
+      { "id": "document-manager", "name": "AI document manager", "badge": "Pilot", "desc": "Your document library with smart reading, search and chat.", "points": ["Persian and English OCR", "Full-text and AI search", "Chat with documents, with citations", "Version history and role-based access"] }
+    ],
+    "questionsTitle": "How do sales and customer answers work for you today?",
+    "questions": ["How do you find sales leads?", "How do you collect market prices?", "How do you answer customer requests?", "Which tool do you use to contact leads?", "How do you find details in your company software?", "What share of your databases fills in automatically?"],
+    "typesTitle": "Solutions we build for you",
+    "types": [
+      { "id": "automation", "name": "AI office automation", "desc": "Optimize, speed up and streamline your workload and pipeline", "points": ["Find repetitive work and bottlenecks", "Build automated workflows with n8n and agent platforms", "Process letters, forms and requests automatically"] },
+      { "id": "agent", "name": "Enterprise agent", "desc": "A dedicated agent for your roles and processes", "points": ["Designed around each unit's duties", "Does the work in your systems, beyond answering", "Human approval for sensitive actions"] },
+      { "id": "chatbot", "name": "Sales chatbot", "desc": "A chatbot for online sales", "points": ["Presents products and answers buying questions", "Records leads and hands them to sales", "Follows up on customer requests"] }
+    ],
+    "advantagesTitle": "What you gain from Persol AI",
     "speed": "Speed",
-    "cost": "Cost",
+    "cost": "Sales & growth",
     "quality": "Quality",
-    "security": "Security",
-    "14_key_ai_advantages_2": "14 KEY AI ADVANTAGES (PART 2)",
-    "continued": "Continued...",
+    "security": "Security & support",
+    "techTitle": "Our AI technology",
+    "tech": ["n8n", "Cloud language models","AI document search", "Persian & English OCR", "Node.js", "Express.js", "MongoDB", "Python", "FastAPI", "Single sign-on (SSO)", "REST API"],
     "implementation_roadmap": "IMPLEMENTATION ROADMAP",
-    "4_step_ai_implementation": "4-Step AI Implementation Methodology",
-    "hero_title": "Experience smarter decision-making, higher speed, and superior productivity with Persol AI Agents."
+    "4_step_ai_implementation": "4-Step AI Implementation Methodology"
   },
   "bi": {
     "persol_enterprise_bi_engine": "PERSOL ENTERPRISE BI ENGINE",
@@ -854,9 +658,34 @@
     "request_bi_demo_proposal": "Request BI Demo & Proposal",
     "live_dashboard_preview": "LIVE DASHBOARD PREVIEW",
     "live_analytics_enterprise_trends": "Live Analytics & Enterprise Trends",
-    "bi_domain_modules": "BI DOMAIN MODULES",
-    "tailored_bi_solutions_across": "Tailored BI Solutions Across Enterprise Departments",
-    "bi_domain_modules_cont": "BI DOMAIN MODULES (CONT.)",
+    "dashboardsTitle": "Persol Business Solutions dashboards",
+    "dashboards": [
+      { "id": "sales", "label": "Sales dashboards", "lead": "With sales dashboards you can", "tagline": "In just a few clicks", "closing": "", "reports": ["See sales volume and value by year, season, month and day", "Compare sales across periods, months and any date range", "Compare sales volume with the budget", "Rank top managers, experts, customers, product groups and products", "See sales volume and value by sales unit and invoice", "Report sales returns", "See each customer's share of your product basket", "See sales volume and value by product and category", "See sales volume and value by customer"] },
+      { "id": "finance", "label": "Finance dashboards", "lead": "With finance dashboards you can", "tagline": "At a single glance", "closing": "", "reports": ["Manage and control your cash budget", "Track the latest treasury and liquidity position", "Stay informed about company payments", "Know where your expenses stand", "See how costs spread across cost factors and centers", "Watch guarantee documents and their due dates", "Know what business partners owe and are owed", "Track each unit's budget progress", "Follow key ratios such as operating turnover, collection period and profit margin", "See the cost of goods"] },
+      { "id": "supply", "label": "Procurement and warehouse", "lead": "With procurement, warehouse and support dashboards you can", "tagline": "Within a few seconds", "closing": "Keep watch over your purchasing and supply chain.", "reports": ["Monitor and control your purchasing budget", "Follow purchases from order to delivery", "Know your latest stock levels", "Retrieve stock levels on any date", "See the items held in each storage center and warehouse", "Draw analytical and comparative reports from warehouse documents", "See the capital held in your warehouses", "Spot dead stock easily"] },
+      { "id": "projects", "label": "Project management", "lead": "With project management dashboards you can", "tagline": "In one look", "closing": "Keep watch over the progress of your projects.", "reports": ["Control the progress of your project portfolio", "Track EV, PV, AC, CPI and SPI and their trends", "Monitor project risks and their trends over the project's life", "Control project human resources", "Watch resources, equipment and materials used", "Follow the team's latest activities and tasks", "Manage project cash flow", "Control project Gantt charts", "Monitor the events happening in your projects", "Monitor project performance"] },
+      { "id": "control", "label": "Control dashboards", "lead": "With control dashboards you can", "tagline": "With one scroll", "closing": "Keep your operations under control.", "reports": ["Audit data and find missing or wrong records", "Spot wrongly entered data more easily", "Make sure correct data has been recorded", "Find data that was never recorded", "Check data shared between units", "Spot process bottlenecks easily", "Record and enter information faster and better", "Reconcile across departments in less time"] }
+    ],
+    "productsTitle": "Our ready BI product",
+    "products": [
+      { "id": "dataterra", "name": "Dataterra", "desc": "Your organization's data-driven decision centre; your data at a glance.", "points": ["Sales, management and trade dashboards", "Connects to your current software", "Mobile view and access levels", "Your own colours and logo"] }
+    ],
+    "why": [
+      { "title": "One reporting reference", "desc": "A central reporting platform for every level of the organization" },
+      { "title": "Time saved", "desc": "Important and recurring reports, ready quickly" },
+      { "title": "Data audit", "desc": "Easily spot wrong or missing data in your software" },
+      { "title": "Better accuracy", "desc": "Fewer redundant reports and errors, better report quality" }
+    ],
+    "questionsTitle": "Is this how data and reporting work for you?",
+    "questions": ["Are management and analytical reports slow and hard to get?", "No integration between your files and data?", "Is data not recorded completely, tidily and with quality?", "Does inconsistent data entry lower quality and cause errors?"],
+    "whyTitle": "Business intelligence beyond data analysis",
+    "featuresTitle": "Practical features",
+    "features": ["Professional, efficient data model fitted to your priorities", "Data management and cleansing for accurate reports", "Standard dashboards that work on mobile", "Indicators reviewed with process stakeholders", "Access down to folder, file, page and data, with automatic refresh", "Training, support and guides for users and admins", "Printed reports and staff usage reports", "Proven experience across industries and projects"],
+    "beyondTitle": "Beyond dashboards, we work alongside you",
+    "beyond": ["Dataset and database design", "Data correction and classification", "Defining metrics and KPIs", "Creating or improving processes"],
+    "roadmapTitle": "How business intelligence is rolled out",
+    "roadmap": ["Needs analysis", "Identify data and indicators", "Data cleansing", "Data model design", "ETL", "Dashboard design", "Data validation", "Publish, share and refresh", "Training and support"],
+    "toolsTitle": "Tools and sources we work with",
     "data_integration_warehouse_architecture": "Data Integration & Warehouse Architecture",
     "seamless_etl_pipeline_connecting": "Seamless ETL pipeline connecting SQL, Oracle, SAP, Excel & API sources.",
     "data_architecture_consultation": "Data Architecture Consultation",
@@ -867,50 +696,41 @@
     "source_outputs": "Output to global platforms"
   },
   "bpm": {
-    "persol_business_process_management": "PERSOL BUSINESS PROCESS MANAGEMENT",
-    "streamline_automate_optimize_your": "Streamline, Automate & Optimize Your Enterprise Workflows End-to-End.",
-    "our_bpm_bpms_solutions": "Our BPM & BPMS solutions model, automate, and continuously optimize cross-departmental business workflows, eliminating operational friction and paper-based delays.",
-    "request_bpm_deployment": "Request BPM Deployment",
-    "bpm_deployment_lifecycle": "BPM DEPLOYMENT LIFECYCLE",
-    "4_steps_to_complete": "4 Steps to Complete Organizational Process Transformation"
+    "persol_business_process_management": "PROCESS AND MANAGEMENT SYSTEMS",
+    "streamline_automate_optimize_your": "Every organizational improvement starts with process management",
+    "our_bpm_bpms_solutions": "We design and roll out management systems; with our consulting, put your processes and key performance indicators in order.",
+    "request_bpm_deployment": "Request process consulting",
+    "benefitsTitle": "What process management gives you",
+    "benefitsIntro": "Every optimization, efficiency and improvement in an organization grows out of process management.",
+    "featuresIntro": "Efficiency, effectiveness, innovation, simplicity and stakeholder collaboration define our process management system.",
+    "benefits": ["Higher efficiency, lower cost", "More transparency and closer control", "Better quality and customer satisfaction", "Agility and readiness for change"],
+    "whyTitle": "Why processes matter in enterprise architecture",
+    "layers": [
+      { "title": "Strategy layer", "items": ["Vision", "Mission", "Values", "Business model", "Organization structure"] },
+      { "title": "Data layer", "items": ["Data governance", "Data warehouse", "Data model", "Data and information flow"] },
+      { "title": "Process and application layer", "items": ["Business processes", "Enterprise applications", "Web services"] },
+      { "title": "Infrastructure layer", "items": ["Network and database infrastructure", "Network map", "Firewall", "Active Directory", "Virtual servers", "Monitoring systems", "Internet and intranet"] }
+    ],
+    "why": ["Bridge between strategy and execution", "Direct touchpoint with the customer", "A framework for using data", "Gives applications their identity", "Guides IT infrastructure design", "Guides performance measurement (KPIs and OKRs)", "Reveals bottlenecks and risks", "Flexibility to change", "Room for continuous improvement", "A shared language among stakeholders"],
+    "roadmapTitle": "How process management is implemented",
+    "roadmap": ["Learn the structure and mission", "Identify processes", "Build the process map", "Modelling", "RACI matrix", "Documentation", "Unify procedures", "Define KPIs", "Monitor and improve"],
+    "featuresTitle": "How we work on your processes",
+    "features": ["All stakeholders take part in writing procedures", "A process map fitted to your enterprise architecture", "Detailed yet plainly written", "Cross-unit and team needs considered", "An indicator chain from strategy to activities", "End-to-end modelling for monitoring and change", "Re-engineering that removes needless steps", "Process levels from groups to activities, based on standards"]
   },
   "blog": {
     "persol_business_knowledge_insights": "Persol Business Knowledge & Insights Hub",
     "from_core_data_architecture": "From Core Data Architecture & SQL to Strategic KPI Design and BI",
     "curated_articles_career_matrices": "Curated articles, career matrices, and practical methodologies from Persol BAPractices—empowering analysts, engineers, and leadership teams.",
     "search_insights_e_g": "Search insights (e.g. KPI, Databases, SQL)...",
-    "no_matches_clear_search": "No matches · Clear search",
-    "featured_insight": "Featured Insight",
-    "read": "Read",
-    "core_guides": "Core Guides",
-    "data_roles": "Data Roles",
-    "practices": "Practices",
-    "knowledge_library": "KNOWLEDGE LIBRARY",
-    "applied_articles_practical_guides": "Applied Articles & Practical Guides",
     "no_matching_insights_found": "No matching insights found",
     "clear_the_active_search": "Clear the active search term or category filter to view all available articles.",
     "reset_filters": "Reset Filters",
     "read_article": "Read Article",
-    "bapractices_data_career_matrix": "BAPRACTICES DATA CAREER MATRIX",
-    "8_core_roles_in": "8 Core Roles in Enterprise Data & BI Teams",
-    "open_roles_article": "Open Roles Article",
-    "bapractices_maturity_pathway": "BAPRACTICES MATURITY PATHWAY",
-    "from_business_analysis_to": "From Business Analysis to Business Analytics",
-    "ready_to_upskill_your": "Ready to Upskill Your Enterprise Data Team?",
-    "request_tailored_power_bi": "Request tailored Power BI workshops, KPI frameworks, or data architecture advisory.",
     "request_advisory": "Request Advisory",
-    "close_article": "Close article",
-    "previous": "Previous",
     "next": "Next",
     "back_to_hub": "Back to Hub",
     "hero_title": "Actionable Insights for",
-    "hero_highlight": "Intelligent Decisions",
-    "categories": {
-      "all": "All",
-      "post-1": "BI & KPI",
-      "post-2": "Databases",
-      "post-3": "Career Roadmap"
-    }
+    "hero_highlight": "Intelligent Decisions"
   },
   "contact": {
     "contact_persol_business": "Contact Persol Business",
@@ -935,8 +755,6 @@
     "format": "Format:",
     "office": "Office",
     "your_full_name": "Your full name *",
-    "contact_details": "Contact Details",
-    "direct_channels": "Direct Channels",
     "main_office_address": "Main Office Address",
     "tehran_elahiyeh_bidar_st": "Tehran, Elahiyeh, Bidar St, No. 5",
     "phone_line": "Phone Line",
@@ -960,21 +778,14 @@
     "confirm_call": "Confirm Discovery Call",
     "time_joiner": "·"
   },
-  "projects": {
-    "persol_business_portfolio": "Persol Business Portfolio",
-    "active_completed_enterprise_projects": "Active & Completed Enterprise Projects",
-    "explore_our_track_record": "Explore our track record of successfully deployed enterprise AI models, BI dashboards, and web applications.",
-    "request_new_project_deployment": "Request New Project Deployment",
-    "filter_by_tech_stack": "Filter by Tech Stack:",
-    "all_projects": "All Projects",
-    "client": "Client:",
-    "deployment_phase_progress": "Deployment Phase Progress"
-  },
+  "tabs": { "clients": "Our clients", "journey": "How we work together", "types": "Portals and security", "stack": "Technologies", "offers": "Types of solution", "advantages": "Advantages", "steps": "Implementation steps", "service": "Service features", "roadmap": "Rollout roadmap", "features": "Features, data and tools" },
   "header": {
-    "persol_business": "PERSOL BUSINESS",
+    "persol_business":"PERSOL BUSINESS",
     "mobile_screen_app_frame": "Mobile Screen App Frame View",
     "expanded_dashboard_view": "Expanded Dashboard View",
     "switch_language": "Switch Language",
+    "legacy_site": "Legacy",
+    "text_size": "Text size",
     "light": "Light",
     "dark": "Dark",
     "select_site_color_theme": "Select Site Color Theme",
@@ -990,16 +801,18 @@
     "link_copied": "Link copied"
   },
   "charts": {
-    "live_bi_data_analytics": "Live BI Data Analytics Dashboard",
+    "live_bi_data_analytics": "Sample BI dashboard",
+    "sample": "SAMPLE DATA",
+    "achievement": "Budget achieved",
     "interactive_kpi_data_visualization": "Interactive KPI data visualization, agile processing & Slice & Dice filters",
     "today": "Today",
     "7d": "7D",
     "30d": "30D",
     "1y": "1Y",
-    "enterprise_bi_queries": "Enterprise BI Queries",
-    "ai_agent_inferences": "AI Agent Inferences",
-    "bi_query": "BI Query",
-    "ai_inference": "AI Inference",
+    "enterprise_bi_queries": "Sales",
+    "ai_agent_inferences": "Budget",
+    "bi_query": "Sales",
+    "ai_inference": "Budget",
     "area": "Area Chart",
     "bar": "Bar Chart",
     "periods": {
@@ -1034,7 +847,6 @@
     "download_catalog": "Download Catalog",
     "contact_center": "Contact Center",
     "tehran_elahiyeh_bidar_st": "Tehran, Elahiyeh, Bidar St, No. 5",
-    "terminal_telemetry": "Terminal Telemetry",
     "keyboard_shortcuts": "Keyboard Shortcuts (?)",
     "keyboard_shortcuts_2": "Keyboard Shortcuts",
     "persol_group": "Persol Group",
@@ -1084,7 +896,7 @@
     "session": "Session:"
   },
   "fallback": {
-    "ai": "Persol Business AI solutions include enterprise AI agents, process automation, natural language processing (NLP), and predictive analytics. With 24/7 agents we reduce costs and raise productivity for your organization.",
+    "ai": "Persol Business AI solutions include enterprise AI agents, process automation, natural language processing (NLP), and predictive analytics. With 24/7 agents we help reduce costs and raise productivity for your organization.",
     "bi": "Persol Business BI services include interactive dashboard design and development, Slice & Dice, data storytelling, and KPI analysis, so strategic decisions rest on accurate live data.",
     "contact": "Persol Business contact information:\n📍 Address: No. 5, Bidar St, Elahiyeh, Tehran\n📞 Phone: 02179885 (ext. 106)\n✉️ Email: info@persolbs.com",
     "webapps": "For enterprise web applications we start with deep analysis of data flow and user needs, then design agile systems with a smooth user experience and AI-assisted data entry.",
@@ -1096,6 +908,12 @@
     "soon": "coming soon",
     "demo": "Demo:",
     "catalog": "Catalog:",
+    "porterra-lite": {
+      "name": "Porterra Lite"
+    },
+    "ai-assistant": {
+      "name": "AI assistant"
+    },
     "winterra": {
       "name": "Winterra"
     },
@@ -1105,6 +923,169 @@
     "dataterra": {
       "name": "Dataterra"
     }
+  },
+  "privacy": {
+    "note": "Your details are used only to follow up this request.",
+    "chat": "Your message is sent to a cloud AI service to be answered, and is stored. Do not include confidential details."
+  },
+  "visit": {
+    "book": "Book a meeting",
+    "message": "Send a message",
+    "catalog": "Download catalog",
+    "map": "Open in maps",
+    "linkedin": "LinkedIn",
+    "sitemap": "Site map",
+    "steps": [
+      { "label": "Send a request" },
+      { "label": "We call to arrange" },
+      { "label": "30-minute meeting" }
+    ]
+  },
+  "article": {
+    "intro": "Introduction",
+    "sample": "Sample data",
+    "analyst": "Business analyst",
+    "spans": "BI developer: from extraction to the end · Data scientist: the whole chain",
+    "ladder": [
+      { "label": "Measure" },
+      { "label": "Performance indicator" },
+      { "label": "Key indicator (KPI)" }
+    ],
+    "shift": [
+      { "label": "System", "note": "You do the work" },
+      { "label": "Agent", "note": "Moves it forward" },
+      { "label": "Result", "note": "You approve" }
+    ],
+    "door": [
+      { "label": "User" },
+      { "label": "Agent" },
+      { "label": "MCP door" },
+      { "label": "System" }
+    ],
+    "start": [
+      { "label": "One clear job" },
+      { "label": "Data and access" },
+      { "label": "Read, then write" }
+    ],
+    "kinds": [
+      { "label": "Flat file" },
+      { "label": "Nonrelational" },
+      { "label": "Relational" }
+    ],
+    "flow": [
+      { "label": "Data sources", "note": "Database designer and admin" },
+      { "label": "Extract and transform", "note": "Data engineer" },
+      { "label": "Load", "note": "Data warehouse expert" },
+      { "label": "Analyze", "note": "Data analyst" },
+      { "label": "Visualize", "note": "Data visualizer" }
+    ],
+    "previous": "Previous section",
+    "next": "Next section",
+    "contents": "Contents",
+    "progress": "Reading progress"
+  },
+  "about": {
+    "title": "From experience to expertise",
+    "log": [
+      { "title": "Rooted in trading", "body": "Years of operational experience inside a large trading company." },
+      { "title": "Real challenges", "body": "In processes, data, enterprise software and management systems." },
+      { "title": "Artificial intelligence", "body": "Applying AI-based solutions and reaching a high level of system maturity." },
+      { "title": "Partner and advisor", "body": "Today we serve our own organization and also advise others." }
+    ],
+    "why": [
+      "A belief in sharing knowledge and empowering organizations to grow sustainably",
+      "Creating real value in other businesses, not merely selling services",
+      "A precise grasp of real organizational needs, beyond theory",
+      "Running management systems to international standards",
+      "Command of data management and analysis, operational and strategic",
+      "Deep experience in system maturity and process optimization",
+      "Successful delivery of enterprise software (ERP, CRM, BI and other platforms)"
+    ],
+    "visionTitle": "Our vision",
+    "vision": "To become one of the leading providers of digital and organizational solutions, guiding organizations through digital transformation and innovation. With creativity, technical knowledge and global trends, we enable lasting productivity and progress.",
+    "missionTitle": "Our mission",
+    "mission": "To create lasting value for our clients and support their growth and digital transformation, using technological and organizational solutions that raise productivity, improve processes and deliver durable success.",
+    "valuesTitle": "Our values",
+    "valuesBody": "On these principles we build an inspiring, cohesive environment where everyone moves toward growth, innovation and shared goals.",
+    "values": ["Customer focus", "Human cohesion", "Agility and creativity", "Transparency and honesty", "Collaboration and integration"],
+    "teamTitle": "Key members",
+    "team": [
+      { "name": "Ata Rezazad", "role": "Project Executive Manager" },
+      { "name": "Saeed Mohammadzadeh", "role": "Network and Infrastructure Engineer" },
+      { "name": "Arash Rostami", "role": "Software Engineer and Technical Lead" },
+      { "name": "Siamak Salman", "role": "AI Engineer and Team Lead" },
+      { "name": "Farzaneh Kazemi", "role": "Process and Data Specialist" },
+      { "name": "Mohammad Khanmirzaei", "role": "Data Analyst and Engineer" },
+      { "name": "Farzam Ashkani", "role": "Data Warehouse and BI Specialist" },
+      { "name": "Atiyeh Masheli", "role": "Software Support Expert" },
+      { "name": "Niloofar Ghasemi", "role": "Sales Support Expert" }
+    ]
+  },
+  "systems": {
+    "chip": "Management systems map",
+    "title": "Process management is the parent system",
+    "intro": "Process management is the foundation the other management systems are built on. Select a system for details.",
+    "nodes": [
+      {
+        "id": "bpm",
+        "short": "BPM",
+        "name": "Process management",
+        "desc": "Optimize your organization's processes and key performance indicators.",
+        "items": ["Process management framework design", "Documentation of processes and procedures", "Document and records management", "Process risk management", "Process modelling and mapping", "Organizational process audits"]
+      },
+      {
+        "id": "erp",
+        "short": "ERP",
+        "name": "ERP deployment",
+        "desc": "ERP is not merely software; it is the beating heart of operations. It succeeds when real processes, user needs and current complexities are understood. We offer a localized, step-by-step path to select, design and deploy it.",
+        "items": ["Process-oriented As-Is analysis", "Finding system, information and task gaps", "Defining the To-Be architecture on ERP", "Detailed requirements, BRS / SRS", "Selecting and configuring Odoo modules", "Pilot run and user training", "Phased rollout with minimal disruption", "Support and continuous improvement"]
+      },
+      {
+        "id": "pm",
+        "short": "PMO",
+        "name": "Project management",
+        "desc": "A package to establish and strengthen project management and make key projects more effective, drawing on the team's practical experience in major industries, especially energy, oil and gas.",
+        "items": ["Project management framework rollout", "Refinery overhaul project management", "Management contracting (MC) consulting", "Outsourcing management consulting", "Project management office (PMO) setup", "Project management maturity assessment", "Project planning, control and training"]
+      },
+      {
+        "id": "qms",
+        "short": "QMS",
+        "name": "Quality management",
+        "desc": "A quality management system based on international standards such as ISO 9001.",
+        "items": []
+      },
+      {
+        "id": "rm",
+        "short": "RM",
+        "name": "Risk management",
+        "desc": "A risk management system to identify, assess and control key risks.",
+        "items": []
+      }
+    ]
+  },
+  "integration": {
+    "chip": "Web service and API development",
+    "title": "Connect your systems",
+    "body": "Running several applications without integration leads to manual entry, errors, data out of sync and rework. With deep knowledge of common enterprise software, we build standard, secure and documented web services and APIs.",
+    "sourcesLabel": "Enterprise software",
+    "sources": ["SAP", "Sepidar", "Rahkaran"],
+    "targetsLabel": "What it enables",
+    "targets": ["Automation", "Business intelligence", "Real-time reporting"],
+    "goals": ["Security and control concerns fully covered", "Extensible, documented, future-ready structure", "Designed around real user and unit needs", "High performance in data exchange", "Single sign-on between systems", "Bulk import and export with Excel"]
+  },
+  "apps": {
+    "title": "Shared strengths of our systems",
+    "features": [
+      { "name": "Advanced modelling and tables", "desc": "Structured, efficient design for managing data." },
+      { "name": "Extensibility", "desc": "Grow and add new modules without limits." },
+      { "name": "Friendly forms", "desc": "Smooth user experience with standard design." },
+      { "name": "Advanced filtering", "desc": "From layered and saved filters to global filtering." },
+      { "name": "Data grouping", "desc": "Categorize and manage records in several ways." },
+      { "name": "Files and documents", "desc": "Attach several files to each record." },
+      { "name": "Attachment checklist", "desc": "Full control over uploaded documents." },
+      { "name": "Project history", "desc": "Trace work stages and related attachments." },
+      { "name": "Document naming", "desc": "Standardized document management and quick access." }
+    ]
   },
   "validation": {
     "too_many": "Too many requests. Please try again in a minute.",

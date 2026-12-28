@@ -1,28 +1,29 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { t } from '../lib/lang';
 import { DatabaseService } from './DatabaseService';
+import { PERSOL_METRICS } from '../data/persolContent';
+import faArticles from '../lang/articles.fa.json';
 
-const PERSOL_SYSTEM_INSTRUCTION = `
-You are the official Persol AI Assistant (دستیار هوشمند پرسال بیزینس) for Persol Business Solutions (https://persolbs.com/).
-Persol Business specializes in Digital Transformation, AI Solutions, Business Intelligence (BI) Dashboards, Enterprise Web Applications, and Business Process Management (BPM).
+const plain = (value) => {
+  if (typeof value !== 'object') return String(value);
+  const parts = Object.values(value);
+  return parts.map(plain).join(parts.some((part) => typeof part === 'object') ? '\n' : ' | ');
+};
 
-Company Details:
-- Name: Persol Business Solutions (پرسال بیزینس)
-- Address: Tehran, Elahiyeh, Bidar St, No. 5 (تهران، الهیه، خیابان بیدار، پلاک ۵)
-- Phone: 02179885 (Ext 106)
-- Email: info@persolbs.com
-- Key Services:
-  1. AI Solutions (راهکارهای هوش مصنوعی): AI Agents, NLP, Predictive Analysis, 24/7 Smart Chatbots, 4-step implementation (Plan, Develop/Train, Test, Deploy).
-  2. Business Intelligence (هوش تجاری): Interactive Power BI / custom dashboards, data storytelling, slice & dice filters, KPI metrics.
-  3. Enterprise Web Apps (وب‌اپلیکیشن‌های سازمانی): Process-driven web applications, rapid reporting, smart AI auto-fill.
-  4. Business Process Management (مدیریت فرآیندهای کسب و کار - BPM): Process identification, optimization, agile architecture.
-- Key Clients: Saziba, Sazeh Sazan, Persore, Admont, Sinap, Zarin, Goosh, Nakhdeh.
+const COMPUTED = {
+  'content.metrics': () => PERSOL_METRICS.map(({ id, value }) => `${t('fa', `content.metrics.${id}.label`)}: ${value}+`).join('\n'),
+  articles: () => Object.entries(faArticles).map(([id, text]) => `#### ${t('fa', `content.posts.${id}.title`)}\n${text}`).join('\n\n'),
+};
 
-Always respond politely, professionally, and accurately in Persian (or English if prompted in English).
-When asked about services, process, or contact info, reference the official details above.
-Keep responses clear, structured, and helpful.
-`;
+const siteText = (key) => COMPUTED[key]?.() ?? plain(t('fa', key));
 
-async function askModel(message) {
+const systemInstruction = () =>
+  readFileSync(join(process.cwd(), 'src/data/business.md'), 'utf8')
+    .split(/^## Internal/m)[0]
+    .replace(/\[([^\]]+)\]\(site:([\w.-]+)\)/g, (_, label, key) => `### ${label}\n${siteText(key)}`);
+
+async function askModel(message, history) {
   const { GEMINI_BASE_URL, GEMINI_API_KEY, GEMINI_MODEL } = process.env;
   const res = await fetch(`${GEMINI_BASE_URL.replace(/\/+$/, '')}/chat/completions`, {
     method: 'POST',
@@ -30,11 +31,12 @@ async function askModel(message) {
     body: JSON.stringify({
       model: GEMINI_MODEL,
       messages: [
-        { role: 'system', content: PERSOL_SYSTEM_INSTRUCTION },
+        { role: 'system', content: systemInstruction() },
+        ...history,
         { role: 'user', content: message }
       ]
     }),
-    signal: AbortSignal.timeout(20000)
+    signal: AbortSignal.timeout(35000)
   });
   if (!res.ok) throw new Error(`AI endpoint returned ${res.status}`);
   const data = await res.json();
@@ -62,12 +64,12 @@ function getFallbackReply(message) {
   return t('fa', 'fallback.welcome');
 }
 
-async function answer(message) {
+async function answer(message, history) {
   const { GEMINI_BASE_URL, GEMINI_API_KEY, GEMINI_MODEL } = process.env;
 
   if (GEMINI_BASE_URL && GEMINI_API_KEY && GEMINI_MODEL) {
     try {
-      return { reply: (await askModel(message)) || t('fa', 'assistant.no_reply'), source: 'ai' };
+      return { reply: (await askModel(message, history)) || t('fa', 'assistant.no_reply'), source: 'ai' };
     } catch (err) {
       console.error('AI API error, falling back to local assistant engine:', err.message);
     }
@@ -77,8 +79,8 @@ async function answer(message) {
 }
 
 export const ChatService = {
-  async generateReply(message) {
-    const result = await answer(message);
+  async generateReply(message, history = []) {
+    const result = await answer(message, history);
     try {
       DatabaseService.saveChat({ message, ...result });
     } catch (err) {

@@ -1,18 +1,17 @@
 import { useState, useRef, useEffect } from "react";
-import { t } from "../lib/lang";
-import { MAX_MESSAGE_CHARS } from "../lib/option";
-import {
-  Bot,
-  Send,
-  Sparkles,
-  RefreshCw,
-  Volume2,
-  VolumeX,
-  CheckCircle2
-} from "lucide-react";
+import { pickLang, t, toLocalizedDigits } from "../lib/lang";
+import { HISTORY_TURNS, MAX_MESSAGE_CHARS } from "../lib/option";
+import { Ticker } from "./FeatureTicker";
+import { PrivacyNote } from "./PrivacyNote";
+import { ReplyText } from "./ReplyText";
+import { IconArt } from "./IconArt";
 import { ModalFrame } from "./ModalFrame";
 import { FieldError } from "./FieldError";
 import { CloseButton } from "./ModalHeader";
+import { SEND_BUTTON } from "../lib/ui";
+
+const TOPICS = ["web", "ai", "bi", "bpm", "contact"];
+const CHIP = "px-3 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 hover:border-slate-600 whitespace-nowrap cursor-pointer transition";
 
 const timeNow = (lang) => new Date().toLocaleTimeString(t(lang, "clock.locale"), { hour: "2-digit", minute: "2-digit" });
 
@@ -21,8 +20,12 @@ const AiAssistantModal = ({
   onClose,
   lang,
   prompt,
-  onPromptSent
+  onPromptSent,
+  onNavigate,
+  onOpenProposalModal,
+  currentTab
 }) => {
+  const go = (view) => { onClose(); onNavigate(view); };
   const [messages, setMessages] = useState(() => [{
     id: "msg-1",
     sender: "assistant",
@@ -32,14 +35,15 @@ const AiAssistantModal = ({
   }]);
   const [inputVal, setInputVal] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [isMuted, setIsMuted] = useState(false);
   const chatEndRef = useRef(null);
   useEffect(() => {
-    chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    const end = chatEndRef.current;
+    if (end) end.parentElement.scrollTo?.({ top: end.previousElementSibling.offsetTop - end.parentElement.offsetTop - 16, behavior: "smooth" });
   }, [messages, isLoading]);
   const handleSendMessage = async (textToSend) => {
     const text = textToSend || inputVal;
     if (!text.trim() || isLoading) return;
+    const past = messages.filter((m) => m.id !== "msg-1" && !m.isError).slice(-HISTORY_TURNS).map((m) => ({ role: m.sender, content: m.text }));
     const userMsg = {
       id: `user-${Date.now()}`,
       sender: "user",
@@ -53,7 +57,7 @@ const AiAssistantModal = ({
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: text })
+        body: JSON.stringify({ message: text, history: past.length ? past : undefined })
       });
       const data = await res.json();
       const replyText = res.ok ? data.reply || t(lang, "assistant.no_reply") : t(lang, res.status === 429 ? "validation.too_many" : "assistant.error");
@@ -80,6 +84,13 @@ const AiAssistantModal = ({
       setIsLoading(false);
     }
   };
+  const ctxPrompt = t(lang, `assistant.ctx_${currentTab}`);
+  const suggestions = [
+    ...(ctxPrompt && !ctxPrompt.startsWith("assistant.") ? [{ id: "ctx", label: ctxPrompt, run: () => handleSendMessage(ctxPrompt) }] : []),
+    ...TOPICS.map((id) => ({ id, label: t(lang, `assistant.label_${id}`), run: () => handleSendMessage(t(lang, `assistant.ask_${id}`)) })),
+    { id: "book", label: t(lang, "visit.book"), run: () => go("contact") },
+    { id: "proposal", label: t(lang, "contact.request_project_proposal"), run: () => { onClose(); onOpenProposalModal(); } }
+  ];
   useEffect(() => {
     if (!prompt || isLoading) return;
     handleSendMessage(prompt);
@@ -90,14 +101,14 @@ const AiAssistantModal = ({
       isOpen={isOpen}
       onClose={onClose}
       backdropClassName="p-3 sm:p-6"
-      panelClassName="w-full max-w-3xl h-[85vh] flex flex-col glass-panel rounded-lg border border-slate-300/40 shadow-[0_0_50px_rgba(255,255,255,0.25)] overflow-hidden relative"
+      panelClassName="w-full max-w-3xl h-[85vh] flex flex-col glass-panel rounded-lg border border-slate-300/40 shadow-[0_0_50px_rgba(var(--theme-glow-rgb),0.25)] overflow-hidden relative"
     >
         
 
         <div className="p-4 bg-slate-900/90 border-b border-slate-600/30 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-lg bg-slate-600/20 text-slate-200 border border-slate-300/50 shadow-[0_0_12px_rgba(255,255,255,0.4)]">
-              <Bot className="w-6 h-6 animate-pulse" />
+            <div className="icon-tile p-2 shadow-[0_0_12px_rgba(var(--theme-glow-rgb),0.4)]">
+              <IconArt name="bot" size="md" className="animate-pulse" />
             </div>
 
             <div>
@@ -106,7 +117,7 @@ const AiAssistantModal = ({
                   {t(lang, "assistant.title")}
                 </h2>
                 <span className="flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded-lg bg-slate-600/10 text-slate-300 border border-slate-600/30">
-                  <CheckCircle2 className="w-3 h-3 text-slate-300" />
+                  <IconArt name="check-circle" size="xs" still className="text-slate-300" />
                   {t(lang, "assistant.online")}
                 </span>
               </div>
@@ -116,48 +127,21 @@ const AiAssistantModal = ({
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
-            <button
-    onClick={() => setIsMuted(!isMuted)}
-    type="button"
-    className="p-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white border border-slate-700 cursor-pointer"
-    aria-label={t(lang, isMuted ? "assistant.muted" : "assistant.sound_on")}
-    title={t(lang, isMuted ? "assistant.muted" : "assistant.sound_on")}
-  >
-              {isMuted ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5 text-slate-300" />}
-            </button>
-
-            <CloseButton onClose={onClose} lang={lang} />
-          </div>
+          <CloseButton onClose={onClose} lang={lang} />
         </div>
 
 
-        <div className="px-4 py-2 bg-slate-950/60 border-b border-slate-600/20 flex items-center gap-2 overflow-x-auto no-scrollbar shrink-0 text-xs font-sans">
+        <div className="px-4 py-2 bg-slate-950/60 border-b border-slate-600/20 flex items-center gap-2 shrink-0 text-xs font-sans">
           <span className="text-[11px] font-mono text-slate-300 whitespace-nowrap font-bold flex items-center gap-1">
-            <Sparkles className="w-3 h-3 text-slate-300 inline" />
+            <IconArt name="sparkles" size="xs" className="inline" />
             {t(lang, "assistant.prompts")}
           </span>
 
-          <button
-    onClick={() => handleSendMessage(t(lang, "assistant.ask_ai"))}
-    className="px-3 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 hover:border-slate-600 whitespace-nowrap cursor-pointer transition"
-  >
-            {t(lang, "assistant.label_ai")}
-          </button>
-
-          <button
-    onClick={() => handleSendMessage(t(lang, "assistant.ask_bi"))}
-    className="px-3 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 hover:border-slate-600 whitespace-nowrap cursor-pointer transition"
-  >
-            {t(lang, "assistant.label_bi")}
-          </button>
-
-          <button
-    onClick={() => handleSendMessage(t(lang, "assistant.ask_contact"))}
-    className="px-3 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 hover:border-slate-600 whitespace-nowrap cursor-pointer transition"
-  >
-            {t(lang, "assistant.label_contact")}
-          </button>
+          <div className="flex-1 min-w-0">
+            <Ticker items={pickLang(lang, [...suggestions].reverse(), suggestions)} itemClass="flex shrink-0">
+              {(item, index, copy) => <button type="button" tabIndex={copy ? -1 : undefined} onClick={item.run} className={CHIP}>{item.label}</button>}
+            </Ticker>
+          </div>
         </div>
 
 
@@ -168,18 +152,19 @@ const AiAssistantModal = ({
   >
 
               <div
-    className={`p-2 rounded-lg text-xs font-bold shrink-0 ${msg.sender === "user" ? "bg-slate-700/40 text-slate-200 border border-slate-600/50" : "bg-slate-600/20 text-slate-200 border border-slate-300/40 shadow-[0_0_10px_rgba(255,255,255,0.3)]"}`}
+    className={`p-2 rounded-lg text-xs font-bold shrink-0 ${msg.sender === "user" ? "bg-slate-700/40 text-slate-200 border border-slate-600/50" : "bg-slate-600/20 text-slate-200 border border-slate-300/40 shadow-[0_0_10px_rgba(var(--theme-glow-rgb),0.3)]"}`}
   >
-                {msg.sender === "user" ? t(lang, "assistant.you") : <Bot className="w-5 h-5 text-slate-300" />}
+                {msg.sender === "user" ? t(lang, "assistant.you") : <IconArt name="bot" size="md" />}
               </div>
 
 
               <div
-    className={`max-w-[85%] p-3.5 rounded-lg text-xs sm:text-sm leading-relaxed hover-electric-vibrate ${msg.sender === "user" ? "bg-slate-800/60 border border-slate-600/40 text-slate-200" : "glass-panel border-slate-600/30 text-slate-100 shadow-[0_4px_20px_rgba(0,0,0,0.4)]"}`}
+    dir="auto"
+    className={`max-w-[85%] min-w-[140px] p-3.5 rounded-lg text-xs sm:text-sm leading-relaxed hover-electric-vibrate ${msg.sender === "user" ? "bg-slate-800/60 border border-slate-600/40 text-slate-200" : "glass-panel border-slate-600/30 text-slate-100 shadow-[0_4px_20px_rgba(0,0,0,0.4)]"}`}
   >
-                {msg.isError ? <FieldError message={msg.text} /> : <p className="whitespace-pre-line font-sans">{msg.id === "msg-1" ? t(lang, "assistant.greeting") : msg.text}</p>}
+                {msg.isError ? <FieldError message={msg.text} /> : msg.sender === "user" ? <p className="whitespace-pre-line font-sans">{msg.text}</p> : <ReplyText lang={lang} text={msg.id === "msg-1" ? t(lang, "assistant.greeting") : msg.text} onNavigate={go} typing={messages[messages.length - 1]?.id === msg.id} />}
                 <div className="flex items-center justify-between gap-2 mt-2 pt-1 border-t border-slate-800/60 text-[10px] font-mono text-slate-400">
-                  <span>{msg.id === "msg-1" ? t(lang, "assistant.now") : msg.timestamp}</span>
+                  <span>{msg.id === "msg-1" ? t(lang, "assistant.now") : toLocalizedDigits(msg.timestamp, lang)}</span>
                   {msg.source && <span className="text-slate-300/80">{t(lang, "admin.columns.source")}: {t(lang, `admin.sources.${msg.source}`)}</span>}
                 </div>
               </div>
@@ -187,11 +172,11 @@ const AiAssistantModal = ({
 
 
           {isLoading && <div className="flex items-center gap-3 os-packet-in">
-              <div className="p-2 rounded-lg bg-slate-600/20 border border-slate-300/40">
-                <Bot className="w-5 h-5 text-slate-300 animate-spin" />
+              <div className="icon-tile p-2">
+                <IconArt name="bot" size="md" />
               </div>
               <div className="glass-panel p-3 rounded-lg border-slate-600/30 text-xs text-slate-200 font-mono flex items-center gap-2">
-                <RefreshCw className="w-3.5 h-3.5 animate-spin text-slate-300" />
+                <span aria-hidden="true" className="ai-caret" />
                 <span>{t(lang, "assistant.thinking")}</span>
               </div>
             </div>}
@@ -210,6 +195,7 @@ const AiAssistantModal = ({
   >
             <input
     type="text"
+    dir="auto"
     data-autofocus
     aria-label={t(lang, "assistant.placeholder")}
     value={inputVal}
@@ -222,12 +208,13 @@ const AiAssistantModal = ({
             <button
     type="submit"
     disabled={!inputVal.trim() || isLoading}
-    className="py-3 px-5 rounded-lg bg-slate-200 hover:bg-white text-slate-950 font-bold text-xs sm:text-sm flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed shadow-[0_0_15px_rgba(255,255,255,0.3)] cursor-pointer shrink-0"
+    className={SEND_BUTTON}
   >
               <span>{t(lang, "prompt.send")}</span>
-              <Send className="w-4 h-4 text-slate-950" />
+              <IconArt name="send" still className="text-slate-950" />
             </button>
           </form>
+          <div className="pt-2"><PrivacyNote lang={lang} note="chat" /></div>
         </div>
     </ModalFrame>
   );

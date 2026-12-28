@@ -1,16 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { t } from "./lib/lang";
-import {
-  Wifi,
-  BatteryCharging,
-  Cpu,
-  Activity,
-  Zap,
-  Globe,
-  Radio,
-  RefreshCw
-} from "lucide-react";
+import { t, toLocalizedDigits } from "./lib/lang";
+import { IconArt } from "./components/IconArt";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
 import { TerminalSideDock } from "./components/TerminalSideDock";
@@ -19,7 +10,7 @@ import { ProposalModal } from "./components/ProposalModal";
 import { CatalogModal } from "./components/CatalogModal";
 import { AdminModal } from "./components/AdminModal";
 import { KeyboardShortcutsModal } from "./components/KeyboardShortcutsModal";
-import { DeviceModeContext, LangContext } from "./components/SlideCarousel";
+import { DeviceModeContext, LangContext, SlideControlsSetter } from "./components/SlideCarousel";
 import { CatalogContext } from "./components/ProductShowcase";
 import { SystemBackground } from "./components/SystemBackground";
 import { SIDEBAR_NAV_ITEMS, isTypingTarget } from "./data/navigation";
@@ -28,14 +19,15 @@ import { AiSolutionsView } from "./views/AiSolutionsView";
 import { BiSolutionsView } from "./views/BiSolutionsView";
 import { WebAppsView } from "./views/WebAppsView";
 import { BpmSolutionsView } from "./views/BpmSolutionsView";
-import { ProjectsView } from "./views/ProjectsView";
 import { BlogView } from "./views/BlogView";
 import { ContactView } from "./views/ContactView";
 import { COLOR_THEMES } from "./data/colorThemes";
+import { StatusLed } from "./components/StatusLed";
 import { PRODUCTS } from "./data/products";
-import { toView, viewMeta, viewUrl } from "./lib/views";
+import { toView, viewMeta, viewUrl, VIEW_IDS } from "./lib/views";
 import { BACKGROUND_PATTERNS } from "./data/backgroundPatterns";
 import { useAnimatedPresence } from "./hooks/useAnimatedPresence";
+import { usePreference } from "./hooks/usePreference";
 import { ENTER_MS, EXIT_MS, motionMs } from "./lib/ui";
 function App({ initialView = "" }) {
   const [isBooting, setIsBooting] = useState(!initialView);
@@ -55,13 +47,26 @@ function App({ initialView = "" }) {
     return () => clearInterval(interval);
   }, []);
   const [currentTab, setCurrentTab] = useState(initialView || "home");
-  const [lang, setLang] = useState("fa");
-  const [theme, setTheme] = useState("light");
-  const [colorTheme, setColorTheme] = useState("cyan");
-  const [bgPattern, setBgPattern] = useState("matrix-grid");
-  const prefsReady = useRef(false);
+  const [lang, setLang] = usePreference("persol_lang", "fa", (value) => value === "fa" || value === "en");
+  const [theme, setTheme] = usePreference("persol_theme", "light", (value) => value === "light" || value === "dark");
+  const [colorTheme, setColorTheme] = usePreference("persol_color_theme", "cyan", (value) => COLOR_THEMES.some((item) => item.id === value));
+  const [bgPattern, setBgPattern] = usePreference("persol_bg_pattern", "matrix-grid", (value) => BACKGROUND_PATTERNS.some((item) => item.id === value));
+  const [textScale, setTextScale] = usePreference("persol_text_scale", "normal", (value) => value === "normal" || value === "large");
+  useEffect(() => {
+    document.documentElement.style.fontSize = textScale === "large" ? "112.5%" : "";
+  }, [textScale]);
   const [deviceMode, setDeviceMode] = useState("expanded");
+  const [isPhoneLandscape, setIsPhoneLandscape] = useState(false);
+  const [slideControls, setSlideControls] = useState(null);
   const [isSidebarDocked, setIsSidebarDocked] = useState(true);
+  const [isNarrow, setIsNarrow] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 639px)");
+    const update = () => setIsNarrow(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
   const [isSidebarHovered, setIsSidebarHovered] = useState(false);
   const [lite, setLite] = useState(null);
   const toggleLite = () => {
@@ -73,49 +78,19 @@ function App({ initialView = "" }) {
   };
   useEffect(() => {
     try {
-      const savedLang = localStorage.getItem("persol_lang");
-      if (savedLang === "en" || savedLang === "fa") setLang(savedLang);
-      const savedTheme = localStorage.getItem("persol_theme");
-      if (savedTheme === "light" || savedTheme === "dark") setTheme(savedTheme);
-      const savedColor = localStorage.getItem("persol_color_theme");
-      if (savedColor && COLOR_THEMES.some((item) => item.id === savedColor)) setColorTheme(savedColor);
-      const savedBg = localStorage.getItem("persol_bg_pattern");
-      if (savedBg && BACKGROUND_PATTERNS.some((item) => item.id === savedBg)) setBgPattern(savedBg);
       setLite(localStorage.getItem("persol_lite") === "1");
     } catch {
       setLite(false);
     }
   }, []);
   useEffect(() => {
-    const dir = t(lang, "app.dir");
-    document.documentElement.dir = dir;
+    document.documentElement.dir = t(lang, "app.dir");
     document.documentElement.lang = lang;
-    if (!prefsReady.current) return;
-    try {
-      localStorage.setItem("persol_lang", lang);
-    } catch {
-    }
   }, [lang]);
   useEffect(() => {
     document.documentElement.setAttribute("data-color-theme", colorTheme);
     document.documentElement.classList.toggle("light-theme", theme === "light");
-    if (!prefsReady.current) return;
-    try {
-      localStorage.setItem("persol_color_theme", colorTheme);
-      localStorage.setItem("persol_theme", theme);
-    } catch {
-    }
   }, [colorTheme, theme]);
-  useEffect(() => {
-    if (!prefsReady.current) return;
-    try {
-      localStorage.setItem("persol_bg_pattern", bgPattern);
-    } catch {
-    }
-  }, [bgPattern]);
-  useEffect(() => {
-    prefsReady.current = true;
-  }, []);
   const [isGlitching, setIsGlitching] = useState(false);
   const [isStabilizing, setIsStabilizing] = useState(false);
   const [stageRefreshKey, setStageRefreshKey] = useState(0);
@@ -139,11 +114,6 @@ function App({ initialView = "" }) {
     setIsCatalogOpen(true);
   }, []);
   const [isShortcutsOpen, setIsShortcutsOpen] = useState(false);
-  const [selectedArticleId, setSelectedArticleId] = useState();
-  const handleSelectArticle = (artId) => {
-    setSelectedArticleId(artId);
-    handleTabChange("blog");
-  };
   const glitchTimer = useRef(null);
   const targetTab = useRef(currentTab);
   const glitchThen = (apply) => {
@@ -181,6 +151,16 @@ function App({ initialView = "" }) {
   useEffect(() => {
     document.title = viewMeta(currentTab, lang).title;
   }, [currentTab, lang]);
+  const themeXfadeRan = useRef(false);
+  useEffect(() => {
+    if (themeXfadeRan.current) {
+      const root = document.querySelector("[data-color-theme]");
+      root?.classList.add("theme-xfade");
+      const t = setTimeout(() => root?.classList.remove("theme-xfade"), 500);
+      return () => clearTimeout(t);
+    }
+    themeXfadeRan.current = true;
+  }, [colorTheme, theme]);
   useEffect(() => {
     if (isBooting) return;
     const getDigitIndex = (e) => {
@@ -229,13 +209,13 @@ function App({ initialView = "" }) {
   const bootScreen = <div
       dir={t(lang, "app.dir")}
       data-color-theme={colorTheme}
-      className={`fixed inset-0 flex flex-col items-center justify-center p-6 font-mono z-[100] ${isBootClosing ? "animate-fadeOut" : ""} ${theme === "light" ? "light-theme bg-[#f1f3f7] text-slate-900" : "bg-slate-950 text-slate-300"}`}
+      className={`${lite === null ? "invisible " : ""}fixed inset-0 flex flex-col items-center justify-center p-6 font-mono z-[100] ${isBootClosing ? "animate-fadeOut" : ""} ${theme === "light" ? "light-theme bg-[#f1f3f7] text-slate-900" : "bg-slate-950 text-slate-300"}`}
     >
         <div className="w-full max-w-md space-y-6 os-packet-in">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-slate-900 flex items-center justify-center border border-slate-700 animate-pulse">
-                <Cpu className="w-6 h-6 text-slate-300" />
+              <div className="icon-tile w-10 h-10 animate-pulse">
+                <IconArt name="ai-solutions" size="md" />
               </div>
               <div className="space-y-1">
                 <p className="text-base font-bold text-white tracking-widest">
@@ -253,22 +233,53 @@ function App({ initialView = "" }) {
       className="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white text-xs font-mono transition-colors cursor-pointer flex items-center gap-1.5"
       title={t(lang, "app.switch_title")}
     >
-              <Globe className="w-3.5 h-3.5 text-slate-400" />
+              <IconArt name="globe" size="xs" still className="text-slate-400" />
               <span>{t(lang, "app.switch_label")}</span>
             </button>
           </div>
           
-          <div className="space-y-2">
-            <div className="flex items-center justify-between text-xs text-slate-400">
-              <span>{t(lang, "app.boot")}</span>
-              <span dir="ltr">{Math.floor(bootProgress)}%</span>
-            </div>
-            <div role="progressbar" aria-label={t(lang, "app.boot")} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.floor(bootProgress)} className="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
-              <div
-      className="h-full w-full bg-slate-300 shadow-[0_0_10px_rgba(255,255,255,0.3)] transition-transform origin-left rtl:origin-right"
-      style={{ transform: `scaleX(${bootProgress / 100})` }}
+          <div className="flex flex-col items-center justify-center gap-4 py-4">
+            <div
+      role="progressbar"
+      aria-label={t(lang, "app.boot")}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={Math.floor(bootProgress)}
+      className="relative w-32 h-32"
+    >
+              <svg viewBox="0 0 100 100" className="w-full h-full">
+                <rect x="6" y="6" width="88" height="88" rx="18" fill="none" strokeWidth="3" pathLength="100" className="stroke-[rgba(var(--theme-glow-rgb),0.15)]" />
+                <rect
+      x="6"
+      y="6"
+      width="88"
+      height="88"
+      rx="18"
+      fill="none"
+      strokeWidth="3"
+      strokeLinecap="round"
+      pathLength="100"
+      stroke="url(#bootRing)"
+      strokeDasharray={`${bootProgress} 100`}
+      className="transition-[stroke-dasharray] duration-300 ease-out"
     />
+                <defs>
+                  <linearGradient id="bootRing" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stopColor="var(--theme-accent-strong)" />
+                    <stop offset="100%" stopColor="var(--theme-accent)" />
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5">
+                {bootProgress >= 100
+                  ? <IconArt name="check-square" size="md" className="text-[var(--theme-accent)]" />
+                  : <IconArt name="ai-solutions" size="md" className="boot-flicker" />}
+                <span dir="ltr" className="text-lg font-black text-white tabular-nums">{toLocalizedDigits(Math.floor(bootProgress), lang)}%</span>
+              </div>
             </div>
+            <p className="text-xs text-slate-400 transition-opacity">
+              {bootProgress > 90 ? t(lang, "app.boot_ready") : bootProgress > 70 ? t(lang, "app.boot_ui") : bootProgress > 50 ? t(lang, "app.boot_telemetry") : bootProgress > 30 ? t(lang, "app.boot_agents") : bootProgress > 10 ? t(lang, "app.boot_modules") : t(lang, "app.boot")}
+            </p>
           </div>
 
           <div className="h-32 overflow-hidden text-xs text-slate-600 font-mono space-y-1.5 border-t border-slate-800 pt-4">
@@ -302,31 +313,74 @@ function App({ initialView = "" }) {
         setCurrentTab={handleTabChange}
         onOpenAiPortal={openAiPortal}
         onOpenProposalModal={openProposal}
-        onSelectArticle={handleSelectArticle}
         lite={lite}
         onToggleLite={toggleLite}
       />}
       {currentTab === "ai-solutions" && <AiSolutionsView lang={lang} onOpenAiPortal={openAiPortal} onOpenProposalModal={openProposal} />}
       {currentTab === "bi-solutions" && <BiSolutionsView {...solutionProps} />}
-      {currentTab === "web-apps" && <WebAppsView {...solutionProps} />}
+      {currentTab === "web-apps" && <WebAppsView {...solutionProps} setCurrentTab={handleTabChange} />}
       {currentTab === "bpm-solutions" && <BpmSolutionsView {...solutionProps} />}
-      {currentTab === "projects" && <ProjectsView lang={lang} onOpenProposalModal={openProposal} />}
-      {currentTab === "blog" && <BlogView lang={lang} selectedArticleId={selectedArticleId} onOpenProposalModal={openProposal} />}
-      {currentTab === "contact" && <ContactView lang={lang} onOpenProposalModal={openProposal} />}
+      {currentTab === "blog" && <BlogView lang={lang} onOpenProposalModal={openProposal} />}
+      {currentTab === "contact" && <ContactView lang={lang} onOpenProposalModal={openProposal} onOpenCatalogModal={() => openCatalog("")} onNavigate={handleTabChange} />}
     </>;
+  const ribbonDivider = <div aria-hidden="true" className="w-px h-4 bg-[rgba(var(--theme-glow-rgb),0.15)]" />;
+  const ribbonStatus = <>
+      <div aria-hidden="true" className="flex items-center gap-1.5 opacity-80 text-[11px]">
+        <IconArt name="radio" size="xs" className="animate-pulse" />
+        <span>{t(lang, "app.signal_status")}</span>
+      </div>
+      {ribbonDivider}
+      <button
+    type="button"
+    onClick={handleRefreshCurrentTab}
+    disabled={isGlitching}
+    className="flex items-center gap-1.5 opacity-80 hover:opacity-100 text-[11px] cursor-pointer disabled:opacity-30"
+    title={t(lang, "app.reload")}
+    aria-label={t(lang, "app.reload")}
+  >
+        <IconArt name="refresh" size="xs" still className={`${isGlitching ? "animate-spin":""}`} />
+        <span>{t(lang, "app.reload_short")}</span>
+      </button>
+    </>;
+  const ribbonHomeEnd = !isSidebarDocked && VIEW_IDS.indexOf(currentTab) !== -1 ? <>
+      <button
+    type="button"
+    onClick={() => handleTabChange(VIEW_IDS[VIEW_IDS.indexOf(currentTab) + 1])}
+    disabled={VIEW_IDS.indexOf(currentTab) === VIEW_IDS.length - 1}
+    title={`${t(lang, "a11y.next_view")} (End)`}
+    aria-label={`${t(lang, "a11y.next_view")} (End)`}
+    className="flex items-center leading-none opacity-80 hover:opacity-100 font-mono text-[11px] cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
+  >
+        <IconArt name="play" size="xs" still className="rotate-180" />
+        <span dir="ltr" className="translate-y-0.25"> End</span>
+      </button>
+      {ribbonDivider}
+      <button
+    type="button"
+    onClick={() => handleTabChange(VIEW_IDS[VIEW_IDS.indexOf(currentTab) - 1])}
+    disabled={VIEW_IDS.indexOf(currentTab) === 0}
+    title={`${t(lang, "a11y.previous_view")} (Home)`}
+    aria-label={`${t(lang, "a11y.previous_view")} (Home)`}
+    className="flex items-center leading-none opacity-80 hover:opacity-100 font-mono text-[11px] cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
+  >
+        <span dir="ltr" className="translate-y-0.25">Home </span>
+        <IconArt name="play" size="xs" still />
+      </button>
+    </> : null;
   return <>
     {showBoot && bootScreen}
     <div
     inert={isBooting}
     dir={t(lang, "app.dir")}
     data-color-theme={colorTheme}
-    className={`h-screen w-screen overflow-hidden flex flex-col font-sans selection:bg-slate-300 selection:text-slate-900 relative antialiased transition-colors ${theme === "light" ? "light-theme bg-[#f1f3f7] text-slate-900" : "bg-[#0e1015] text-[#e2e8f0]"}`}
+    className={`${lite === null ? "invisible " : ""}h-screen w-screen overflow-hidden flex flex-col font-sans selection:bg-slate-300 selection:text-slate-900 relative antialiased transition-colors ${theme === "light" ? "light-theme bg-[#f1f3f7] text-slate-900" : "bg-[#0e1015] text-[#e2e8f0]"}`}
   >
 
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:start-2 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-slate-200 focus:text-slate-950 focus:text-sm focus:font-bold">{t(lang, "a11y.skip")}</a>
 
       <SystemBackground pattern={bgPattern} theme={theme} />
 
+      <SlideControlsSetter.Provider value={setSlideControls}>
 
       <Header
     currentTab={currentTab}
@@ -345,6 +399,8 @@ function App({ initialView = "" }) {
     setDeviceMode={setDeviceMode}
     onOpenAiPortal={() => setIsAiPortalOpen(true)}
     onOpenProposalModal={() => setIsProposalOpen(true)}
+    textScale={textScale}
+    onToggleTextSize={() => setTextScale(textScale === "large" ? "normal" : "large")}
   />
 
 
@@ -353,7 +409,7 @@ function App({ initialView = "" }) {
 
         <div
     className={`h-full flex-shrink-0 transition-transform duration-(--dur-enter) ${isSidebarDocked ? "relative z-20" : `absolute z-30 start-0 ${isSidebarHovered ? "" : lang === "fa" ? "translate-x-20 sm:translate-x-24" : "-translate-x-20 sm:-translate-x-24"}`}`}
-    onMouseEnter={() => !isSidebarDocked && setIsSidebarHovered(true)}
+    onMouseEnter={() => !isSidebarDocked && !isNarrow && setIsSidebarHovered(true)}
     onMouseLeave={() => !isSidebarDocked && setIsSidebarHovered(false)}
   >
           <TerminalSideDock
@@ -375,51 +431,40 @@ function App({ initialView = "" }) {
         
 
         {!isSidebarDocked && !isSidebarHovered && <div
-    className={`absolute top-0 bottom-0 w-4 z-20 ${lang === "fa" ? "right-0" : "left-0"}`}
-    onMouseEnter={() => setIsSidebarHovered(true)}
+    aria-label={t(lang, "a11y.toggle_dock")}
+    onClick={() => setIsSidebarHovered(true)}
+    onMouseEnter={() => !isNarrow && setIsSidebarHovered(true)}
+    className={`absolute top-0 bottom-0 w-4 z-20 cursor-pointer ${lang === "fa" ? "right-0" : "left-0"}`}
+  />}
+
+        {!isSidebarDocked && isSidebarHovered && isNarrow && <div
+    aria-hidden="true"
+    onClick={() => setIsSidebarHovered(false)}
+    className="absolute inset-0 z-20 cursor-pointer bg-slate-950/25"
   />}
 
 
 
         <main id="main" tabIndex={-1} className="flex-1 h-full min-h-0 overflow-hidden relative flex flex-col bg-slate-950/20">
-          
+          <div id="scroll-progress" aria-hidden="true" className="scroll-progress absolute top-0 start-0 h-0.5 w-0 z-10" />
 
-          <div className={`px-3 py-2 border-b flex items-center justify-between text-xs font-mono transition-colors ${theme === "light" ? "bg-slate-200/90 border-slate-300 text-slate-800" : "bg-slate-900/90 border-slate-800 text-slate-300"}`}>
+          <div dir={lang === "fa" ? "ltr" : "rtl"} className={`px-3 py-2 border-b flex items-center justify-between text-xs font-mono transition-colors ${theme === "light" ? "bg-slate-200/90 border-slate-300 text-slate-800" : "bg-slate-900/90 border-slate-800 text-slate-300"}`}>
 
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-slate-300 animate-pulse" />
-              <span dir="ltr" lang="en" className="font-bold tracking-wider">
-                PERSOL://STAGE/{currentTab.toUpperCase()}
-              </span>
-              <span className="hidden sm:inline opacity-60">
-                — {t(lang, `app.routes.${currentTab}`)}
-              </span>
-              <span role="status" className="sr-only">{t(lang, `app.routes.${currentTab}`)}</span>
+              <StatusLed />
+              <div dir="ltr" className="flex items-center gap-2">
+                <span lang="en" className="font-bold tracking-wider">
+                  PERSOL://STAGE/{currentTab.toUpperCase()}
+                </span>
+                <span className="hidden sm:block w-px h-4 bg-[rgba(var(--theme-glow-rgb),0.15)]" />
+                <span className="hidden sm:inline opacity-60">{t(lang, `app.routes.${currentTab}`)}</span>
+                <span role="status" className="sr-only">{t(lang, `app.routes.${currentTab}`)}</span>
+              </div>
             </div>
 
 
-            <div className="flex items-center gap-2.5 sm:gap-3">
-              <div aria-hidden="true" className="hidden md:flex items-center gap-1.5 opacity-80 text-[11px]">
-                <Radio className="w-3 h-3 text-slate-300 animate-pulse" />
-                <span>{t(lang, "app.signal_status")}</span>
-              </div>
-
-              <div aria-hidden="true" className="hidden lg:flex items-center gap-1.5 opacity-80 text-[11px]">
-                <Zap className="w-3 h-3 text-amber-400" />
-                <span>{t(lang, "app.assistant_status")}</span>
-              </div>
-
-
-              <button
-    type="button"
-    onClick={handleRefreshCurrentTab}
-    disabled={isGlitching}
-    className="p-1.5 rounded-lg hover:bg-slate-500/20 transition-colors cursor-pointer"
-    title={t(lang, "app.reload")}
-    aria-label={t(lang, "app.reload")}
-  >
-                <RefreshCw className={`w-3.5 h-3.5 ${isGlitching ? "animate-spin" : ""}`} />
-              </button>
+            <div dir="ltr" className="flex items-center gap-2.5 sm:gap-3">
+              {lang === "en" ? <>{ribbonHomeEnd}{ribbonHomeEnd && ribbonDivider}{ribbonStatus}</> : <>{ribbonStatus}{ribbonHomeEnd && ribbonDivider}{ribbonHomeEnd}</>}
             </div>
           </div>
 
@@ -432,28 +477,37 @@ function App({ initialView = "" }) {
 
             {isGlitching && <div className="absolute inset-0 z-50 pointer-events-none terminal-scanlines bg-slate-950/40 backdrop-blur-[2px] flex items-center justify-center">
                 <div className="bg-slate-900/90 border border-slate-700 px-4 py-2 rounded-lg text-slate-200 font-mono text-xs shadow-2xl flex items-center gap-2 animate-pulse">
-                  <Activity className="w-4 h-4 text-slate-300 animate-spin" />
+                  <IconArt name="activity" className="animate-spin" />
                   <span>{t(lang, "app.resync")}</span>
                 </div>
               </div>}
 
 
-            {deviceMode === "mobile" ? <div className="h-full overflow-hidden p-3 sm:p-4 flex items-center justify-center">
-                <div className="max-w-md w-full my-auto h-full max-h-[820px] animate-fadeIn">
+            {deviceMode === "mobile" ? <div className="relative h-full overflow-hidden p-3 sm:p-4 flex items-center justify-center">
+                <button
+      type="button"
+      onClick={() => setIsPhoneLandscape((prev) => !prev)}
+      className={`absolute top-2 start-2 z-40 p-1.5 rounded-lg border transition-colors cursor-pointer ${theme === "light" ? "bg-white/90 hover:bg-slate-200 border-slate-300 text-slate-700" : "bg-slate-900/90 hover:bg-slate-800 border-slate-700 text-slate-300"}`}
+      title={t(lang, "a11y.device_view")}
+      aria-label={t(lang, "a11y.device_view")}
+    >
+                  <IconArt name="smartphone" size="xs" still className={isPhoneLandscape ? "rotate-90" : ""} />
+                </button>
+                <div className={`w-full my-auto h-full animate-fadeIn ${isPhoneLandscape ? "max-w-[820px] max-h-[460px]" : "max-w-md max-h-[820px]"}`}>
                   <div className={`relative h-full rounded-[40px] border-[6px] p-2.5 sm:p-3.5 overflow-hidden transition-colors duration-(--dur-enter) flex flex-col ${theme === "light" ? "border-slate-300 bg-[#f8fafc] shadow-2xl ring-1 ring-slate-300" : "border-slate-800 bg-[#12151c] shadow-[0_0_50px_rgba(226,232,240,0.12)] ring-1 ring-slate-700/60"}`}>
 
                     <div aria-hidden="true" className={`flex items-center justify-between px-3.5 pt-1 pb-2.5 text-[11px] font-mono border-b mb-2.5 rounded-lg transition-colors shrink-0 ${theme === "light" ? "text-slate-700 border-slate-200 bg-slate-200/70" : "text-slate-300 border-slate-800 bg-slate-900/80"}`}>
-                      <div className="flex items-center gap-1.5 font-bold">
-                        <span>PERSOL AI</span>
-                        <span className="w-2 h-2 rounded-full bg-slate-300 animate-ping inline-block" />
+                      <div dir="ltr" className="flex items-center gap-1.5 font-bold">
+                        <span>PBS</span>
+                        <StatusLed />
                       </div>
                       <div className="w-20 h-4 bg-slate-950 rounded-full border border-slate-800 flex items-center justify-center gap-1">
                         <div className="w-2 h-2 rounded-full bg-slate-400" />
                         <div className="w-1.5 h-1.5 rounded-full bg-slate-800" />
                       </div>
                       <div className="flex items-center gap-2">
-                        <Wifi className="w-3.5 h-3.5 text-slate-300" />
-                        <BatteryCharging className="w-3.5 h-3.5 text-slate-300" />
+                        <IconArt name="wifi" size="xs" />
+                        <IconArt name="battery" size="xs" />
                       </div>
                     </div>
 
@@ -497,6 +551,8 @@ function App({ initialView = "" }) {
     onOpenProposalModal={() => setIsProposalOpen(true)}
     onOpenCatalogModal={() => openCatalog("")}
     onOpenShortcuts={() => setIsShortcutsOpen(true)}
+    slideControls={slideControls}
+    onOpenSidebar={() => setIsSidebarHovered(true)}
   />
 
 
@@ -506,6 +562,9 @@ function App({ initialView = "" }) {
     lang={lang}
     prompt={aiPrompt}
     onPromptSent={() => setAiPrompt("")}
+    onNavigate={handleTabChange}
+    onOpenProposalModal={() => setIsProposalOpen(true)}
+    currentTab={currentTab}
   />
 
       <ProposalModal
@@ -537,6 +596,7 @@ function App({ initialView = "" }) {
     onSelectTab={handleTabChange}
   />
 
+      </SlideControlsSetter.Provider>
     </div>
   </>;
 }

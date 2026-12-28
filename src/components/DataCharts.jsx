@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { t, toLocalizedDigits } from "../lib/lang";
 import {
   ResponsiveContainer,
@@ -11,7 +11,8 @@ import {
   BarChart,
   Bar
 } from "recharts";
-import { TrendingUp, BarChart3, LineChart as LineChartIcon } from "lucide-react";
+import { IconArt } from "./IconArt";
+import { CountUp } from "./CountUp";
 import { getColorThemeOption } from "../data/colorThemes";
 const MOCK_TIME_DATA = {
   today: [
@@ -68,17 +69,32 @@ const DataCharts = ({ lang }) => {
   const secondaryChartColor = themeColors.secondaryHex;
   const labels = t(lang, "charts.periods")[timeframe];
   const currentData = labels ? MOCK_TIME_DATA[timeframe].map((point, i) => ({ time: labels[i], ...point })) : MOCK_TIME_DATA[timeframe];
+  const plot = useRef(null);
+  const [shown, setShown] = useState(false);
+  useEffect(() => {
+    if (!window.IntersectionObserver) return;
+    const observer = new IntersectionObserver(([entry]) => setShown(entry.isIntersecting));
+    observer.observe(plot.current);
+    return () => observer.disconnect();
+  }, []);
+  const frame = [
+    <CartesianGrid key="grid" strokeDasharray="3 3" stroke={isLight ? "rgba(15,23,42,0.08)" : "rgba(255,255,255,0.06)"} />,
+    <XAxis key="x" dataKey="time" stroke="#64748b" fontSize={11} tickLine={false} />,
+    <YAxis key="y" stroke="#64748b" fontSize={11} tickLine={false} />,
+    <Tooltip key="tip" contentStyle={{ backgroundColor: isLight ? "#ffffff" : "#0f172a", borderColor: primaryChartColor, borderRadius: "8px", color: isLight ? "#0f172a" : "#fff", boxShadow: "0 0 15px rgba(var(--theme-glow-rgb), 0.25)" }} />
+  ];
+  const [sales, budget] =["biValue", "aiValue"].map((field) => currentData.reduce((sum, point) => sum + point[field], 0));
   return <div className="glass-panel p-5 rounded-lg border border-slate-600/25 relative overflow-hidden">
 
       <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-5 pb-4 border-b border-slate-600/20">
         <div>
           <div className="flex items-center gap-2">
-            <TrendingUp className="w-5 h-5 text-slate-300" />
+            <IconArt name="trend" size="md" />
             <h3 className="text-base font-bold text-white tracking-wide">
               {t(lang, "charts.live_bi_data_analytics")}
             </h3>
             <span className="px-2 py-0.5 rounded-lg text-[10px] font-mono bg-slate-600/20 text-slate-200 border border-slate-600/40 animate-pulse">
-              LIVE DATA
+              {t(lang, "charts.sample")}
             </span>
           </div>
           <p className="text-xs text-slate-400 mt-1">
@@ -94,7 +110,7 @@ const DataCharts = ({ lang }) => {
     key={tf}
     aria-pressed={timeframe === tf}
     onClick={() => setTimeframe(tf)}
-    className={`px-2.5 py-1 rounded-lg text-xs font-mono transition cursor-pointer ${timeframe === tf ? "bg-slate-200 text-slate-950 font-bold shadow-[0_0_10px_rgba(255,255,255,0.5)]" : "text-slate-400 hover:text-white"}`}
+    className={`px-2.5 py-1 rounded-lg text-xs font-mono transition cursor-pointer ${timeframe === tf ? "bg-slate-200 text-slate-950 font-bold shadow-[0_0_10px_rgba(var(--theme-glow-rgb),0.5)]" : "text-slate-400 hover:text-white"}`}
   >
                 {tf === "today" && (t(lang, "charts.today"))}
                 {tf === "7d" && (t(lang, "charts.7d"))}
@@ -112,7 +128,7 @@ const DataCharts = ({ lang }) => {
     className={`p-1.5 rounded-lg transition cursor-pointer ${chartType === "area" ? "bg-slate-600/20 text-slate-200 border border-slate-600/40" : "text-slate-400"}`}
     title={t(lang, "charts.area")}
   >
-              <LineChartIcon className="w-4 h-4" />
+              <IconArt name="trend" />
             </button>
             <button
     aria-pressed={chartType === "bar"}
@@ -121,11 +137,23 @@ const DataCharts = ({ lang }) => {
     className={`p-1.5 rounded-lg transition cursor-pointer ${chartType === "bar" ? "bg-slate-600/20 text-slate-200 border border-slate-600/40" : "text-slate-400"}`}
     title={t(lang, "charts.bar")}
   >
-              <BarChart3 className="w-4 h-4" />
+              <IconArt name="bi-solutions" />
             </button>
           </div>
         </div>
       </div>
+
+
+      <dl className="grid grid-cols-3 gap-3 mb-4">
+        {[
+    ["enterprise_bi_queries", <CountUp key="q" to={sales} lang={lang} suffix="" />],
+    ["ai_agent_inferences", <CountUp key="i" to={budget} lang={lang} suffix="" />],
+    ["achievement", <CountUp key="a" to={Math.round(sales / budget * 100)} lang={lang} suffix="%" />]
+  ].map(([key, value], index) => <div key={key} className="art-step p-3 rounded-lg bg-slate-950 border border-slate-800 hover:border-slate-500 hover:-translate-y-1 transition text-center" style={{ animationDelay: `${index * 0.2}s` }}>
+            <dt className="text-[11px] text-slate-400">{t(lang, `charts.${key}`)}</dt>
+            <dd className="text-lg font-black text-white">{value}</dd>
+          </div>)}
+      </dl>
 
 
       <div className="flex items-center gap-4 text-xs mb-4 font-mono">
@@ -134,7 +162,7 @@ const DataCharts = ({ lang }) => {
     onClick={() => setShowBiSeries(!showBiSeries)}
     className={`flex items-center gap-2 px-3 py-1.5 rounded-lg border transition cursor-pointer ${showBiSeries ? "bg-slate-600/10 border-slate-300 text-slate-200" : "bg-slate-900 border-slate-800 text-slate-500"}`}
   >
-          <span className="w-2.5 h-2.5 rounded-full bg-slate-300 shadow-[0_0_8px_rgba(255,255,255,0.8)]" />
+          <span className="w-2.5 h-2.5 rounded-full bg-slate-300 shadow-[0_0_8px_rgba(var(--theme-glow-rgb),0.8)]" />
           {t(lang, "charts.enterprise_bi_queries")}
         </button>
 
@@ -155,8 +183,8 @@ const DataCharts = ({ lang }) => {
       </div>
 
 
-      <div className="w-full h-64 sm:h-72">
-        <ResponsiveContainer width="100%" height="100%">
+      <div ref={plot} className="w-full h-56 sm:h-64">
+        <ResponsiveContainer key={String(shown)} width="100%" height="100%">
           {chartType === "area" ? <AreaChart title={t(lang, "charts.live_bi_data_analytics")} data={currentData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
               <defs>
                 <linearGradient id="colorBi" x1="0" y1="0" x2="0" y2="1">
@@ -168,18 +196,7 @@ const DataCharts = ({ lang }) => {
                   <stop offset="95%" stopColor={secondaryChartColor} stopOpacity={0} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke={isLight ? "rgba(15,23,42,0.08)" : "rgba(255,255,255,0.06)"} />
-              <XAxis dataKey="time" stroke="#64748b" fontSize={11} tickLine={false} />
-              <YAxis stroke="#64748b" fontSize={11} tickLine={false} />
-              <Tooltip
-    contentStyle={{
-      backgroundColor: isLight ? "#ffffff" : "#0f172a",
-      borderColor: primaryChartColor,
-      borderRadius: "12px",
-      color: isLight ? "#0f172a" : "#fff",
-      boxShadow: `0 0 15px rgba(var(--theme-glow-rgb), 0.25)`
-    }}
-  />
+              {frame}
               {showBiSeries && <Area
     type="monotone"
     dataKey="biValue"
@@ -199,17 +216,7 @@ const DataCharts = ({ lang }) => {
     fill="url(#colorAi)"
   />}
             </AreaChart> : <BarChart title={t(lang, "charts.live_bi_data_analytics")} data={currentData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke={isLight ? "rgba(15,23,42,0.08)" : "rgba(255,255,255,0.06)"} />
-              <XAxis dataKey="time" stroke="#64748b" fontSize={11} tickLine={false} />
-              <YAxis stroke="#64748b" fontSize={11} tickLine={false} />
-              <Tooltip
-    contentStyle={{
-      backgroundColor: isLight ? "#ffffff" : "#0f172a",
-      borderColor: primaryChartColor,
-      borderRadius: "12px",
-      color: isLight ? "#0f172a" : "#fff"
-    }}
-  />
+              {frame}
               {showBiSeries && <Bar dataKey="biValue" fill={primaryChartColor} radius={[4, 4, 0, 0]} />}
               {showAiSeries && <Bar dataKey="aiValue" fill={secondaryChartColor} radius={[4, 4, 0, 0]} />}
             </BarChart>}

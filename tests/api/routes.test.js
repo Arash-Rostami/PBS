@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { POST as chatPOST } from '../../src/app/api/chat/route';
 import { POST as proposalPOST } from '../../src/app/api/proposal/route';
 import { POST as catalogPOST } from '../../src/app/api/catalog/route';
@@ -58,6 +58,22 @@ describe('POST /api/chat', () => {
       expect(data.source).toBe('knowledge_base');
       expect(data.reply).toMatch(pattern);
     }
+  });
+
+  it('sends the model only the last few cleaned history messages', async () => {
+    Object.assign(process.env, { GEMINI_API_KEY: 'test-key', GEMINI_BASE_URL: 'https://ai.test/v1', GEMINI_MODEL: 'test-model' });
+    const fetchMock = vi.fn(async () => Response.json({ choices: [{ message: { content: 'ok' } }] }));
+    vi.stubGlobal('fetch', fetchMock);
+    const history = [...Array(9)].map((_, i) => ({ role: i === 8 ? 'system' : 'assistant', content: `turn ${i} ${'x'.repeat(5000)}` }));
+    await chatPOST(jsonRequest('http://localhost/api/chat', { message: 'hello', history }));
+    const sent = JSON.parse(fetchMock.mock.calls[0][1].body).messages.slice(1, -1);
+    vi.unstubAllGlobals();
+    delete process.env.GEMINI_BASE_URL;
+    delete process.env.GEMINI_MODEL;
+    expect(sent).toHaveLength(6);
+    expect(sent[0].content.startsWith('turn 3')).toBe(true);
+    expect(sent.at(-1).role).toBe('user');
+    expect(sent.every((m) => m.content.length <= 4000)).toBe(true);
   });
 
   it('falls back to the welcome reply for unknown topics', async () => {

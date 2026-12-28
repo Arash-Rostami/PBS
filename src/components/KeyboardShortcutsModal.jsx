@@ -1,6 +1,7 @@
-import { Keyboard, ArrowUpDown, Compass } from "lucide-react";
+import { IconArt } from "./IconArt";
 import { ModalHeader } from "./ModalHeader";
-import { pickLang, t, withText } from "../lib/lang";
+import { t, withText } from "../lib/lang";
+import { CHOICE_IDLE, SELECTED } from "../lib/ui";
 import { SIDEBAR_NAV_ITEMS } from "../data/navigation";
 import { ModalFrame } from "./ModalFrame";
 const KeyboardShortcutsModal = ({
@@ -20,13 +21,13 @@ const KeyboardShortcutsModal = ({
       data-shortcuts-modal="true"
       panelClassName="w-full max-w-2xl max-h-[88vh] overflow-y-auto custom-scrollbar glass-panel p-6 rounded-lg border border-slate-600/40 relative"
     >
-        <ModalHeader Icon={Keyboard} title={t(lang, "shortcuts.title")} subtitle={t(lang, "shortcuts.subtitle")} onClose={onClose} lang={lang} />
+        <ModalHeader icon="keyboard" title={t(lang, "shortcuts.title")} subtitle={t(lang, "shortcuts.subtitle")} onClose={onClose} lang={lang} />
 
         <div className="space-y-4 text-xs">
 
           <div className="space-y-2">
             <div className="flex items-center gap-1.5 text-[11px] font-bold text-slate-400">
-              <ArrowUpDown className="w-3.5 h-3.5" style={{ color: "var(--theme-accent)" }} />
+              <IconArt name="arrow-up-down" size="xs" style={{ color: "var(--theme-accent)" }} />
               <span>{t(lang, "shortcuts.pane_heading")}</span>
             </div>
 
@@ -58,7 +59,7 @@ const KeyboardShortcutsModal = ({
           <div className="space-y-2">
             <div className="flex items-center justify-between gap-2 text-[11px] font-bold text-slate-400">
               <span className="flex items-center gap-1.5">
-                <Compass className="w-3.5 h-3.5" style={{ color: "var(--theme-accent)" }} />
+                <IconArt name="compass" size="xs" style={{ color: "var(--theme-accent)" }} />
                 <span>{t(lang, "shortcuts.modules_heading")}</span>
               </span>
               <span className="font-mono text-[10px] opacity-75">
@@ -68,7 +69,6 @@ const KeyboardShortcutsModal = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               {withText(lang, "content.nav", SIDEBAR_NAV_ITEMS).map((item) => {
-    const Icon = item.icon;
     const active = currentTab === item.id;
     return <button
       key={item.id}
@@ -77,10 +77,10 @@ const KeyboardShortcutsModal = ({
         onSelectTab(item.id);
         onClose();
       }}
-      className={`flex items-center justify-between gap-2 px-3 py-2 rounded-lg border text-start transition cursor-pointer ${active ? "bg-slate-200 text-slate-950 border-white font-bold" : "bg-slate-950/60 border-slate-700/80 text-white hover:border-slate-500"}`}
+      className={`flex items-center justify-between gap-2 px-3 py-2 rounded-lg border text-start transition cursor-pointer ${active ? `${SELECTED} font-bold` : CHOICE_IDLE}`}
     >
                     <span className="flex items-center gap-2 min-w-0">
-                      <Icon className="w-3.5 h-3.5 shrink-0" />
+                      <IconArt name={item.icon} size="xs" />
                       <span className="truncate text-[11px]">
                         {item.label}
                       </span>

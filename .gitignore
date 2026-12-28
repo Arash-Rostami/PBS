@@ -11,3 +11,4 @@ coverage/
 *.pem
 .idea/
 .claude/settings.local.json
+docs/internal.md

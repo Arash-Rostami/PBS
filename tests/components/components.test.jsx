@@ -1,7 +1,8 @@
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, cleanup } from '@testing-library/react';
 
 import { AiAssistantModal } from '../../src/components/AiAssistantModal';
+import { ReplyText } from '../../src/components/ReplyText';
 import { AiInteractionRing } from '../../src/components/AiInteractionRing';
 import { BiometricSecurityBadge } from '../../src/components/BiometricSecurityBadge';
 import { CatalogModal } from '../../src/components/CatalogModal';
@@ -10,12 +11,15 @@ import { Footer } from '../../src/components/Footer';
 import { Header } from '../../src/components/Header';
 import { KeyboardShortcutsModal } from '../../src/components/KeyboardShortcutsModal';
 import { PBMonogramLogo } from '../../src/components/PBMonogramLogo';
+import { IconArt } from '../../src/components/IconArt';
+import { SHAPES } from '../../src/components/iconShapes';
 import { ProposalModal } from '../../src/components/ProposalModal';
 import { SlideCarousel, DeviceModeContext } from '../../src/components/SlideCarousel';
-import { SmartPromptInput } from '../../src/components/SmartPromptInput';
 import { SystemBackground } from '../../src/components/SystemBackground';
 import { SystemClock } from '../../src/components/SystemClock';
 import { SystemResourceMonitor, SystemInspectorModal } from '../../src/components/SystemResourceMonitor';
+import { StatusLed } from '../../src/components/StatusLed';
+import { DecodeTitle } from '../../src/components/DecodeTitle';
 import { TerminalSideDock } from '../../src/components/TerminalSideDock';
 
 import { ContactView } from '../../src/views/ContactView';
@@ -39,6 +43,13 @@ const sampleMetrics = {
 };
 
 describe('components render', () => {
+  it('IconArt draws every named shape and marks control icons as still', () => {
+    const { container } = render(<>{Object.keys(SHAPES).map((name) => <IconArt key={name} name={name} still />)}</>);
+    const icons = [...container.querySelectorAll('svg.icon-still')];
+    expect(icons.length).toBe(Object.keys(SHAPES).length);
+    expect(icons.filter((icon) => !icon.children.length)).toEqual([]);
+  });
+
   it('PBMonogramLogo renders an svg', () => {
     const { container } = render(<PBMonogramLogo />);
     expect(container.querySelector('svg')).toBeTruthy();
@@ -47,11 +58,6 @@ describe('components render', () => {
   it('SystemBackground renders for a known pattern and theme', () => {
     const { container } = render(<SystemBackground pattern="matrix-grid" theme="dark" />);
     expect(container.firstChild).toBeTruthy();
-  });
-
-  it('SmartPromptInput renders and accepts input', () => {
-    render(<SmartPromptInput lang="fa" onSubmitPrompt={noop} />);
-    expect(screen.getByRole('textbox')).toBeTruthy();
   });
 
   it('AiInteractionRing renders idle and active', () => {
@@ -81,8 +87,8 @@ describe('components render', () => {
         onToggleDock={noop}
       />
     );
-    expect(screen.getAllByRole('link')).toHaveLength(8);
-    expect(screen.getAllByRole('link')[2].getAttribute('href')).toBe('/?view=bi-solutions');
+    expect(screen.getAllByRole('link')).toHaveLength(7);
+    expect(screen.getAllByRole('link')[1].getAttribute('href')).toBe('/?view=web-apps');
   });
 
   it('Header renders with full prop set', () => {
@@ -132,7 +138,17 @@ describe('components render', () => {
       </SlideCarousel>
     );
     expect(container.textContent).toContain('slide-one');
-    expect(container.textContent).toMatch(/0?1\s*\/\s*0?2|01\/02/);
+  });
+
+  it('Footer shows the slide pager between the button groups when a view registers slides', async () => {
+    render(<Footer lang="en" theme="dark" setCurrentTab={noop} onOpenProposalModal={noop} onOpenCatalogModal={noop} onOpenShortcuts={noop} />);
+    expect(screen.queryByLabelText("Previous slide")).toBeNull();
+    cleanup();
+    const controls = { index: 0, total: 3, prev: noop, next: noop };
+    render(<Footer lang="en" theme="dark" setCurrentTab={noop} onOpenProposalModal={noop} onOpenCatalogModal={noop} onOpenShortcuts={noop} slideControls={controls} />);
+    expect(screen.getByLabelText("Previous slide")).toBeTruthy();
+    expect(screen.getByLabelText("Next slide")).toBeTruthy();
+    expect(screen.getByText("01/03")).toBeTruthy();
   });
 
   it('SystemResourceMonitor renders with metrics', () => {
@@ -140,6 +156,25 @@ describe('components render', () => {
       <SystemResourceMonitor lang="fa" theme="dark" metrics={sampleMetrics} isOpen={false} onToggle={noop} />
     );
     expect(container.textContent).toMatch(/[60۶۰]/);
+  });
+});
+
+describe('assistant replies', () => {
+  it('turns known addresses into links and leaves other text alone', () => {
+    const onNavigate = vi.fn();
+    render(<ReplyText lang="en" text="See /?view=contact, https://persolbs.com/a and https://persolbs.com.evil.test/x <b>no</b>" onNavigate={onNavigate} />);
+    fireEvent.click(screen.getByRole('button'));
+    expect(onNavigate).toHaveBeenCalledWith('contact');
+    expect(screen.getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(['https://persolbs.com/a']);
+    expect(document.querySelector('b')).toBeNull();
+  });
+
+  it('types the newest reply out and keeps links working afterwards', async () => {
+    const onNavigate = vi.fn();
+    render(<ReplyText lang="en" text="See /?view=contact now" onNavigate={onNavigate} typing />);
+    await waitFor(() => expect(screen.getByText(/See/)).toBeTruthy());
+    await waitFor(() => expect(fireEvent.click(screen.getByRole('button'))).toBeTruthy());
+    expect(onNavigate).toHaveBeenCalledWith('contact');
   });
 });
 
@@ -223,6 +258,7 @@ describe('modals render when open (and stay closed otherwise)', () => {
         <ContactView lang="en" onOpenProposalModal={noop} />
       </DeviceModeContext.Provider>
     );
+    fireEvent.click(screen.getByRole('button', { name: 'Send a message' }));
     const form = [...container.querySelectorAll('form')].find((f) => f.querySelector('textarea'));
     const inputs = form.querySelectorAll('input');
     ['Test User', 'a@b.co', 'Test', '09123456789'].forEach((value, i) => fireEvent.change(inputs[i], { target: { value } }));
@@ -269,5 +305,18 @@ describe('modals render when open (and stay closed otherwise)', () => {
   it('SystemInspectorModal opens and survives a failing fetch', async () => {
     render(<SystemInspectorModal isOpen onClose={noop} lang="fa" theme="dark" metrics={sampleMetrics} />);
     expect(screen.getAllByRole('button').length).toBeGreaterThan(0);
+  });
+
+  it('StatusLed renders the live dot', () => {
+    const { container } = render(<StatusLed />);
+    expect(container.querySelector(".status-led")).toBeTruthy();
+  });
+
+  it('DecodeTitle shows the text and keeps it after hover decoding', () => {
+    render(<DecodeTitle text="Enterprise Intelligence" />);
+    const el = screen.getByText("Enterprise Intelligence");
+    fireEvent.mouseEnter(el);
+    expect(el.tagName).toBe("SPAN");
+    expect(screen.getByText(/Enterprise Intelligence|#/)).toBeTruthy();
   });
 });

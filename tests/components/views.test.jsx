@@ -10,7 +10,6 @@ import { AiSolutionsView } from '../../src/views/AiSolutionsView';
 import { BiSolutionsView } from '../../src/views/BiSolutionsView';
 import { WebAppsView } from '../../src/views/WebAppsView';
 import { BpmSolutionsView } from '../../src/views/BpmSolutionsView';
-import { ProjectsView } from '../../src/views/ProjectsView';
 import { BlogView } from '../../src/views/BlogView';
 import { ContactView } from '../../src/views/ContactView';
 
@@ -27,9 +26,8 @@ describe('views render', () => {
       setCurrentTab: noop,
       onOpenAiPortal: noop,
       onOpenProposalModal: noop,
-      onSelectArticle: noop,
     });
-    expectText(container, /پارسال|persol/i);
+    expectText(container, /پرسال|persol/i);
     expect(screen.getAllByRole('button').length).toBeGreaterThan(0);
   });
 
@@ -68,11 +66,6 @@ describe('views render', () => {
       onOpenCatalogModal: noop,
     });
     expectText(container, /BPM|فرآیند/i);
-  });
-
-  it('ProjectsView renders the client projects list', () => {
-    const { container } = renderView(ProjectsView, { lang: 'fa', onOpenProposalModal: noop });
-    expectText(container, /پروژه|project/i);
   });
 
   it('BlogView renders the blog post list', () => {

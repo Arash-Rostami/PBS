@@ -1,23 +1,12 @@
 import { useState, useRef, useEffect } from "react";
 import { pickLang, t, withText } from "../lib/lang";
-import {
-  Bot,
-  Smartphone,
-  Monitor,
-  Globe,
-  Sun,
-  Moon,
-  Palette,
-  Layers,
-  Check,
-  Video,
-  Zap
-} from "lucide-react";
+import { IconArt } from "./IconArt";
 import { PBMonogramLogo } from "./PBMonogramLogo";
 import { ShareButton } from "./ShareButton";
 import { useAnimatedPresence } from "../hooks/useAnimatedPresence";
 import { COLOR_THEMES } from "../data/colorThemes";
 import { BACKGROUND_PATTERNS } from "../data/backgroundPatterns";
+import { COMPACT_BUTTON } from "../lib/ui";
 const PatternPreviewGlyph = ({ id }) => {
   return <svg
     viewBox="0 0 24 24"
@@ -49,6 +38,7 @@ const Menu = ({ open, className, children }) => {
   const { shouldRender, isClosing } = useAnimatedPresence(open);
   return shouldRender ? <div className={`${className} ${isClosing ? "os-packet-out" : "os-packet-in"}`}>{children}</div> : null;
 };
+const DEVICE_MODES = [["mobile", "smartphone", "App", "header.mobile_screen_app_frame"], ["expanded", "dashboard", "Dash", "header.expanded_dashboard_view"]];
 const Header = ({
   currentTab,
   setCurrentTab,
@@ -64,7 +54,9 @@ const Header = ({
   setDeviceMode,
   onOpenAiPortal,
   lite,
-  onToggleLite
+  onToggleLite,
+  textScale,
+  onToggleTextSize
 }) => {
   const [isThemeMenuOpen, setIsThemeMenuOpen] = useState(false);
   const [isBgMenuOpen, setIsBgMenuOpen] = useState(false);
@@ -107,7 +99,7 @@ const Header = ({
     }}
   />
 
-      <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
+      <div className="px-2 sm:px-4">
         <div className="flex items-center justify-between gap-2 h-16">
           
 
@@ -137,27 +129,17 @@ const Header = ({
 
 
             <div role="group" aria-label={t(lang, "a11y.device_view")} className={`hidden sm:flex items-center h-[30px] p-0.5 rounded-lg border text-[11px] shrink-0 ${theme === "light" ? "bg-slate-100 border-slate-300" : "bg-slate-900/90 border-slate-800"}`}>
-              <button
+              {DEVICE_MODES.map(([mode, icon, label, hint]) => <button
+    key={mode}
     type="button"
-    onClick={() => setDeviceMode("mobile")}
-    aria-pressed={deviceMode === "mobile"}
-    className={`h-full min-w-[54px] px-2 rounded-lg flex items-center justify-center gap-1 transition cursor-pointer ${deviceMode === "mobile" ? theme === "light" ? "bg-slate-300 text-slate-900 font-bold border border-slate-400" : "bg-slate-700 text-white border border-slate-500 font-bold" : theme === "light" ? "text-slate-600 hover:text-slate-900" : "text-slate-400 hover:text-white"}`}
-    title={t(lang, "header.mobile_screen_app_frame")}
+    onClick={() => setDeviceMode(mode)}
+    aria-pressed={deviceMode === mode}
+    className={`h-full min-w-[56px] px-2 rounded-lg flex items-center justify-center gap-1 transition cursor-pointer ${deviceMode === mode ? theme === "light" ? "bg-slate-300 text-slate-900 font-bold border border-slate-400" : "bg-slate-700 text-white border border-slate-500 font-bold" : theme === "light" ? "text-slate-600 hover:text-slate-900" : "text-slate-400 hover:text-white"}`}
+    title={t(lang, hint)}
   >
-                <Smartphone className="w-3.5 h-3.5 shrink-0" />
-                <span className="text-[11px] font-mono">App</span>
-              </button>
-
-              <button
-    type="button"
-    onClick={() => setDeviceMode("expanded")}
-    aria-pressed={deviceMode === "expanded"}
-    className={`h-full min-w-[56px] px-2 rounded-lg flex items-center justify-center gap-1 transition cursor-pointer ${deviceMode === "expanded" ? theme === "light" ? "bg-slate-300 text-slate-900 font-bold border border-slate-400" : "bg-slate-700 text-white border border-slate-500 font-bold" : theme === "light" ? "text-slate-600 hover:text-slate-900" : "text-slate-400 hover:text-white"}`}
-    title={t(lang, "header.expanded_dashboard_view")}
-  >
-                <Monitor className="w-3.5 h-3.5 shrink-0" />
-                <span className="text-[11px] font-mono">Dash</span>
-              </button>
+                <IconArt name={icon} size="xs" still />
+                <span className="text-[11px] font-mono">{label}</span>
+              </button>)}
             </div>
 
 
@@ -166,10 +148,27 @@ const Header = ({
 
             <div className="hidden sm:block">
               <button type="button" onClick={onToggleLite} aria-pressed={lite === true} className={utilityBtnClass} title={t(lang, lite ? "videos.full" : "videos.lite")} aria-label={t(lang, lite ? "videos.full" : "videos.lite")}>
-                {lite ? <Video className="w-3.5 h-3.5 shrink-0 opacity-85" /> : <Zap className="w-3.5 h-3.5 shrink-0 opacity-85" />}
+                {lite ? <IconArt name="video" size="xs" still className="opacity-85" /> : <IconArt name="zap" size="xs" still className="opacity-85" />}
                 <span className="hidden xl:inline text-[11px] font-bold">{t(lang, lite ? "videos.full" : "videos.lite")}</span>
               </button>
             </div>
+
+            <div className="hidden sm:block">
+              <a href="https://persolbs.com/" target="_blank" rel="noopener noreferrer" className={utilityBtnClass} title={t(lang, "header.legacy_site")} aria-label={t(lang, "header.legacy_site")}>
+                <IconArt name="external" size="xs" still className="opacity-85" />
+                <span className="hidden xl:inline text-[11px] font-bold">{t(lang, "header.legacy_site")}</span>
+              </a>
+            </div>
+
+            <button
+    type="button"
+    onClick={onToggleTextSize}
+    aria-pressed={textScale === "large"}
+    className={utilityBtnClass}
+    title={t(lang, "header.text_size")}
+  >
+              <span className="font-mono text-[11px] font-bold">{textScale === "large" ? "A" : "A+"}</span>
+            </button>
 
 
             <button
@@ -178,7 +177,7 @@ const Header = ({
     className={utilityBtnClass}
     title={t(lang, "header.switch_language")}
   >
-              <Globe className="hidden sm:block w-3.5 h-3.5 shrink-0 opacity-85" />
+              <IconArt name="globe" size="xs" still className="hidden sm:block opacity-85" />
               <span lang={pickLang(lang, "en", "fa")} className="font-mono text-[11px] font-bold">{t(lang, "app.switch_label")}</span>
             </button>
 
@@ -191,10 +190,10 @@ const Header = ({
     aria-label={t(lang, theme === "dark" ? "header.theme_to_light" : "header.theme_to_dark")}
   >
               {theme === "dark" ? <>
-                  <Sun className="w-3.5 h-3.5 shrink-0 opacity-85" />
+                  <IconArt name="sun" size="xs" still className="opacity-85" />
                   <span className="hidden lg:inline text-[11px] font-bold">{t(lang, "header.light")}</span>
                 </> : <>
-                  <Moon className="w-3.5 h-3.5 shrink-0 opacity-85" />
+                  <IconArt name="moon" size="xs" still className="opacity-85" />
                   <span className="hidden lg:inline text-[11px] font-bold">{t(lang, "header.dark")}</span>
                 </>}
             </button>
@@ -212,7 +211,7 @@ const Header = ({
     title={t(lang, "header.select_site_color_theme")}
     aria-label={t(lang, "header.select_site_color_theme")}
   >
-                <Palette className="w-3.5 h-3.5 shrink-0 opacity-85" />
+                <IconArt name="palette" size="xs" still className="opacity-85" />
                 <span className="hidden lg:inline text-[11px] font-bold">
                   {t(lang, "header.theme")}
                 </span>
@@ -249,7 +248,7 @@ const Header = ({
     />
                             <span>{option.name}</span>
                           </div>
-                          {isSelected && <Check className="w-3.5 h-3.5 shrink-0" style={{ color: option.swatch }} />}
+                          {isSelected && <IconArt name="check" size="xs" still style={{ color: option.swatch }} />}
                         </button>;
   })}
                   </div>
@@ -269,7 +268,7 @@ const Header = ({
     title={t(lang, "header.select_system_canvas_background")}
     aria-label={t(lang, "header.select_system_canvas_background")}
   >
-                <Layers className="w-3.5 h-3.5 shrink-0 opacity-85" />
+                <IconArt name="layers" size="xs" still className="opacity-85" />
                 <span className="hidden lg:inline text-[11px] font-bold">
                   {t(lang, "header.canvas")}
                 </span>
@@ -307,7 +306,7 @@ const Header = ({
                               </span>
                             </div>
                           </div>
-                          {isSelected && <Check className="w-3.5 h-3.5 shrink-0" style={{ color: "var(--theme-accent)" }} />}
+                          {isSelected && <IconArt name="check" size="xs" still style={{ color: "var(--theme-accent)" }} />}
                         </button>;
   })}
                   </div>
@@ -319,9 +318,9 @@ const Header = ({
     type="button"
     onClick={onOpenAiPortal}
     aria-label={t(lang, "header.ai_portal")}
-    className="h-[30px] px-3 rounded-lg bg-gradient-to-r from-slate-100 via-slate-200 to-slate-300 hover:from-white hover:to-slate-200 text-slate-950 font-bold text-[11px] flex items-center justify-center gap-1.5 border border-slate-300 shadow-sm transition cursor-pointer font-sans shrink-0 whitespace-nowrap"
+    className={COMPACT_BUTTON}
   >
-              <Bot className="w-3.5 h-3.5 text-slate-900 shrink-0" />
+              <IconArt name="bot" size="xs" still className="text-slate-900" />
               <span className="hidden lg:inline">{t(lang, "header.ai_portal")}</span>
             </button>
           </div>

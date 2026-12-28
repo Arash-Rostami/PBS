@@ -1,35 +1,31 @@
 import React, { useState } from "react";
-import { pickLang, t } from "../lib/lang";
-import {
-  MapPin,
-  Phone,
-  Mail,
-  Download,
-  Send,
-  ChevronUp,
-  ChevronDown,
-  Keyboard
-} from "lucide-react";
+import { pickLang, t, toLocalizedDigits } from "../lib/lang";
+import { IconArt } from "./IconArt";
 import { PBMonogramLogo } from "./PBMonogramLogo";
+import { CONTACT, LINKEDIN_URL } from "../lib/option";
+import { VIEW_IDS } from "../lib/views";
 import { SystemClock } from "./SystemClock";
-import { ClientOnly, useSecure } from "./ClientOnly";
+import { ClientOnly } from "./ClientOnly";
 import { SystemResourceMonitor, SystemInspectorModal, useSystemResourceMetrics } from "./SystemResourceMonitor";
 import { useAnimatedPresence } from "../hooks/useAnimatedPresence";
 const focusOnMount = (node) => node?.focus({ preventScroll: true });
+const slideBtn = (isLight, disabled) => `min-h-8 min-w-8 justify-center py-1 px-2.5 rounded-lg border text-[11px] flex items-center gap-1 transition-colors cursor-pointer ${disabled ? "opacity-30 cursor-not-allowed" : ""} ${isLight ? "bg-slate-200 hover:bg-slate-300 border-slate-300 text-slate-900" : "bg-slate-800 hover:bg-slate-700 border-slate-700 text-slate-200"}`;
 const Footer = ({
   lang,
   theme,
   setCurrentTab,
   onOpenProposalModal,
   onOpenCatalogModal,
-  onOpenShortcuts
+  onOpenShortcuts,
+  slideControls,
+  onOpenSidebar
 }) => {
   const [isExpanded, setIsExpanded] = useState(false);
   const [isInspectorOpen, setIsInspectorOpen] = useState(false);
   const { shouldRender: shouldRenderDrawer, isClosing: isClosingDrawer } = useAnimatedPresence(isExpanded);
-  const secure = useSecure();
   const resourceMetrics = useSystemResourceMetrics();
   const isLight = theme === "light";
+  const heading = `font-bold ${pickLang(lang, "border-r-2 pr-2", "border-l-2 pl-2")} ${isLight ? "text-slate-900 border-slate-400" : "text-slate-200 border-slate-500"}`;
   const toggleRef = React.useRef(null);
   React.useEffect(() => {
     if (!isExpanded) return;
@@ -64,7 +60,7 @@ const Footer = ({
 
 
             <div className="space-y-2">
-              <h2 className={`font-bold ${pickLang(lang, "border-r-2 pr-2", "border-l-2 pl-2")} ${isLight ? "text-slate-900 border-slate-400" : "text-slate-200 border-slate-500"}`}>
+              <h2 className={heading}>
                 {t(lang, "footer.quick_actions")}
               </h2>
               <div data-quick-actions className="flex flex-wrap gap-2 pt-1">
@@ -76,7 +72,7 @@ const Footer = ({
     }}
     className={`py-2 px-3 rounded-lg border text-xs flex items-center gap-2 transition-colors cursor-pointer ${isLight ? "bg-slate-200 hover:bg-slate-300 text-slate-900 border-slate-300 font-medium" : "bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700"}`}
   >
-                  <Send className={`w-3.5 h-3.5 ${isLight ? "text-slate-700" : "text-slate-300"}`} />
+                  <IconArt name="send" size="xs" still className={`${isLight ? "text-slate-700" : "text-slate-300"}`} />
                   <span>{t(lang, "footer.request_proposal")}</span>
                 </button>
                 <button
@@ -86,7 +82,7 @@ const Footer = ({
     }}
     className={`py-2 px-3 rounded-lg border text-xs flex items-center gap-2 transition-colors cursor-pointer ${isLight ? "bg-white hover:bg-slate-200 text-slate-800 border-slate-300" : "bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-800"}`}
   >
-                  <Download className={`w-3.5 h-3.5 ${isLight ? "text-slate-700" : "text-slate-300"}`} />
+                  <IconArt name="download" size="xs" still className={`${isLight ? "text-slate-700" : "text-slate-300"}`} />
                   <span>{t(lang, "footer.download_catalog")}</span>
                 </button>
               </div>
@@ -94,45 +90,43 @@ const Footer = ({
 
 
             <div className="space-y-2">
-              <h2 className={`font-bold ${pickLang(lang, "border-r-2 pr-2", "border-l-2 pl-2")} ${isLight ? "text-slate-900 border-slate-400" : "text-slate-200 border-slate-500"}`}>
+              <h2 className={heading}>
                 {t(lang, "footer.contact_center")}
               </h2>
               <div className={`space-y-1.5 text-[11px] font-mono ${isLight ? "text-slate-600" : "text-slate-400"}`}>
                 <div className="flex items-center gap-2">
-                  <MapPin className={`w-3.5 h-3.5 shrink-0 ${isLight ? "text-slate-500" : "text-slate-400"}`} />
+                  <IconArt name="location" size="xs" />
                   <span>{t(lang, "footer.tehran_elahiyeh_bidar_st")}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Phone className={`w-3.5 h-3.5 shrink-0 ${isLight ? "text-slate-500" : "text-slate-400"}`} />
-                  <a href="tel:02179885" dir="ltr" className={`transition-colors ${isLight ? "hover:text-slate-950" : "hover:text-white"}`}>02179885 (106)</a>
+                  <IconArt name="call" size="xs" />
+                  <a href={`tel:${CONTACT.localPhone}`} dir="ltr" className={`transition-colors ${isLight ? "hover:text-slate-950" : "hover:text-white"}`}>{CONTACT.localPhone} ({CONTACT.extension})</a>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Mail className={`w-3.5 h-3.5 shrink-0 ${isLight ? "text-slate-500" : "text-slate-400"}`} />
-                  <a href="mailto:info@persolbs.com" className={`transition-colors ${isLight ? "hover:text-slate-950" : "hover:text-white"}`}>info@persolbs.com</a>
+                  <IconArt name="mail" size="xs" />
+                  <a href={`mailto:${CONTACT.email}`} className={`transition-colors ${isLight ? "hover:text-slate-950" : "hover:text-white"}`}>{CONTACT.email}</a>
+                </div>
+                <div className="flex items-center gap-2">
+                  <IconArt name="external" size="xs" />
+                  <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className={`transition-colors ${isLight ? "hover:text-slate-950" : "hover:text-white"}`}>{t(lang, "visit.linkedin")}</a>
                 </div>
               </div>
             </div>
 
 
-            <div className="space-y-2">
-              <h2 className={`font-bold ${pickLang(lang, "border-r-2 pr-2", "border-l-2 pl-2")} ${isLight ? "text-slate-900 border-slate-400" : "text-slate-200 border-slate-500"}`}>
-                {t(lang, "footer.terminal_telemetry")}
+            <nav aria-label={t(lang, "visit.sitemap")} className="space-y-2">
+              <h2 className={heading}>
+                {t(lang, "visit.sitemap")}
               </h2>
-              <div dir="ltr" lang="en" className={`p-2.5 rounded-lg border text-[11px] font-mono space-y-1 ${isLight ? "bg-white border-slate-300 text-slate-600 shadow-sm" : "bg-slate-950 border-slate-800 text-slate-400"}`}>
-                <div className="flex justify-between">
-                  <span>SSL STATUS:</span>
-                  <span className={`font-bold ${isLight ? "text-slate-900" : "text-slate-300"}`}>{secure ? "256-BIT ENCRYPTED" : "NOT ENCRYPTED"}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span>TERMINAL OS:</span>
-                  <span className={`font-semibold ${isLight ? "text-slate-800" : "text-slate-200"}`}>PERSOL OS v4.2</span>
-                </div>
-                <div className="flex justify-between">
-                  <span>FRAMEWORK:</span>
-                  <span className={`font-semibold ${isLight ? "text-slate-800" : "text-slate-300"}`}>NEXT 16 + REACT 19</span>
-                </div>
-              </div>
-            </div>
+              <ul className="grid grid-cols-2 gap-1.5 text-[11px]">
+                {VIEW_IDS.map((id) => <li key={id}>
+                    <button type="button" onClick={() => { setIsExpanded(false); setCurrentTab(id); }} className={`w-full flex items-center gap-1.5 py-1 cursor-pointer transition-colors ${isLight ? "text-slate-600 hover:text-slate-950" : "text-slate-400 hover:text-white"}`}>
+                      <IconArt name={pickLang(lang, "chevron-left", "chevron-right")} size="xs" still />
+                      <span>{t(lang, `content.nav.${id}.label`)}</span>
+                    </button>
+                  </li>)}
+              </ul>
+            </nav>
 
           </div>
         </div>}
@@ -142,6 +136,16 @@ const Footer = ({
         
 
         <div className="flex items-center gap-1.5 sm:gap-3">
+          {onOpenSidebar && <button
+    type="button"
+    onClick={onOpenSidebar}
+    aria-label={t(lang, "a11y.toggle_dock")}
+    title={t(lang, "a11y.toggle_dock")}
+    className={`sm:hidden flex items-center px-2 py-1 rounded-lg border transition-colors cursor-pointer ${isLight ? "bg-white hover:bg-slate-200 border-slate-300 text-slate-800 shadow-xs" : "bg-slate-900 hover:bg-slate-800 border-slate-700 text-slate-300 hover:text-white"}`}
+  >
+            <IconArt name={pickLang(lang, "panel-right-open", "panel-left-open")} size="xs" still />
+          </button>}
+
           <button
     ref={toggleRef}
     aria-expanded={isExpanded}
@@ -152,10 +156,10 @@ const Footer = ({
     className={`flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded-lg border text-[11px] transition-colors cursor-pointer ${isLight ? "bg-white hover:bg-slate-200 border-slate-300 text-slate-800 hover:text-slate-950 shadow-xs" : "bg-slate-900 hover:bg-slate-800 border-slate-700 text-slate-300 hover:text-white"}`}
   >
             <span className="font-bold whitespace-nowrap"><span className="hidden sm:inline">PERSOL </span>TERMINAL</span>
-            {isExpanded ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronUp className="w-3.5 h-3.5" />}
+            {isExpanded ? <IconArt name="chevron-down" size="xs" still /> : <IconArt name="chevron-up" size="xs" still />}
           </button>
 
-          <div className={`flex items-center gap-1.5 border-e pe-1.5 sm:pe-3 sm:me-1 ${isLight ? "border-slate-300" : "border-slate-800"}`}>
+          <div className={`hidden sm:flex items-center gap-1.5 border-e pe-1.5 sm:pe-3 sm:me-1 ${isLight ? "border-slate-300" : "border-slate-800"}`}>
             <ClientOnly fallback={<span aria-hidden="true" className="h-[26px] w-[90px] lg:w-[156px]" />}>
             <SystemResourceMonitor
     lang={lang}
@@ -179,15 +183,45 @@ const Footer = ({
     aria-label={t(lang, "footer.keyboard_shortcuts_2")}
     className={`hidden sm:flex items-center gap-1 px-2 py-1 rounded-lg border text-[11px] font-mono transition-colors cursor-pointer ${isLight ? "bg-white/90 hover:bg-slate-200 border-slate-300 text-slate-700 hover:text-slate-950 shadow-xs" : "bg-slate-900/90 hover:bg-slate-800 border-slate-800 text-slate-300 hover:text-white"}`}
   >
-                <Keyboard className="w-3.5 h-3.5 shrink-0" />
+                <IconArt name="keyboard" size="xs" still />
                 <span className="font-bold">?</span>
               </button>}
           </div>
 
           <p className="hidden lg:block text-[11px] text-slate-400">
-            © 2026 {t(lang, "footer.persol_group")}
+            © {new Date().getFullYear()} {t(lang, "footer.persol_group")}
           </p>
         </div>
+
+
+        {slideControls && (
+          <div className={`sm:hidden flex items-center gap-1.5 px-2 border-x ${isLight ? "border-slate-300" : "border-slate-800"}`}>
+            <button
+              type="button"
+              onClick={slideControls.prev}
+              disabled={slideControls.index === 0}
+              aria-label={t(lang, "a11y.previous_slide")}
+              title={`${t(lang, "a11y.previous_slide")} (↑)`}
+              className={slideBtn(isLight, slideControls.index === 0)}
+            >
+              <IconArt name="chevron-up" size="xs" still />
+            </button>
+            <span dir="ltr" className="text-[10px] font-mono tabular-nums font-bold text-slate-400 tracking-tight">
+              {String(slideControls.index + 1).padStart(2, "0")}/{String(slideControls.total).padStart(2, "0")}
+            </span>
+            <span role="status" className="sr-only">{`${t(lang, "a11y.slide")} ${toLocalizedDigits(slideControls.index + 1, lang)} / ${toLocalizedDigits(slideControls.total, lang)}`}</span>
+            <button
+              type="button"
+              onClick={slideControls.next}
+              disabled={slideControls.index === slideControls.total - 1}
+              aria-label={t(lang, "a11y.next_slide")}
+              title={`${t(lang, "a11y.next_slide")} (↓)`}
+              className={slideBtn(isLight, slideControls.index === slideControls.total - 1)}
+            >
+              <IconArt name="chevron-down" size="xs" still />
+            </button>
+          </div>
+        )}
 
 
         <div className="flex items-center gap-1 sm:gap-2">
@@ -196,7 +230,7 @@ const Footer = ({
     aria-label={t(lang, "footer.proposal")}
     className={`min-h-8 min-w-8 justify-center py-1 px-2.5 rounded-lg border font-bold text-[11px] sm:min-h-0 flex items-center gap-1 transition-colors cursor-pointer ${isLight ? "bg-slate-200 hover:bg-slate-300 border-slate-300 text-slate-900" : "bg-slate-800 hover:bg-slate-700 border-slate-700 text-slate-200"}`}
   >
-            <Send className={`w-3 h-3 ${isLight ? "text-slate-700" : "text-slate-300"}`} />
+            <IconArt name="send" size="xs" still className={`${isLight ? "text-slate-700" : "text-slate-300"}`} />
             <span className="hidden sm:inline whitespace-nowrap">{t(lang, "footer.proposal")}</span>
           </button>
 
@@ -205,12 +239,14 @@ const Footer = ({
     aria-label={t(lang, "footer.catalog")}
     className={`min-h-8 min-w-8 justify-center py-1 px-2.5 rounded-lg border text-[11px] sm:min-h-0 flex items-center gap-1 transition-colors cursor-pointer ${isLight ? "bg-white hover:bg-slate-200 border-slate-300 text-slate-800" : "bg-slate-900 hover:bg-slate-800 border-slate-800 text-slate-300"}`}
   >
-            <Download className={`w-3 h-3 ${isLight ? "text-slate-600" : "text-slate-400"}`} />
+            <IconArt name="download" size="xs" still className={`${isLight ? "text-slate-600" : "text-slate-400"}`} />
             <span className="hidden sm:inline">{t(lang, "footer.catalog")}</span>
           </button>
 
           <ClientOnly fallback={<span aria-hidden="true" className="h-[26px] w-[93px] sm:w-[245px]" />}>
-            <SystemClock lang={lang} theme={theme} />
+            <div className="hidden sm:block">
+              <SystemClock lang={lang} theme={theme} />
+            </div>
           </ClientOnly>
         </div>
 

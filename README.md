@@ -54,7 +54,9 @@ src/
 ├── views/        # Page-level views (switched inside App.jsx)
 ├── data/         # Content, themes, navigation
 ├── hooks/        # Custom React hooks
-├── services/     # Server-side logic (ChatService, TelemetryService)
+├── lang/         # Persian and English text, blog articles
+├── lib/          # Shared helpers and styles
+├── services/     # Server-side logic (chat, leads, SEO, database)
 └── styles/       # Global styles & theme variables
 ```
 
@@ -63,7 +65,8 @@ src/
 | Method | Route | Description |
 |---|---|---|
 | POST | `/api/chat` | AI assistant chat (AI + fallback) |
-| POST | `/api/proposal` | Register a proposal request |
+| POST | `/api/proposal` | Register a proposal, message or meeting booking |
+| GET | `/api/booking` | Taken meeting slots |
 | POST | `/api/catalog` | Send catalog download link |
 | GET | `/api/system-info` | Non-sensitive server telemetry |
 

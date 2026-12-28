@@ -28,4 +28,6 @@ if (typeof window !== 'undefined' && !window.matchMedia) {
 }
 global.fetch = () => Promise.resolve({ ok: false, status: 503, json: () => Promise.resolve({}) });
 
+afterEach(() => globalThis.localStorage?.clear());
+
 if (typeof Element !== 'undefined') Element.prototype.scrollIntoView = () => {};

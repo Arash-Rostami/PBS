@@ -9,7 +9,6 @@ const DESCRIPTIONS = {
   'bi-solutions': 'bi.persol_bi_system_seamlessly',
   'web-apps': 'webapps.body',
   'bpm-solutions': 'bpm.our_bpm_bpms_solutions',
-  projects: 'projects.explore_our_track_record',
   blog: 'blog.curated_articles_career_matrices',
   contact: 'contact.get_in_touch_with',
 };

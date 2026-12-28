@@ -1,61 +1,45 @@
-import {
-  LayoutGrid,
-  Cpu,
-  BarChart2,
-  Layout,
-  GitMerge,
-  FolderKanban,
-  FileText,
-  PhoneCall
-} from "lucide-react";
 const SIDEBAR_NAV_ITEMS = [
   {
     id: "home",
-    icon: LayoutGrid,
+    icon: "grid",
     code: "01",
     shortcutKey: "1"
   },
   {
-    id: "ai-solutions",
-    icon: Cpu,
+    id: "web-apps",
+    icon: "web-apps",
     code: "02",
     shortcutKey: "2"
   },
   {
-    id: "bi-solutions",
-    icon: BarChart2,
+    id: "ai-solutions",
+    icon: "ai-solutions",
     code: "03",
     shortcutKey: "3"
   },
   {
-    id: "web-apps",
-    icon: Layout,
+    id: "bi-solutions",
+    icon: "bi-solutions",
     code: "04",
     shortcutKey: "4"
   },
   {
     id: "bpm-solutions",
-    icon: GitMerge,
+    icon: "bpm-solutions",
     code: "05",
     shortcutKey: "5"
   },
   {
-    id: "projects",
-    icon: FolderKanban,
+    id: "blog",
+    icon: "document",
     code: "06",
     shortcutKey: "6"
   },
   {
-    id: "blog",
-    icon: FileText,
+    id: "contact",
+    icon: "call",
     code: "07",
     shortcutKey: "7"
-  },
-  {
-    id: "contact",
-    icon: PhoneCall,
-    code: "08",
-    shortcutKey: "8"
   }
 ];
 const isTypingTarget = (target) => {

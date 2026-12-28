@@ -1,11 +1,11 @@
+import { BLOG_POSTS } from '../data/persolContent';
 import { PRODUCTS } from '../data/products';
 import { t } from '../lib/lang';
+import { CONTACT, LINKEDIN_URL } from '../lib/option';
 import { SITE_URL, VIEW_IDS, viewMeta, viewUrl } from '../lib/views';
 
 const LOGO = '/products/shared/logos/persol.png';
-const EMAIL = 'info@persolbs.com';
-const PHONE = '+982179885';
-const SERVICE_VIEWS = ['ai-solutions', 'bi-solutions', 'web-apps', 'bpm-solutions'];
+const SERVICE_VIEWS = ['web-apps', 'ai-solutions', 'bi-solutions', 'bpm-solutions'];
 
 const absolute = (url) => new URL(url, SITE_URL).href;
 
@@ -14,12 +14,13 @@ const clip = (text, max = 160) => (text.length <= max ? text : `${text.slice(0, 
 const organization = () => ({
   '@type': 'Organization',
   '@id': `${SITE_URL}/#organization`,
-  name: t('en', 'app.brand'),
+  name: t('en', 'app.title'),
   alternateName: t('fa', 'app.brand'),
   url: SITE_URL,
   logo: absolute(LOGO),
-  email: EMAIL,
-  telephone: PHONE,
+  email: CONTACT.email,
+  telephone: CONTACT.phone,
+  sameAs: [LINKEDIN_URL],
   address: { '@type': 'PostalAddress', streetAddress: t('fa', 'contact.tehran_elahiyeh_bidar_st'), addressLocality: 'Tehran', addressCountry: 'IR' },
 });
 
@@ -85,15 +86,17 @@ export const SeoService = {
     const pages = VIEW_IDS.map((id) => `- [${t('en', `content.nav.${id}.label`)} / ${t('fa', `content.nav.${id}.label`)}](${absolute(viewUrl(id))}): ${viewMeta(id, 'en').description}`);
     const products = Object.keys(PRODUCTS).map((id) => `- [${t('en', `products.${id}.name`)}](${absolute(`/products/${id}.html`)})`);
     return [
-      `# ${t('en', 'app.brand')} (${t('fa', 'app.brand')})`,
+      `# ${t('en', 'app.title')} (${t('fa', 'app.brand')})`,
       `> ${viewMeta('', 'en').description}`,
       'The site is in Persian, with an English mode.',
       '## Pages',
       pages.join('\n'),
+      `## Articles (read at ${absolute(viewUrl('blog'))})`,
+      BLOG_POSTS.map(({ id }) => `- ${t('en', `content.posts.${id}.title`)}: ${t('en', `content.posts.${id}.summary`)}`).join('\n'),
       '## Products',
       products.join('\n'),
       '## Contact',
-      `- Email: ${EMAIL}\n- Phone: ${PHONE} (ext. 106)\n- Address: ${t('en', 'contact.tehran_elahiyeh_bidar_st')}`,
+      `- Email: ${CONTACT.email}\n- Phone: ${CONTACT.phone} (ext. ${CONTACT.extension})\n- Address: ${t('en', 'contact.tehran_elahiyeh_bidar_st')}\n- Hours: ${t('en', 'contact.sat_wed_08_30')}\n- LinkedIn: ${LINKEDIN_URL}`,
       '',
     ].join('\n\n');
   },

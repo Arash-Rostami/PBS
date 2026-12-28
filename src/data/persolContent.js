@@ -1,12 +1,14 @@
 const PERSOL_CLIENTS = [
-  { logoTag: "SZB" },
-  { logoTag: "SSZ" },
-  { logoTag: "PSR" },
-  { logoTag: "ADM" },
-  { logoTag: "SNP" },
-  { logoTag: "ZRN" },
-  { logoTag: "GSH" },
-  { logoTag: "NKH" }
+  { logoTag: "SZB", logo: "/clients/saziba.webp" },
+  { logoTag: "SSZ", logo: "/clients/saze-sazan.webp" },
+  { logoTag: "PSR", logo: "/clients/persore.webp" },
+  { logoTag: "ADM", logo: "/clients/admont.webp" },
+  { logoTag: "SNP", logo: "/clients/sina-protein.webp" },
+  { logoTag: "ZRN", logo: "/clients/zarrin-roya.webp" },
+  { logoTag: "PSL", logo: "/clients/persol.webp" },
+  { logoTag: "NKH", logo: "/clients/nakhla.webp" },
+  { logoTag: "GTI", logo: "/clients/gooshtiran.webp" },
+  { logoTag: "LQM", logo: "/clients/liquimoly.webp" }
 ];
 const CORE_VALUES = [
   {
@@ -28,6 +30,11 @@ const CORE_VALUES = [
 ];
 const MAIN_SERVICES = [
   {
+    id: "web-apps",
+    iconName: "Layout",
+    tabKey: "web-apps"
+  },
+  {
     id: "ai-solutions",
     iconName: "Bot",
     tabKey: "ai-solutions"
@@ -36,11 +43,6 @@ const MAIN_SERVICES = [
     id: "bi-solutions",
     iconName: "BarChart2",
     tabKey: "bi-solutions"
-  },
-  {
-    id: "web-apps",
-    iconName: "Layout",
-    tabKey: "web-apps"
   },
   {
     id: "bpm-solutions",
@@ -67,20 +69,17 @@ const AI_AGENT_BENEFITS = [
   }
 ];
 const AI_ADVANTAGES_14 = [
-  { id: 1, category: "cost" },
   { id: 2, category: "speed" },
-  { id: 3, category: "quality" },
-  { id: 4, category: "quality" },
+  { id: 4, category: "cost" },
   { id: 5, category: "quality" },
-  { id: 6, category: "speed" },
-  { id: 7, category: "quality" },
+  { id: 6, category: "cost" },
   { id: 8, category: "quality" },
   { id: 9, category: "speed" },
   { id: 10, category: "security" },
   { id: 11, category: "quality" },
   { id: 12, category: "speed" },
-  { id: 13, category: "quality" },
-  { id: 14, category: "quality" }
+  { id: 13, category: "security" },
+  { id: 14, category: "security" }
 ];
 const AI_IMPLEMENTATION_STEPS = [
   {
@@ -98,6 +97,10 @@ const AI_IMPLEMENTATION_STEPS = [
 ];
 const BLOG_POSTS = [
   {
+    id: "post-4",
+    slug: "از-saas-تا-aaas"
+  },
+  {
     id: "post-1",
     slug: "از-سنجه-تا-شاخص-کلیدی-عملکرد"
   },
@@ -110,77 +113,39 @@ const BLOG_POSTS = [
     slug: "نگاهی-بر-دانش-تخصص-و-مشاغل-حوزه-تحلیل-داده"
   }
 ];
-const PERSOL_PROJECTS = [
-  {
-    id: "proj-1",
-    completionRate: 100,
-    tags: ["Power BI", "SQL Server", "BPM", "AI Forecasting"]
-  },
-  {
-    id: "proj-2",
-    completionRate: 90,
-    tags: ["NLP", "Gemini AI", "24/7 Agent", "CRM Link"]
-  },
-  {
-    id: "proj-3",
-    completionRate: 100,
-    tags: ["React", "Express", "BPMN", "Fast Analytics"]
-  },
-  {
-    id: "proj-4",
-    completionRate: 95,
-    tags: ["Power BI", "Data Analytics", "KPI Monitor"]
-  }
-];
 const PERSOL_METRICS = [
   {
     id: "users",
-    value: "+1",
+    value: 300,
     isPositive: true,
     icon: "Users"
   },
   {
     id: "projects",
-    value: `+${PERSOL_PROJECTS.length}`,
+    value: 20,
     isPositive: true,
     icon: "FolderCheck"
   },
   {
     id: "dashboards",
-    value: "+2",
+    value: 500,
     isPositive: true,
     icon: "BarChart3"
   },
   {
     id: "services",
-    value: "+1",
+    value: 300,
     isPositive: true,
     icon: "Cpu"
-  }
-];
-const BI_FEATURES = [
-  {
-    id: "finance"
-  },
-  {
-    id: "sales"
-  },
-  {
-    id: "hr"
-  },
-  {
-    id: "supply"
   }
 ];
 export {
   AI_ADVANTAGES_14,
   AI_AGENT_BENEFITS,
   AI_IMPLEMENTATION_STEPS,
-  BI_FEATURES,
   BLOG_POSTS,
   CORE_VALUES,
   MAIN_SERVICES,
   PERSOL_CLIENTS,
-  PERSOL_METRICS,
-  PERSOL_PROJECTS
+  PERSOL_METRICS
 };

@@ -1,122 +1,55 @@
-import { useState } from "react";
-import { pickLang, t } from "../lib/lang";
+import { t } from "../lib/lang";
 import { SlideCarousel } from "../components/SlideCarousel";
-import { ProductShowcase } from "../components/ProductShowcase";
-import {
-  GitMerge,
-  CheckSquare,
-  Zap,
-  Send
-} from "lucide-react";
+import { SlideHero } from "../components/SlideHero";
+import { SystemsMap } from "../components/SystemsMap";
+import { CheckPanel, StepCards } from "../components/Roadmap";
+import { IconArt } from "../components/IconArt";
+import { LayerPyramid } from "../components/LayerPyramid";
+import { TabPanels } from "../components/IconTabs";
+import { CARD_SHEEN, PRIMARY_BUTTON } from "../lib/ui";
+
+const BENEFIT_ICONS = ["trend", "search", "smile", "zap"];
+const ROADMAP_ICONS = ["compass", "search", "layers", "network", "users", "document", "refresh", "target", "trend"];
+
 const BpmSolutionsView = ({
   lang,
   onOpenProposalModal
 }) => {
-  const [activeProcessStep, setActiveProcessStep] = useState(1);
-  const processSteps = t(lang, "content.processSteps");
-  const benefits = t(lang, "content.bpmBenefits");
-  const activeStepText = processSteps[activeProcessStep - 1];
   return <SlideCarousel>
-      
 
-      <section className="relative glass-panel p-6 sm:p-8 rounded-lg border border-slate-700 overflow-hidden w-full">
-        <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-slate-200 via-slate-400 to-slate-600" />
-        <div className="absolute -right-20 -bottom-20 w-80 h-80 bg-slate-400/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="w-full space-y-4">
+        <SlideHero icon="bpm-solutions" chip={t(lang, "bpm.persol_business_process_management")} title={t(lang, "bpm.streamline_automate_optimize_your")} body={t(lang, "bpm.our_bpm_bpms_solutions")}>
+          <button type="button" onClick={onOpenProposalModal} className={PRIMARY_BUTTON}>
+            <IconArt name="send" still className="text-slate-950" />
+            <span>{t(lang, "bpm.request_bpm_deployment")}</span>
+          </button>
+        </SlideHero>
 
-        <div className="relative z-10 max-w-4xl space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 text-xs font-mono">
-            <GitMerge className="w-4 h-4 text-slate-300 animate-pulse" />
-            <span>{t(lang, "bpm.persol_business_process_management")}</span>
-          </div>
+        <h2 className="text-base font-bold text-white text-center">{t(lang, "bpm.benefitsTitle")}</h2>
+        <p className="text-xs text-slate-400 text-center">{t(lang, "bpm.benefitsIntro")}</p>
+        <ul className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          {t(lang, "bpm.benefits").map((benefit, index) => <li key={benefit} className={`art-step glass-panel p-5 rounded-lg border border-slate-700 flex flex-col items-center gap-3 text-center ${CARD_SHEEN}`} style={{ animationDelay: `${index * 0.2}s` }}>
+              <IconArt name={BENEFIT_ICONS[index]} size="xl" />
+              <span className="text-xs font-bold text-white leading-relaxed">{benefit}</span>
+            </li>)}
+        </ul>
+      </div>
 
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white leading-tight tracking-tight">
-            {t(lang, "bpm.streamline_automate_optimize_your")}
-          </h1>
 
-          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed hover-electric-vibrate font-sans">
-            {t(lang, "bpm.our_bpm_bpms_solutions")}
-          </p>
+      <SystemsMap lang={lang} />
 
-          <div className="flex flex-wrap gap-3 pt-2">
-            <button
-    onClick={onOpenProposalModal}
-    className="py-3 px-6 rounded-lg bg-gradient-to-r from-slate-100 via-slate-200 to-slate-300 hover:from-white hover:to-slate-200 text-slate-950 font-bold text-xs sm:text-sm flex items-center gap-2 shadow-md cursor-pointer"
-  >
-              <Send className="w-4 h-4 text-slate-950" />
-              <span>{t(lang, "bpm.request_bpm_deployment")}</span>
-            </button>
 
-            <ProductShowcase lang={lang} id="porterra" />
-          </div>
-        </div>
+      <section className="w-full space-y-4">
+        <h2 className="text-xl font-black text-white text-center">{t(lang, "bpm.whyTitle")}</h2>
+        <LayerPyramid layers={t(lang, "bpm.layers")} points={t(lang, "bpm.why")} />
       </section>
 
 
-      <section className="glass-panel p-6 sm:p-8 rounded-lg border border-slate-800 space-y-6 w-full">
-        <div className="text-center max-w-xl mx-auto space-y-2">
-          <span className="text-xs font-mono text-slate-400 uppercase font-bold">
-            {t(lang, "bpm.bpm_deployment_lifecycle")}
-          </span>
-          <h2 className="text-xl font-black text-white">
-            {t(lang, "bpm.4_steps_to_complete")}
-          </h2>
-        </div>
-
-
-        <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
-          {processSteps.map((s, i) => <button
-    key={i}
-    aria-pressed={activeProcessStep === i + 1}
-    onClick={() => setActiveProcessStep(i + 1)}
-    className={`p-4 rounded-lg border transition text-right cursor-pointer ${activeProcessStep === i + 1 ? "bg-slate-800 border-slate-500 text-white shadow-lg" : "bg-slate-950/80 border-slate-800 text-slate-400 hover:text-slate-200"}`}
-  >
-              <span className="text-[10px] font-mono opacity-60 block">STEP 0{i + 1}</span>
-              <span className="block text-xs font-bold mt-1">{s.title}</span>
-            </button>)}
-        </div>
-
-
-        <div className="p-6 rounded-lg bg-slate-950 border border-slate-800 text-slate-300 space-y-3 font-sans">
-          <div className="flex items-center gap-2 text-slate-200 font-bold text-sm">
-            <CheckSquare className="w-4 h-4 text-slate-300" />
-            <span>{activeStepText.title}</span>
-          </div>
-          <p className="text-xs leading-relaxed hover-electric-vibrate text-slate-400">
-            {activeStepText.desc}
-          </p>
-        </div>
-      </section>
-
-
-      <section className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
-        {benefits.slice(0, 2).map((b, idx) => <div
-    key={idx}
-    className="glass-panel p-6 rounded-lg border border-slate-800 hover:border-slate-700 transition space-y-3 h-[180px] flex flex-col justify-center"
-  >
-            <div className="flex items-center gap-2 text-slate-200 font-bold text-sm">
-              <Zap className="w-4 h-4 text-amber-400 shrink-0" />
-              <span>{b.title}</span>
-            </div>
-            <p className="text-xs text-slate-400 leading-relaxed hover-electric-vibrate line-clamp-3">
-              {b.desc}
-            </p>
-          </div>)}
-      </section>
-
-
-      <section className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
-        {benefits.slice(2, 4).map((b, idx) => <div
-    key={idx}
-    className="glass-panel p-6 rounded-lg border border-slate-800 hover:border-slate-700 transition space-y-3 h-[180px] flex flex-col justify-center"
-  >
-            <div className="flex items-center gap-2 text-slate-200 font-bold text-sm">
-              <Zap className="w-4 h-4 text-amber-400 shrink-0" />
-              <span>{b.title}</span>
-            </div>
-            <p className="text-xs text-slate-400 leading-relaxed hover-electric-vibrate line-clamp-3">
-              {b.desc}
-            </p>
-          </div>)}
+      <section className="w-full space-y-4">
+        <TabPanels tabs={[
+    { id: "steps", art: "compass", label: t(lang, "tabs.steps"), content: <StepCards lang={lang} title={t(lang, "bpm.roadmapTitle")} steps={t(lang, "bpm.roadmap")} icons={ROADMAP_ICONS} /> },
+    { id: "service", art: "check-square", label: t(lang, "tabs.service"), content: <CheckPanel title={t(lang, "bpm.featuresTitle")} intro={t(lang, "bpm.featuresIntro")} items={t(lang, "bpm.features")} icons={["users", "network", "document", "partnership", "target", "refresh", "filter", "layers"]} /> }
+  ]} />
       </section>
 
     </SlideCarousel>;

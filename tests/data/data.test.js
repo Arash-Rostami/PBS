@@ -10,7 +10,7 @@ import en from '../../src/lang/en.json';
 
 describe('navigation data', () => {
   it('exposes the full sidebar with unique ids, labels, icons and shortcuts', () => {
-    expect(SIDEBAR_NAV_ITEMS.length).toBeGreaterThanOrEqual(8);
+    expect(SIDEBAR_NAV_ITEMS.length).toBeGreaterThanOrEqual(7);
     const ids = SIDEBAR_NAV_ITEMS.map((item) => item.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const item of SIDEBAR_NAV_ITEMS) {
@@ -73,13 +73,11 @@ describe('persol content', () => {
     'AI_ADVANTAGES_14',
     'AI_AGENT_BENEFITS',
     'AI_IMPLEMENTATION_STEPS',
-    'BI_FEATURES',
     'BLOG_POSTS',
     'CORE_VALUES',
     'MAIN_SERVICES',
     'PERSOL_CLIENTS',
     'PERSOL_METRICS',
-    'PERSOL_PROJECTS',
   ];
 
   it.each(expectedExports)('exports a non-empty array: %s', (key) => {
