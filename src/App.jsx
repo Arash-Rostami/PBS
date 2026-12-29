@@ -1,7 +1,9 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { t, toLocalizedDigits } from "./lib/lang";
 import { IconArt } from "./components/IconArt";
+import { PBMonogramLogo, logoIcon } from "./components/PBMonogramLogo";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
 import { TerminalSideDock } from "./components/TerminalSideDock";
@@ -21,34 +23,56 @@ import { WebAppsView } from "./views/WebAppsView";
 import { BpmSolutionsView } from "./views/BpmSolutionsView";
 import { BlogView } from "./views/BlogView";
 import { ContactView } from "./views/ContactView";
-import { COLOR_THEMES } from "./data/colorThemes";
+import { COLOR_THEMES, getColorThemeOption } from "./data/colorThemes";
 import { StatusLed } from "./components/StatusLed";
+import { Toaster } from "./components/Toaster";
+import { notify } from "./lib/toast";
 import { PRODUCTS } from "./data/products";
 import { toView, viewMeta, viewUrl, VIEW_IDS } from "./lib/views";
 import { BACKGROUND_PATTERNS } from "./data/backgroundPatterns";
 import { useAnimatedPresence } from "./hooks/useAnimatedPresence";
 import { usePreference } from "./hooks/usePreference";
 import { ENTER_MS, EXIT_MS, motionMs } from "./lib/ui";
+const BOOT_STEPS = [["boot_modules", 25], ["boot_agents", 45], ["boot_telemetry", 65], ["boot_ui", 85], ["boot_ready", 100]];
 function App({ initialView = "" }) {
   const [isBooting, setIsBooting] = useState(!initialView);
   const [bootProgress, setBootProgress] = useState(0);
   useEffect(() => {
     if (initialView) return;
-    let progress = 0;
+    let target = 40;
+    let shown = 0;
+    let done;
+    const reach = (value) => {
+      target = Math.max(target, value);
+    };
+    const finish = () => reach(100);
+    Promise.resolve(document.fonts?.ready).then(() => reach(75));
+    if (document.readyState === "complete") finish();
+    else window.addEventListener("load", finish, { once: true });
+    const cap = setTimeout(finish, 4000);
     const interval = setInterval(() => {
-      progress += Math.random() * 20;
-      if (progress > 100) progress = 100;
-      setBootProgress(Math.min(progress, 100));
-      if (progress >= 100) {
-        clearInterval(interval);
-        setTimeout(() => setIsBooting(false), 500);
-      }
-    }, 150);
-    return () => clearInterval(interval);
+      shown = Math.min(target, shown + 3);
+      setBootProgress(shown);
+      if (shown < 100) return;
+      clearInterval(interval);
+      done = setTimeout(() => setIsBooting(false), 500);
+    }, 35);
+    return () => {
+      clearInterval(interval);
+      clearTimeout(cap);
+      clearTimeout(done);
+      window.removeEventListener("load", finish);
+    };
   }, []);
   const [currentTab, setCurrentTab] = useState(initialView || "home");
   const [lang, setLang] = usePreference("persol_lang", "fa", (value) => value === "fa" || value === "en");
   const [theme, setTheme] = usePreference("persol_theme", "light", (value) => value === "light" || value === "dark");
+  const switchTheme = (next) => {
+    notify(t(lang, "toast.theme"));
+    if (!document.startViewTransition) return setTheme(next);
+    document.documentElement.classList.add("theme-instant");
+    document.startViewTransition(() => flushSync(() => setTheme(next))).finished.finally(() => document.documentElement.classList.remove("theme-instant"));
+  };
   const [colorTheme, setColorTheme] = usePreference("persol_color_theme", "cyan", (value) => COLOR_THEMES.some((item) => item.id === value));
   const [bgPattern, setBgPattern] = usePreference("persol_bg_pattern", "matrix-grid", (value) => BACKGROUND_PATTERNS.some((item) => item.id === value));
   const [textScale, setTextScale] = usePreference("persol_text_scale", "normal", (value) => value === "normal" || value === "large");
@@ -91,6 +115,10 @@ function App({ initialView = "" }) {
     document.documentElement.setAttribute("data-color-theme", colorTheme);
     document.documentElement.classList.toggle("light-theme", theme === "light");
   }, [colorTheme, theme]);
+  useEffect(() => {
+    const { swatch, secondaryHex } = getColorThemeOption(colorTheme);
+    for (const link of document.querySelectorAll('link[rel="icon"]')) Object.assign(link, { type: "image/svg+xml", href: logoIcon(swatch, secondaryHex) });
+  }, [colorTheme, currentTab]);
   const [isGlitching, setIsGlitching] = useState(false);
   const [isStabilizing, setIsStabilizing] = useState(false);
   const [stageRefreshKey, setStageRefreshKey] = useState(0);
@@ -102,6 +130,7 @@ function App({ initialView = "" }) {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     setIsAdminOpen(params.has("admin"));
+    if (params.has("assistant")) setIsAiPortalOpen(true);
     const service = params.get("proposal");
     if (!Object.hasOwn(PRODUCTS, service ?? "")) return;
     setProposalService(service);
@@ -176,11 +205,19 @@ function App({ initialView = "" }) {
       return null;
     };
     const handleGlobalKeyDown = (e) => {
-      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.metaKey || e.altKey) return;
       if (isTypingTarget(e.target)) return;
       const hasOtherModal = Boolean(
         document.querySelector('[data-os-modal="true"]:not([data-shortcuts-modal="true"])')
       );
+      if (e.ctrlKey) {
+        const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+        const view = VIEW_IDS[VIEW_IDS.indexOf(currentTab) + step];
+        if (!step || e.shiftKey || document.querySelector('[data-os-modal="true"]')) return;
+        e.preventDefault();
+        if (view !== undefined) handleTabChange(view);
+        return;
+      }
       if (e.key === "?" || e.key === "\u061F" || e.code === "Slash" && e.shiftKey) {
         if (hasOtherModal) return;
         e.preventDefault();
@@ -237,68 +274,39 @@ function App({ initialView = "" }) {
               <span>{t(lang, "app.switch_label")}</span>
             </button>
           </div>
-          
-          <div className="flex flex-col items-center justify-center gap-4 py-4">
-            <div
+
+          <div className="flex flex-col items-center gap-5 py-4">
+            <div className="icon-tile w-24 h-24 !rounded-[22px] shadow-[0_14px_30px_-12px_rgba(var(--theme-glow-rgb),0.45)]">
+              <div className={bootProgress < 100 ? "boot-flicker" : ""}>
+                <PBMonogramLogo size="lg" showGlow={bootProgress >= 100} />
+              </div>
+            </div>
+            <div className="w-full max-w-72 space-y-2">
+              <div
       role="progressbar"
       aria-label={t(lang, "app.boot")}
       aria-valuemin={0}
       aria-valuemax={100}
-      aria-valuenow={Math.floor(bootProgress)}
-      className="relative w-32 h-32"
+      aria-valuenow={bootProgress}
+      className="mac-bar"
     >
-              <svg viewBox="0 0 100 100" className="w-full h-full">
-                <rect x="6" y="6" width="88" height="88" rx="18" fill="none" strokeWidth="3" pathLength="100" className="stroke-[rgba(var(--theme-glow-rgb),0.15)]" />
-                <rect
-      x="6"
-      y="6"
-      width="88"
-      height="88"
-      rx="18"
-      fill="none"
-      strokeWidth="3"
-      strokeLinecap="round"
-      pathLength="100"
-      stroke="url(#bootRing)"
-      strokeDasharray={`${bootProgress} 100`}
-      className="transition-[stroke-dasharray] duration-300 ease-out"
-    />
-                <defs>
-                  <linearGradient id="bootRing" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stopColor="var(--theme-accent-strong)" />
-                    <stop offset="100%" stopColor="var(--theme-accent)" />
-                  </linearGradient>
-                </defs>
-              </svg>
-              <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5">
-                {bootProgress >= 100
-                  ? <IconArt name="check-square" size="md" className="text-[var(--theme-accent)]" />
-                  : <IconArt name="ai-solutions" size="md" className="boot-flicker" />}
-                <span dir="ltr" className="text-lg font-black text-white tabular-nums">{toLocalizedDigits(Math.floor(bootProgress), lang)}%</span>
+                <div style={{ width: `${bootProgress}%` }} />
               </div>
+              <p dir="ltr" className="text-center text-[11px] text-slate-400 tabular-nums">{toLocalizedDigits(bootProgress, lang)}%</p>
             </div>
-            <p className="text-xs text-slate-400 transition-opacity">
-              {bootProgress > 90 ? t(lang, "app.boot_ready") : bootProgress > 70 ? t(lang, "app.boot_ui") : bootProgress > 50 ? t(lang, "app.boot_telemetry") : bootProgress > 30 ? t(lang, "app.boot_agents") : bootProgress > 10 ? t(lang, "app.boot_modules") : t(lang, "app.boot")}
-            </p>
           </div>
 
-          <div className="h-32 overflow-hidden text-xs text-slate-600 font-mono space-y-1.5 border-t border-slate-800 pt-4">
-            <p className={bootProgress > 10 ? "text-slate-400" : "opacity-0"}>
-              {t(lang, "app.boot_modules")}
-            </p>
-            <p className={bootProgress > 30 ? "text-slate-400" : "opacity-0"}>
-              {t(lang, "app.boot_agents")}
-            </p>
-            <p className={bootProgress > 50 ? "text-slate-400" : "opacity-0"}>
-              {t(lang, "app.boot_telemetry")}
-            </p>
-            <p className={bootProgress > 70 ? "text-slate-400" : "opacity-0"}>
-              {t(lang, "app.boot_ui")}
-            </p>
-            <p className={bootProgress > 90 ? "text-white font-bold" : "opacity-0"}>
-              {t(lang, "app.boot_ready")}
-            </p>
-          </div>
+          <ul className="text-xs font-mono space-y-1.5 border-t border-slate-800 pt-4">
+            {BOOT_STEPS.map(([key, end], index) => {
+              const installed = bootProgress >= end;
+              const installing = !installed && bootProgress >= (BOOT_STEPS[index - 1]?.[1] ?? 0);
+              const label = t(lang, `app.${key}`);
+              return <li key={key} className={`flex items-center gap-2 transition-opacity ${installed ? "text-slate-400" : installing ? "text-white" : "text-slate-500 opacity-40"}`}>
+                <IconArt name={installing ? "refresh" : "check-circle"} size="xs" still className={installing ? "animate-spin" : installed ? "text-[var(--theme-accent)]" : "invisible"} />
+                <span>{installed ? label : label.replace(/^\[[^\]]*\]\s*/, "")}</span>
+              </li>;
+            })}
+          </ul>
         </div>
       </div>;
   const openAiPortal = (prompt) => {
@@ -347,8 +355,8 @@ function App({ initialView = "" }) {
     type="button"
     onClick={() => handleTabChange(VIEW_IDS[VIEW_IDS.indexOf(currentTab) + 1])}
     disabled={VIEW_IDS.indexOf(currentTab) === VIEW_IDS.length - 1}
-    title={`${t(lang, "a11y.next_view")} (End)`}
-    aria-label={`${t(lang, "a11y.next_view")} (End)`}
+    title={`${t(lang, "a11y.next_view")} (Ctrl + →)`}
+    aria-label={`${t(lang, "a11y.next_view")} (Ctrl + →)`}
     className="flex items-center leading-none opacity-80 hover:opacity-100 font-mono text-[11px] cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
   >
         <IconArt name="play" size="xs" still className="rotate-180" />
@@ -359,8 +367,8 @@ function App({ initialView = "" }) {
     type="button"
     onClick={() => handleTabChange(VIEW_IDS[VIEW_IDS.indexOf(currentTab) - 1])}
     disabled={VIEW_IDS.indexOf(currentTab) === 0}
-    title={`${t(lang, "a11y.previous_view")} (Home)`}
-    aria-label={`${t(lang, "a11y.previous_view")} (Home)`}
+    title={`${t(lang, "a11y.previous_view")} (Ctrl + ←)`}
+    aria-label={`${t(lang, "a11y.previous_view")} (Ctrl + ←)`}
     className="flex items-center leading-none opacity-80 hover:opacity-100 font-mono text-[11px] cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
   >
         <span dir="ltr" className="translate-y-0.25">Home </span>
@@ -380,6 +388,8 @@ function App({ initialView = "" }) {
 
       <SystemBackground pattern={bgPattern} theme={theme} />
 
+      <Toaster />
+
       <SlideControlsSetter.Provider value={setSlideControls}>
 
       <Header
@@ -390,9 +400,12 @@ function App({ initialView = "" }) {
     lang={lang}
     setLang={setLang}
     theme={theme}
-    setTheme={setTheme}
+    setTheme={switchTheme}
     colorTheme={colorTheme}
-    setColorTheme={setColorTheme}
+    setColorTheme={(id) => {
+      setColorTheme(id);
+      notify(t(lang, "toast.theme"));
+    }}
     bgPattern={bgPattern}
     setBgPattern={setBgPattern}
     deviceMode={deviceMode}

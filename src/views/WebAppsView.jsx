@@ -12,7 +12,7 @@ import { CtaBand } from "../components/CtaBand";
 import { IconArt } from "../components/IconArt";
 import { CARD_SCAN, PRIMARY_BUTTON } from "../lib/ui";
 
-const TYPE_ICONS = { portals: "web-apps", security: "shield" };
+const TYPE_ICONS = { lock: "lock", permissions: "users", sso: "key", signing: "fingerprint", history: "clock", login: "login" };
 const STACK_ICONS = ["globe", "server", "sparkles", "lock"];
 const PAIN_ICONS = ["spreadsheet", "refresh", "zap"];
 const GAIN_ICONS = ["target", "key", "palette", "zap", "trend", "shield", "pie", "call", "check-square"];
@@ -90,8 +90,8 @@ const WebAppsView = ({
               </div>)}
           </div>
         </div> },
-    { id: "types", art: "shield", label: t(lang, "tabs.types"), content: <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {Object.entries(TYPE_ICONS).map(([id, icon]) => <div key={id} className="glass-panel p-4 rounded-lg border border-slate-800 hover:border-slate-600 transition flex items-start gap-3 group">
+    { id: "types", art: "shield", label: t(lang, "tabs.types"), content: <div className="stage-cards grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 h-full">
+          {Object.entries(TYPE_ICONS).map(([id, icon]) => <div key={id} className="glass-panel p-4 rounded-lg border border-slate-800 hover:border-slate-600 transition flex items-center gap-3 group">
               <div className="icon-tile p-2 shrink-0 group-hover:scale-110 transition-transform"><IconArt name={icon} size="lg" /></div>
               <div className="space-y-1">
                 <h2 className="text-sm font-bold text-white">{t(lang, `webapps.types.${id}.title`)}</h2>

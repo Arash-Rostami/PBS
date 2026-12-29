@@ -36,7 +36,7 @@ const BiometricSecurityBadge = ({ lang }) => {
               </span>
               {secure && <span className="flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded-lg bg-slate-800 text-slate-300 border border-slate-700">
                 <IconArt name="shield" size="xs" />
-                256-BIT SSL
+                {t(lang, "badge.ssl")}
               </span>}
             </div>
             

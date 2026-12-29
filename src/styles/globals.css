@@ -10,6 +10,8 @@
   --dur-press: 120ms;
   --dur-exit: 200ms;
   --dur-enter: 280ms;
+  --dur-window: 420ms;
+  --ease-spring: cubic-bezier(0.22, 1.2, 0.36, 1);
   --dur-glitch: 450ms;
   --dur-sweep: 900ms;
   --dur-scan: 1.1s;
@@ -23,6 +25,21 @@
 .theme-xfade *::before,
 .theme-xfade *::after {
   transition: background-color 0.45s ease, color 0.45s ease, border-color 0.45s ease, fill 0.45s ease, stroke 0.45s ease, box-shadow 0.45s ease !important;
+}
+
+.theme-instant *,
+.theme-instant *::before,
+.theme-instant *::after {
+  transition: none !important;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.45s;
+}
+
+html:not(.light-theme) [data-os-modal="true"] > * {
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55) !important;
 }
 
 :focus-visible {
@@ -787,78 +804,164 @@ button:disabled:not(:has(.animate-spin)) {
   pointer-events: none;
 }
 
-@keyframes osBackdropIn {
-  0% { opacity: 0; backdrop-filter: blur(0px); }
-  100% { opacity: 1; backdrop-filter: blur(12px); }
+@keyframes osFadeOut {
+  to { opacity: 0; }
 }
 
-@keyframes osBackdropOut {
-  0% { opacity: 1; backdrop-filter: blur(12px); }
-  100% { opacity: 0; backdrop-filter: blur(0px); }
+.os-backdrop-in,
+.os-backdrop-out {
+  backdrop-filter: blur(8px);
 }
 
 .os-backdrop-in {
-  animation: osBackdropIn var(--dur-enter) var(--ease-enter) backwards;
+  animation: fadeIn var(--dur-window) var(--ease-std) backwards;
 }
 
 .os-backdrop-out {
-  animation: osBackdropOut var(--dur-exit) var(--ease-exit) forwards;
+  animation: osFadeOut var(--dur-exit) var(--ease-exit) forwards;
   pointer-events: none;
 }
 
 @keyframes osWindowIn {
-  0% {
-    opacity: 0;
-    transform: perspective(1000px) scale(0.93) translateY(14px);
-    filter: brightness(1.35) contrast(1.15);
-    clip-path: inset(12% -80px 12% -80px);
-  }
-  45% {
-    opacity: 0.92;
-    transform: perspective(1000px) scale(1.006) translateY(-2px);
-    filter: brightness(1.1) contrast(1.05);
-    clip-path: inset(-80px -80px -80px -80px);
-  }
-  100% {
-    opacity: 1;
-    transform: perspective(1000px) scale(1) translateY(0);
-    filter: brightness(1) contrast(1);
-    clip-path: inset(-80px -80px -80px -80px);
-  }
+  from { opacity: 0; transform: translateY(24px) scale(0.9); }
 }
 
 @keyframes osWindowOut {
-  0% {
-    opacity: 1;
-    transform: perspective(1000px) scale(1) translateY(0);
-    filter: brightness(1);
-    clip-path: inset(-80px -80px -80px -80px);
-  }
-  45% {
-    opacity: 0.82;
-    transform: perspective(1000px) scale(0.97) translateY(4px);
-    filter: brightness(1.35) contrast(1.2);
-    clip-path: inset(28% 0 28% 0);
-  }
-  100% {
-    opacity: 0;
-    transform: perspective(1000px) scale(0.92) translateY(10px);
-    filter: brightness(1.7);
-    clip-path: inset(48% 0 48% 0);
-  }
+  to { opacity: 0; transform: translateY(12px) scale(0.95); }
 }
 
 .os-window-in {
-  animation: osWindowIn var(--dur-enter) var(--ease-enter) backwards;
+  animation: osWindowIn var(--dur-window) var(--ease-spring) backwards;
 }
 
 .os-window-in > * {
-  animation: modalRise var(--dur-enter) var(--ease-enter) both;
+  animation: modalRise var(--dur-window) var(--ease-enter) both;
 }
 
-.os-window-in > *:nth-child(2) { animation-delay: 0.12s; }
-.os-window-in > *:nth-child(3) { animation-delay: 0.24s; }
-.os-window-in > *:nth-child(4) { animation-delay: 0.36s; }
+.os-window-in > *:nth-child(2) { animation-delay: 0.05s; }
+.os-window-in > *:nth-child(3) { animation-delay: 0.1s; }
+.os-window-in > *:nth-child(4) { animation-delay: 0.15s; }
+
+[data-os-modal="true"]::before {
+  content: "";
+  position: absolute;
+  inset-inline-end: 3vw;
+  bottom: 4vh;
+  width: min(22vw, 26rem);
+  aspect-ratio: 1;
+  background: rgb(var(--theme-grid-rgb));
+  mask: url("/products/shared/logos/pbs.png") center / contain no-repeat;
+  opacity: 0.09;
+  pointer-events: none;
+  --ny: -10px;
+  animation: artFade 1.2s ease-out 0.3s both, artNudge 8s ease-in-out infinite;
+}
+
+.toast-time {
+  background: var(--theme-accent);
+  animation: toastTime 2.6s linear forwards;
+}
+
+@keyframes toastTime {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.glide-mark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  pointer-events: none;
+  visibility: hidden;
+  animation: none !important;
+}
+
+.glide-on > .glide-mark {
+  visibility: visible;
+}
+
+.glide-on > .glide-mark[data-ready] {
+  transition: transform 0.28s var(--ease-std), width 0.28s var(--ease-std), height 0.28s var(--ease-std);
+}
+
+.glide-on [data-glide-active]:not(#_) {
+  position: relative;
+  z-index: 2;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.admin-window {
+  max-width: 64rem;
+  height: 90vh;
+  transition: max-width var(--dur-window) var(--ease-std), height var(--dur-window) var(--ease-std);
+}
+
+.admin-window.is-wide {
+  max-width: 100%;
+  height: calc(100vh - 2rem);
+}
+
+.admin-row {
+  display: grid;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  grid-template-columns: 1rem 6.5rem minmax(0, 1fr) 3.5rem;
+}
+
+@media (min-width: 640px) {
+  .admin-row {
+    grid-template-columns: 1rem 7.5rem minmax(0, 1fr) 3.5rem 4rem 3rem 9.5rem;
+  }
+}
+
+.mac-bar {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: rgba(var(--theme-glow-rgb), 0.16);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.mac-bar > div {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+  background: linear-gradient(180deg, var(--theme-accent), var(--theme-accent-strong));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.mac-bar > div::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  animation: macShine 1.4s ease-in-out infinite;
+}
+
+@keyframes macShine {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+.boot-flicker {
+  animation: bootFlicker 1.7s linear infinite;
+}
+
+@keyframes bootFlicker {
+  0%, 100% { opacity: 1; }
+  7% { opacity: 0.4; }
+  9% { opacity: 1; }
+  31% { opacity: 0.75; }
+  33% { opacity: 1; }
+  55% { opacity: 0.5; }
+  57% { opacity: 1; }
+  78% { opacity: 0.85; }
+}
 
 @keyframes modalRise {
   from { opacity: 0; transform: translateY(10px); }
@@ -1122,21 +1225,6 @@ button:disabled:not(:has(.animate-spin)) {
   61%, 100% { opacity: 0.1; }
 }
 
-.boot-flicker {
-  animation: bootFlicker 1.7s linear infinite;
-}
-
-@keyframes bootFlicker {
-  0%, 100% { opacity: 1; }
-  7% { opacity: 0.4; }
-  9% { opacity: 1; }
-  31% { opacity: 0.75; }
-  33% { opacity: 1; }
-  55% { opacity: 0.5; }
-  57% { opacity: 1; }
-  78% { opacity: 0.85; }
-}
-
 
 .mobile-scroll-feed {
   scrollbar-gutter: stable;
@@ -1334,6 +1422,13 @@ main:focus-visible,
 @layer components {
   .icon-tile { display: flex; align-items: center; justify-content: center; flex-shrink: 0; border-radius: 0.5rem; border: 1px solid var(--theme-border); background: var(--theme-accent-soft); color: var(--theme-accent-fg); }
 }
+
+:where(.cascade .grid:not(.slide-idle *, form, form *)) > * { animation: artStep 0.5s ease-out backwards; }
+:where(.cascade .grid) > :where(:nth-child(2)) { animation-delay: 0.08s; }
+:where(.cascade .grid) > :where(:nth-child(3)) { animation-delay: 0.16s; }
+:where(.cascade .grid) > :where(:nth-child(4)) { animation-delay: 0.24s; }
+:where(.cascade .grid) > :where(:nth-child(5)) { animation-delay: 0.32s; }
+:where(.cascade .grid) > :where(:nth-child(n + 6)) { animation-delay: 0.4s; }
 
 .slide-idle :is(.art-rise, .art-draw, .art-tip, .art-step, .road-lit, .home-art *) { animation: none; }
 .road-lit { animation: roadLit 9s ease-in-out infinite; }

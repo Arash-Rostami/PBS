@@ -4,6 +4,7 @@ import { t } from "../lib/lang";
 import { viewMeta, viewUrl } from "../lib/views";
 import { copyText } from "../lib/clipboard";
 import { HOLD_WIDTH } from "../lib/ui";
+import { notify } from "../lib/toast";
 
 const ShareButton = ({ view, lang, className }) => {
   const [copied, setCopied] = useState(false);
@@ -21,6 +22,7 @@ const ShareButton = ({ view, lang, className }) => {
     }
     if (!await copyText(url)) return;
     setCopied(true);
+    notify(t(lang, "header.link_copied"));
     setTimeout(() => setCopied(false), 2000);
   };
   const label = t(lang, copied ? "header.link_copied" : "header.share");

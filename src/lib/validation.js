@@ -3,7 +3,7 @@ import { BOOKING_WINDOW_DAYS, MEETING_FORMATS, TIME_SLOTS, isDayOff } from './op
 export const toEnglishDigits = (value) =>
   value.replace(/[۰-۹٠-٩]/g, (d) => d.charCodeAt(0) & 0xf);
 
-const isEmail = (value) => value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+export const isEmail =(value) => value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 
 const isIranMobile = (value) => /^(?:0098|\+?98|0)?9\d{9}$/.test(value.replace(/[\s\-.()]/g, ''));
 

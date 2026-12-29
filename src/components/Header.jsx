@@ -3,6 +3,7 @@ import { pickLang, t, withText } from "../lib/lang";
 import { IconArt } from "./IconArt";
 import { PBMonogramLogo } from "./PBMonogramLogo";
 import { ShareButton } from "./ShareButton";
+import { useInstall } from "../hooks/useInstall";
 import { useAnimatedPresence } from "../hooks/useAnimatedPresence";
 import { COLOR_THEMES } from "../data/colorThemes";
 import { BACKGROUND_PATTERNS } from "../data/backgroundPatterns";
@@ -58,6 +59,7 @@ const Header = ({
   textScale,
   onToggleTextSize
 }) => {
+  const install = useInstall();
   const [isThemeMenuOpen, setIsThemeMenuOpen] = useState(false);
   const [isBgMenuOpen, setIsBgMenuOpen] = useState(false);
   const themeMenuRef = useRef(null);
@@ -142,6 +144,11 @@ const Header = ({
               </button>)}
             </div>
 
+
+            {install && <button type="button" onClick={install} className={utilityBtnClass} title={t(lang, "install.button")} aria-label={t(lang, "install.button")}>
+              <IconArt name="download" size="xs" still className="opacity-85" />
+              <span className="hidden xl:inline text-[11px] font-bold">{t(lang, "install.button")}</span>
+            </button>}
 
             <ShareButton view={currentTab} lang={lang} className={utilityBtnClass} />
 

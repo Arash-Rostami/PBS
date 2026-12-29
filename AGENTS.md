@@ -62,6 +62,7 @@ src/
 │   ├── RequestService.js     # JSON body parsing, size limit and rate limit for POST routes
 │   ├── AdminService.js       # ADMIN_KEY check and table reads for /?admin
 │   ├── ContactService.js     # Lead validation and saving
+│   ├── MailService.js        # Email alert for new leads (nodemailer, MAIL_* env)
 │   ├── DatabaseService.js    # SQLite access for the app (storage/pbs.db)
 │   └── TelemetryService.js   # OS metrics + cached geo lookup
 └── styles/globals.css        # Global styles + theme variables ([data-color-theme], light/dark)
@@ -98,6 +99,8 @@ src/
 | Phone, email, LinkedIn | `CONTACT`, `LINKEDIN_URL` in `lib/option.js` |
 | Days without meetings | `isDayOff` (Thursday, Friday, fixed solar holidays) |
 | Note under a form | `PrivacyNote` |
+| Short confirmation | `notify(text)` from `lib/toast.js`, shown by `Toaster` |
+| Sliding selected highlight | `Glide` inside a `relative` group whose chosen item has `aria-pressed` or `aria-current` |
 
 Corners are `rounded-lg`. Glows use `rgba(var(--theme-glow-rgb),…)`, never fixed white.
 
@@ -111,6 +114,7 @@ An article is an entry in `BLOG_POSTS` (newest first), its title and summary und
 npm run dev      # dev server  → http://localhost:3000
 npm run build    # production build (also validates everything compiles)
 npm start        # serve the production build
+npm run check    # server health: settings, data folder, database, backup, home page, mail, AI
 npm test         # full suite (routes, services, data, components, views, App)
 npm run clean    # rm -rf .next
 ```

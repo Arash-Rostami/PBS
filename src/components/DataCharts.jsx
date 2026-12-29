@@ -46,6 +46,8 @@ const MOCK_TIME_DATA = {
     { biValue: 168e3, aiValue: 145e3, users: 11e4 }
   ]
 };
+const DRAW = { animationBegin: 500, animationDuration: 2500 };
+
 const DataCharts = ({ lang }) => {
   const [timeframe, setTimeframe] = useState("7d");
   const [chartType, setChartType] = useState("area");
@@ -198,6 +200,7 @@ const DataCharts = ({ lang }) => {
               </defs>
               {frame}
               {showBiSeries && <Area
+    {...DRAW}
     type="monotone"
     dataKey="biValue"
     name={t(lang, "charts.bi_query")}
@@ -207,6 +210,7 @@ const DataCharts = ({ lang }) => {
     fill="url(#colorBi)"
   />}
               {showAiSeries && <Area
+    {...DRAW}
     type="monotone"
     dataKey="aiValue"
     name={t(lang, "charts.ai_inference")}
@@ -217,8 +221,8 @@ const DataCharts = ({ lang }) => {
   />}
             </AreaChart> : <BarChart title={t(lang, "charts.live_bi_data_analytics")} data={currentData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
               {frame}
-              {showBiSeries && <Bar dataKey="biValue" fill={primaryChartColor} radius={[4, 4, 0, 0]} />}
-              {showAiSeries && <Bar dataKey="aiValue" fill={secondaryChartColor} radius={[4, 4, 0, 0]} />}
+              {showBiSeries && <Bar {...DRAW} dataKey="biValue" fill={primaryChartColor} radius={[4, 4, 0, 0]} />}
+              {showAiSeries && <Bar {...DRAW} dataKey="aiValue" fill={secondaryChartColor} radius={[4, 4, 0, 0]} />}
             </BarChart>}
         </ResponsiveContainer>
       </div>

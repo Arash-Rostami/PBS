@@ -23,6 +23,27 @@ const systemInstruction = () =>
     .split(/^## Internal/m)[0]
     .replace(/\[([^\]]+)\]\(site:([\w.-]+)\)/g, (_, label, key) => `### ${label}\n${siteText(key)}`);
 
+const DAILY_PER_VISITOR = 20;
+const DAILY_PER_SITE = 500;
+const MAX_REPLY_TOKENS = 1500;
+const spent = new Map();
+let day = '';
+let total = 0;
+
+const withinBudget = (visitor) => {
+  const today = new Date().toISOString().slice(0, 10);
+  if (today !== day) {
+    day = today;
+    total = 0;
+    spent.clear();
+  }
+  const used = spent.get(visitor) || 0;
+  if (used >= DAILY_PER_VISITOR || total >= DAILY_PER_SITE) return false;
+  spent.set(visitor, used + 1);
+  total += 1;
+  return true;
+};
+
 async function askModel(message, history) {
   const { GEMINI_BASE_URL, GEMINI_API_KEY, GEMINI_MODEL } = process.env;
   const res = await fetch(`${GEMINI_BASE_URL.replace(/\/+$/, '')}/chat/completions`, {
@@ -30,6 +51,7 @@ async function askModel(message, history) {
     headers: { authorization: `Bearer ${GEMINI_API_KEY}`, 'content-type': 'application/json' },
     body: JSON.stringify({
       model: GEMINI_MODEL,
+      max_tokens: MAX_REPLY_TOKENS,
       messages: [
         { role: 'system', content: systemInstruction() },
         ...history,
@@ -64,10 +86,10 @@ function getFallbackReply(message) {
   return t('fa', 'fallback.welcome');
 }
 
-async function answer(message, history) {
+async function answer(message, history, visitor) {
   const { GEMINI_BASE_URL, GEMINI_API_KEY, GEMINI_MODEL } = process.env;
 
-  if (GEMINI_BASE_URL && GEMINI_API_KEY && GEMINI_MODEL) {
+  if (GEMINI_BASE_URL && GEMINI_API_KEY && GEMINI_MODEL && withinBudget(visitor)) {
     try {
       return { reply: (await askModel(message, history)) || t('fa', 'assistant.no_reply'), source: 'ai' };
     } catch (err) {
@@ -79,8 +101,8 @@ async function answer(message, history) {
 }
 
 export const ChatService = {
-  async generateReply(message, history = []) {
-    const result = await answer(message, history);
+  async generateReply(message, history = [], visitor = 'local') {
+    const result = await answer(message, history, visitor);
     try {
       DatabaseService.saveChat({ message, ...result });
     } catch (err) {

@@ -1,6 +1,7 @@
 import { pickLang, t, withText } from "../lib/lang";
 import { IconArt } from "./IconArt";
 import { StatusLed } from "./StatusLed";
+import { Glide } from "./Glide";
 import { SIDEBAR_NAV_ITEMS } from "../data/navigation";
 import { viewUrl } from "../lib/views";
 const TerminalSideDock = ({
@@ -34,7 +35,7 @@ const TerminalSideDock = ({
       </button>
 
 
-      <nav aria-label={t(lang, "a11y.main_nav")} className="flex flex-col gap-1.5 mt-2 mb-auto w-full">
+      <nav aria-label={t(lang, "a11y.main_nav")} className="relative flex flex-col gap-1.5 mt-2 mb-auto w-full">
         {navItems.map((item) => {
     const isActive = currentTab === item.id;
     return <div key={item.id} className="relative group flex items-center justify-center">
@@ -66,6 +67,7 @@ const TerminalSideDock = ({
               </div>
             </div>;
   })}
+        <Glide className={theme === "light" ? "bg-slate-300 !border-2 border-slate-400 shadow-md" : "bg-slate-200 !border-2 border-white shadow-[0_0_15px_rgba(var(--theme-glow-rgb),0.4)]"} />
       </nav>
 
 

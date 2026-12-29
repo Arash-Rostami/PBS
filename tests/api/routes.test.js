@@ -191,6 +191,26 @@ describe('POST /api/admin', () => {
     expect(DatabaseService.list('catalog_requests').some((row) => row.id === id)).toBe(false);
   });
 
+  it('keeps a signed one-hour session and rejects a tampered or expired one', async () => {
+    vi.stubEnv('ADMIN_KEY', 'correct-long-key');
+    const cookie = (await post('correct-long-key')).headers.get('set-cookie');
+    expect(cookie).toMatch(/HttpOnly/i);
+    expect(cookie).toMatch(/SameSite=strict/i);
+    expect(cookie).not.toContain('correct-long-key');
+    const resume = (value) => {
+      const request = jsonRequest('http://localhost/api/admin', {});
+      request.headers.set('x-forwarded-for', `10.4.0.${++ip}`);
+      request.headers.set('cookie', value);
+      return adminPOST(request);
+    };
+    const session = cookie.split(';')[0];
+    expect((await resume(session)).status).toBe(200);
+    expect((await resume(session.replace('=', '=9'))).status).toBe(401);
+    const later = vi.spyOn(Date, 'now').mockReturnValue(Date.now() + 61 * 60 * 1000);
+    expect((await resume(session)).status).toBe(401);
+    later.mockRestore();
+  });
+
   it('returns the three tables for the right key without echoing it', async () => {
     vi.stubEnv('ADMIN_KEY', 'correct-long-key');
     const res = await post('correct-long-key');

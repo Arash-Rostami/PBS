@@ -111,6 +111,8 @@
     "inference_speed": "AI Responses",
     "active_agents": "Active Enterprise Agents",
     "response_value": "On demand",
+    "engine": "PERSOL AI ENGINE",
+    "agents_value": "4 Active Agents",
     "badge": "AI CORE",
     "areas": ["AI", "BI", "WEB", "BPM"],
     "modes": ["CHAT", "DATA", "APPS", "FLOWS"]
@@ -120,7 +122,8 @@
     "title": "BIOMETRIC SECURE NODE",
     "verified": "Encrypted Handshake Verified",
     "session": "Session Active",
-    "link": "LINK ACTIVE"
+    "link": "LINK ACTIVE",
+    "ssl": "256-BIT SSL"
   },
   "dock": {
     "undock": "Undock Sidebar",
@@ -142,6 +145,21 @@
           "↓"
         ],
         "text": "Navigate between carousel panes"
+      },
+      {
+        "keys": [
+          "←",
+          "→"
+        ],
+        "text": "Previous / next tab on the slide"
+      },
+      {
+        "keys": [
+          "Ctrl",
+          "←",
+          "→"
+        ],
+        "text": "Previous / next page"
       },
       {
         "keys": [
@@ -211,14 +229,12 @@
       { "title": "Security & control", "items": ["Role-based access", "Activity history", "Single sign-on (SSO)", "Secure REST API"] }
     ],
     "types": {
-      "portals": {
-        "title": "Enterprise Portals & Executive Dashboards",
-        "body": "Custom customer portals, vendor management systems, internal ERP extensions, and executive control panels."
-      },
-      "security": {
-        "title": "Security & Access Control",
-        "body": "Role-based access and detailed event logging, shaped to your organization's structure."
-      }
+      "lock": { "title": "Second lock on modules", "body": "Sensitive sections can ask for their own code, on top of permissions, with limited attempts." },
+      "permissions": { "title": "Fine-grained permissions", "body": "View, create, edit and delete rights set per user and per module." },
+      "sso": { "title": "Single sign-on", "body": "One login across your systems, using signed, short-lived, one-time passes." },
+      "signing": { "title": "Signing and tamper seal", "body": "A personal code to approve letters, and a seal that shows if content or attachments changed." },
+      "history": { "title": "Change history", "body": "See who changed what and when, with the values before and after." },
+      "login": { "title": "Protected sign-in", "body": "One-time SMS codes and limits on repeated attempts." }
     }
   },
   "proposal": {
@@ -778,7 +794,7 @@
     "confirm_call": "Confirm Discovery Call",
     "time_joiner": "·"
   },
-  "tabs": { "clients": "Our clients", "journey": "How we work together", "types": "Portals and security", "stack": "Technologies", "offers": "Types of solution", "advantages": "Advantages", "steps": "Implementation steps", "service": "Service features", "roadmap": "Rollout roadmap", "features": "Features, data and tools" },
+  "tabs": { "clients": "Our clients", "journey": "How we work together", "types": "Security and access", "stack": "Technologies", "offers": "Types of solution", "advantages": "Advantages", "steps": "Implementation steps", "service": "Service features", "roadmap": "Rollout roadmap", "features": "Features, data and tools" },
   "header": {
     "persol_business":"PERSOL BUSINESS",
     "mobile_screen_app_frame": "Mobile Screen App Frame View",
@@ -1100,12 +1116,29 @@
     "slot_taken": "That time was just booked; please pick another.",
     "booking_limit": "This number already has two upcoming meetings; please call us."
   },
+  "toast": {
+    "sent": "Your request was sent",
+    "theme": "Theme changed"
+  },
+  "install": {
+    "button": "Install app",
+    "book": "Book a meeting",
+    "assistant": "AI assistant"
+  },
   "admin": {
     "title": "Data Admin",
     "subtitle": "Leads, chats and catalog requests",
     "key_label": "Admin key",
     "enter": "Enter",
-    "wrong_key": "Wrong key.",
+    "logout": "Log out",
+    "recipients": { "title": "Email alerts", "add": "Add", "empty": "No recipients yet.", "pause": "Pause emails to", "resume": "Resume emails to", "hint": "Choose who receives which email. With no one listed, no email is sent; records are only saved." },
+    "add_note": "Add note",
+    "edit_note": "Edit note",
+    "save": "Save",
+    "cancel": "Cancel",
+    "maximize": "Full screen",
+    "restore": "Normal size",
+    "wrong_key":"Wrong key.",
     "not_configured": "The admin key is not set on the server.",
     "load_failed": "Could not load the data.",
     "search": "Search name, company, phone, email, text...",
@@ -1116,8 +1149,11 @@
       "chats": "Chats",
       "catalog_requests": "Catalog"
     },
+    "priorities": { "all": "Any priority", "high": "High", "medium": "Medium", "low": "Low" },
     "columns": {
       "id": "#",
+      "priority": "Priority",
+      "note": "Note",
       "created_at": "Time",
       "product": "Product",
       "service": "Service",
@@ -1161,8 +1197,14 @@
     "states": {
       "all": "Any status",
       "open": "Not handled",
-      "handled": "Handled"
+      "handled": "Handled",
+      "unread": "Unread",
+      "read": "Read"
     },
+    "sorts": { "label": "Sort", "date": "By date", "name": "By name", "unread": "By unread", "ascending": "Ascending", "descending": "Descending" },
+    "untitled": "No readable text",
+    "mark_read": "Mark read",
+    "mark_unread": "Mark unread",
     "clear": "Clear filters",
     "pages": "Pagination",
     "first": "First page",

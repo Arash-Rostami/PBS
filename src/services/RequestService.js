@@ -27,8 +27,11 @@ async function parseJsonBody(request, maxLength = MAX_BODY_CHARS) {
 
 const WINDOW_MS = 60 * 1000;
 
+const clientIp = (request) => request.headers.get('x-forwarded-for')?.split(',').at(-1).trim() || 'local';
+
 export const RequestService = {
-  withRateLimit: (handler, max = 5) => {
+  clientIp,
+  withRateLimit:(handler, max = 5) => {
     const hits = new Map();
     let windowStart = 0;
     let total = 0;
@@ -38,7 +41,7 @@ export const RequestService = {
         hits.clear();
         total = 0;
       }
-      const ip = request.headers.get('x-forwarded-for')?.split(',').at(-1).trim() || 'local';
+      const ip = clientIp(request);
       hits.set(ip, (hits.get(ip) || 0) + 1);
       if (hits.get(ip) > max || ++total > max * 30) {
         return NextResponse.json({ error: 'Too many requests' }, { status: 429 });

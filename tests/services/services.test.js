@@ -1,4 +1,4 @@
-import { mkdtempSync } from 'node:fs';
+import { existsSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import Database from 'better-sqlite3';
@@ -69,6 +69,18 @@ describe('ChatService (knowledge-base fallback)', () => {
     expect(result.source).toBe('knowledge_base');
     expect(result.reply).toBeTruthy();
     expect(errSpy).toHaveBeenCalled();
+  });
+
+  it('stops calling the AI once a visitor reaches the daily cap', async () => {
+    const fetchMock = vi.fn().mockImplementation(async () => Response.json({ choices: [{ message: { content: 'ok' } }] }));
+    vi.stubGlobal('fetch', fetchMock);
+    process.env.GEMINI_API_KEY = 'test-key';
+    process.env.GEMINI_BASE_URL = 'https://ai.test/v1';
+    const { ChatService } = await import('../../src/services/ChatService');
+    for (let i = 0; i < 20; i += 1) await ChatService.generateReply('ai', [], '203.0.113.9');
+    expect((await ChatService.generateReply('ai', [], '203.0.113.9')).source).toBe('knowledge_base');
+    expect(fetchMock).toHaveBeenCalledTimes(20);
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body).max_tokens).toBe(1500);
   });
 
   it('gives up on a slow AI endpoint and survives an empty or malformed reply', async () => {
@@ -193,6 +205,8 @@ describe('SeoService', () => {
     expect(bi.description.length).toBeLessThanOrEqual(160);
     expect(JSON.parse(SeoService.structuredData('bi-solutions'))['@graph'].map((n) => n['@type'])).toContain('Service');
     expect(SeoService.sitemap()).toHaveLength(7);
+    expect(SeoService.manifest().shortcuts.map((s) => s.url)).toEqual(['/?view=contact', '/?assistant']);
+    expect(existsSync(join('public', SeoService.siteMetadata().icons.icon))).toBe(true);
     expect(SeoService.llmsText()).toContain('https://persolbs.com/?view=contact');
   });
 });

@@ -33,6 +33,7 @@ Open [http://localhost:3000](http://localhost:3000). Without all three values, t
 | `npm run dev` | Start the development server |
 | `npm run build` | Create an optimized production build |
 | `npm start` | Serve the production build |
+| `npm run check` | Server health: settings, data, backup, home page, mail, AI |
 | `npm test` | Run the test suite (Vitest + React Testing Library) |
 | `npm run test:watch` | Re-run tests on file changes |
 | `npm run clean` | Remove the `.next` build output |
@@ -69,6 +70,16 @@ src/
 | GET | `/api/booking` | Taken meeting slots |
 | POST | `/api/catalog` | Send catalog download link |
 | GET | `/api/system-info` | Non-sensitive server telemetry |
+
+## Deploy (Chabokan)
+
+- Service: Chabokan "next" (managed; it installs, builds and runs `next start`). 1 CPU, 2 GB RAM, 5 GB disk, one instance. Do not set `output: 'standalone'`.
+- Before the first deploy, add `storage` as a permanent path (مسیر دائمی): it holds the database and backups.
+- Set in the dashboard, never in files: `ADMIN_KEY`, `GEMINI_API_KEY`, `GEMINI_MODEL`, `GEMINI_BASE_URL`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS`. Saving them can recreate the container.
+- Deploy: `chabok deploy`, then `chabok service restart -s <service>` and `chabok service logs -s <service>`. If the first restart builds an empty default app, restart once more.
+- Check in the container: `cd /app && npm run check`.
+- Caching and gzip need no web server: `next.config.mjs` caches videos, images, fonts and `public/vendor` for a day; built assets for a year.
+- Install shows `410 Gone`: retry, or `npm ci --registry=https://registry.npmjs.org`. The terminal blocks `free` and `df`; use the panel graphs.
 
 ## Learn More
 

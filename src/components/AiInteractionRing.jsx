@@ -41,7 +41,7 @@ const AiInteractionRing = ({
           </span>
 
           <span className="text-[9px] font-mono tracking-wider text-slate-300 uppercase font-semibold">
-            PERSOL AI ENGINE
+            {t(lang, "ring.engine")}
           </span>
 
           <span className="text-[10px] font-bold text-white mt-0.5">
@@ -81,7 +81,7 @@ const AiInteractionRing = ({
           </span>
           <span className="text-slate-200 font-bold flex items-center justify-center gap-1 mt-0.5">
             <IconArt name="activity" size="xs" className="inline" />
-            4 Active Agents
+            {t(lang, "ring.agents_value")}
           </span>
         </div>
       </div>

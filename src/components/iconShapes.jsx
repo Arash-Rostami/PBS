@@ -204,7 +204,9 @@ const SHAPES = {
       {arrow("M28 6h14v14M42 6L22 26", 3, -3)}
     </>,
   close: <path className="art-swing" d="M11 11l26 26M37 11L11 37" />,
-  "chevron-up": arrow("M10 30l14-14 14 14", 0, -5),
+  maximize: arrow("M8 18V8h10M30 8h10v10M40 30v10H30M18 40H8V30", 0, 0),
+  minimize: arrow("M18 8v10H8M40 18H30V8M30 40V30h10M8 30h10v10", 0, 0),
+  "chevron-up":arrow("M10 30l14-14 14 14", 0, -5),
   "chevron-down": arrow("M10 18l14 14 14-14", 0, 5),
   "chevron-left": arrow("M30 10L16 24l14 14", -5, 0),
   "chevron-right": arrow("M18 10l14 14-14 14", 5, 0),

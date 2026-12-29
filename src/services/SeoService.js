@@ -4,7 +4,8 @@ import { t } from '../lib/lang';
 import { CONTACT, LINKEDIN_URL } from '../lib/option';
 import { SITE_URL, VIEW_IDS, viewMeta, viewUrl } from '../lib/views';
 
-const LOGO = '/products/shared/logos/persol.png';
+const LOGO = '/products/shared/logos/pbs.png';
+const TOUCH_ICON = '/products/shared/logos/pbs-touch.png';
 const SERVICE_VIEWS = ['web-apps', 'ai-solutions', 'bi-solutions', 'bpm-solutions'];
 
 const absolute = (url) => new URL(url, SITE_URL).href;
@@ -43,7 +44,7 @@ export const SeoService = {
     return {
       metadataBase: new URL(SITE_URL),
       applicationName: t('fa', 'app.brand'),
-      icons: { icon: LOGO, apple: LOGO },
+      icons: { icon: LOGO, apple: TOUCH_ICON },
       robots: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large' },
       verification: { google: process.env.GOOGLE_SITE_VERIFICATION || undefined, other: bing ? { 'msvalidate.01': bing } : undefined },
     };
@@ -74,12 +75,13 @@ export const SeoService = {
     short_name: t('fa', 'app.brand'),
     description: clip(viewMeta('').description),
     start_url: '/',
+    shortcuts: [['book', '/?view=contact'], ['assistant', '/?assistant']].map(([key, url]) => ({ name: t('fa', `install.${key}`), url, icons: [{ src: LOGO, sizes: '512x512', type: 'image/png' }] })),
     display: 'standalone',
     lang: 'fa',
     dir: 'rtl',
     background_color: '#f1f3f7',
     theme_color: '#f1f3f7',
-    icons: [{ src: LOGO, sizes: 'any', type: 'image/png' }],
+    icons: [{ src: LOGO, sizes: '512x512', type: 'image/png' }],
   }),
 
   llmsText() {

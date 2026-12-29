@@ -131,7 +131,7 @@ const SlideCarousel = ({ children, theme }) => {
   if (deviceMode === "mobile") {
     return <JumpContext.Provider value={(idx) => scrollRef.current?.children[idx]?.scrollIntoView({ behavior: "smooth", block: "nearest" })}>
       <div className="relative w-full h-full min-h-0">
-        <div ref={scrollRef} className="w-full h-full min-h-0 overflow-y-auto overflow-x-hidden px-2 py-2 space-y-4 mobile-scroll-feed">
+        <div ref={scrollRef} className="cascade w-full h-full min-h-0 overflow-y-auto overflow-x-hidden px-2 py-2 space-y-4 mobile-scroll-feed">
           {slides.map((slide, idx) => <div key={idx} className="w-full">
               {slide}
             </div>)}
@@ -141,7 +141,7 @@ const SlideCarousel = ({ children, theme }) => {
   }
   return <JumpContext.Provider value={goToSlide}>
     <div className="relative w-full h-full min-h-0 flex overflow-hidden">
-      <div ref={scrollRef} className={`flex-1 min-w-0 h-full min-h-0 max-w-7xl mx-auto px-2 sm:px-8 lg:px-10 flex flex-col overflow-y-auto overflow-x-hidden py-3 ${motionClass}`}>
+      <div ref={scrollRef} className={`cascade flex-1 min-w-0 h-full min-h-0 max-w-7xl mx-auto px-2 sm:px-8 lg:px-10 flex flex-col overflow-y-auto overflow-x-hidden py-3 ${motionClass}`}>
         {slides.map((slide, idx) => <div key={idx} aria-hidden={idx !== safeIndex} className={idx === safeIndex ? "w-full my-auto" : "slide-idle w-full h-0 shrink-0 overflow-hidden invisible"}>
             {slide}
           </div>)}

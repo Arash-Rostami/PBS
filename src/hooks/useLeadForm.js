@@ -2,6 +2,7 @@ import { useState } from "react";
 import { t } from "../lib/lang";
 import { validateLead } from "../lib/validation";
 import { focusInvalid } from "../lib/a11y";
+import { notify } from "../lib/toast";
 
 export const useLeadForm = (lang) => {
   const [loading, setLoading] = useState(false);
@@ -24,7 +25,10 @@ export const useLeadForm = (lang) => {
         body: JSON.stringify({ ...fields, lang })
       });
       const data = await res.json();
-      if (res.ok && data.requestId) return setRequestId(data.requestId);
+      if (res.ok && data.requestId) {
+        notify(t(lang, "toast.sent"));
+        return setRequestId(data.requestId);
+      }
       if (data.fields) return showFields(data.fields);
       if (res.status === 429) return setError(t(lang, "validation.too_many"));
       setError(([400, 409, 503].includes(res.status) && data.error) || t(lang, "proposal.send_failed"));

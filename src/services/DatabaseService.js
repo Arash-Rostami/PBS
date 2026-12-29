@@ -47,6 +47,17 @@ const MIGRATIONS = [
   ALTER TABLE catalog_requests ADD COLUMN product TEXT;`,
   `ALTER TABLE leads ADD COLUMN handled INTEGER NOT NULL DEFAULT 0;
   ALTER TABLE catalog_requests ADD COLUMN handled INTEGER NOT NULL DEFAULT 0;`,
+  `ALTER TABLE leads ADD COLUMN is_read INTEGER NOT NULL DEFAULT 0;
+  ALTER TABLE chats ADD COLUMN is_read INTEGER NOT NULL DEFAULT 0;
+  ALTER TABLE catalog_requests ADD COLUMN is_read INTEGER NOT NULL DEFAULT 0;`,
+  `ALTER TABLE leads ADD COLUMN priority INTEGER NOT NULL DEFAULT 1;
+  ALTER TABLE chats ADD COLUMN priority INTEGER NOT NULL DEFAULT 1;
+  ALTER TABLE catalog_requests ADD COLUMN priority INTEGER NOT NULL DEFAULT 1;`,
+  `ALTER TABLE leads ADD COLUMN note TEXT;
+  ALTER TABLE chats ADD COLUMN note TEXT;
+  ALTER TABLE catalog_requests ADD COLUMN note TEXT;`,
+  `CREATE TABLE recipients (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, email TEXT NOT NULL UNIQUE, events TEXT NOT NULL DEFAULT '');`,
+  `ALTER TABLE recipients ADD COLUMN active INTEGER NOT NULL DEFAULT 1;`,
 ];
 
 const migrate = (database) => database.transaction(() => {
@@ -121,7 +132,13 @@ export const DatabaseService = {
   list: (table) => open().prepare(`SELECT * FROM ${TABLES.includes(table) ? table : 'leads'} ORDER BY id DESC LIMIT ?`).all(table === 'chats' ? MAX_LISTED_CHATS : -1),
   takenSlots: () => open().prepare("SELECT meeting_date || ' ' || meeting_time FROM leads WHERE form = 'booking' AND meeting_date >= date('now')").pluck().all(),
   setHandled: (table, id, handled) => open().prepare(`UPDATE ${table === 'catalog_requests' ? table : 'leads'} SET handled = ? WHERE id = ?`).run(handled ? 1 : 0, id),
+  setRead: (table, id, read) => TABLES.includes(table) && open().prepare(`UPDATE ${table} SET is_read = ? WHERE id = ?`).run(read ? 1 : 0, id),
+  setPriority: (table, id, priority) => TABLES.includes(table) && open().prepare(`UPDATE ${table} SET priority = ? WHERE id = ?`).run(priority, id),
+  setNote: (table, id, note) => TABLES.includes(table) && open().prepare(`UPDATE ${table} SET note = ? WHERE id = ?`).run(note || null, id),
   remove: (table, id) => TABLES.includes(table) && open().prepare(`DELETE FROM ${table} WHERE id = ?`).run(id),
+  recipients: () => open().prepare('SELECT * FROM recipients ORDER BY id').all().map((row) => ({ ...row, events: row.events.split(',').filter(Boolean) })),
+  saveRecipient: ({ name, email, events, active }) => open().prepare('INSERT INTO recipients (name, email, events, active) VALUES (?, ?, ?, ?) ON CONFLICT(email) DO UPDATE SET name = excluded.name, events = excluded.events, active = excluded.active').run(name || null, email, events.join(','), active ? 1 : 0),
+  removeRecipient: (id) => open().prepare('DELETE FROM recipients WHERE id = ?').run(id),
   upcomingBookings: (phone) => open().prepare("SELECT id, meeting_date, meeting_time FROM leads WHERE form = 'booking' AND phone = ? AND meeting_date >= date('now')").all(phone),
   close: () => {
     db?.close();

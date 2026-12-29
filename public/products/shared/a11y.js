@@ -8,7 +8,17 @@
     .skip-link:focus{top:12px}
     main:focus{outline:none;box-shadow:none}
     @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+    @media screen{
+      :root.dark{background:#141414;filter:invert(.92) hue-rotate(180deg)}
+      .dark :is(.hero-card,footer,.bg-navy,video,iframe,img:not([src$=".svg"],[src*="logo"])){filter:invert(1) hue-rotate(180deg)}
+      .dark :is(.hero-card,footer,.bg-navy) :is(img,video,iframe,.bg-navy){filter:none}
+      .dark footer>svg path{fill:#000}
+    }
   </style>`);
+  const theme = () => { try { document.documentElement.classList.toggle('dark', localStorage.getItem('persol_theme') === 'dark'); } catch {} };
+  theme();
+  window.addEventListener('pageshow', theme);
+  window.addEventListener('storage', theme);
   document.body.insertAdjacentHTML('afterbegin', '<a class="skip-link" href="#main">رفتن به محتوای اصلی</a>');
   document.getElementById('main')?.setAttribute('tabindex', '-1');
 

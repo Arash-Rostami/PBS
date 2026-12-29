@@ -65,7 +65,7 @@ const HomeView = ({
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-48 bg-slate-300/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className={`grid grid-cols-1 md:grid-cols-12 gap-5 items-center ${lite ? "lg:gap-7" : "lg:gap-10"}`}>
-          
+
 
           <div className={`space-y-3.5 sm:space-y-4 ${lite ? "md:col-span-7" : "md:col-span-6 lg:col-span-5"}`}>
             
