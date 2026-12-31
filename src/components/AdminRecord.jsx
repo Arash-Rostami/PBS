@@ -3,7 +3,8 @@ import { IconArt } from "./IconArt";
 import { t, toLocalizedDigits } from "../lib/lang";
 import { FIELDS, PRIORITIES } from "../lib/adminRecords";
 import { CopyButton } from "./CopyButton";
-import { HOLD_WIDTH } from "../lib/ui";
+import { CHECKBOX } from "../lib/ui";
+import { ConfirmDelete } from "./ConfirmDelete";
 
 const WIDE = ["details", "message", "reply"];
 const LINKS = { email: "mailto:", phone: "tel:" };
@@ -12,16 +13,16 @@ const IDLE = "border-slate-700 bg-slate-900 text-slate-200 hover:text-white";
 
 const PRIORITY_MARK = ["border border-slate-700 text-slate-400", "invisible", "bg-red-600 text-red-50"];
 
-const AdminRecord = ({ record: { raw, view }, lang, onRead, onPriority, onNote, onHandle, onDelete }) => {
+const AdminRecord = ({ record: { raw, view }, lang, selected, onSelect, onRead, onPriority, onNote, onHandle, onDelete }) => {
   const isNew = !raw.is_read;
-  const [confirming, setConfirming] = useState(false);
   const [draft, setDraft] = useState(null);
   const saveNote = async () => (await onNote(draft)) && setDraft(null);
   const badge = view.form || view.source;
   const title = [view.name, view.message, view.email, view.phone].find((text) => /[\p{L}\p{N}]/u.test(text || "")) || t(lang, "admin.untitled");
 
-  return <article className={`rounded-lg border p-4 space-y-3 transition-colors bg-slate-950/70 ${isNew ? "border-slate-300" : "border-slate-700 hover:border-slate-500"} ${raw.handled ? "opacity-60" : ""}`}>
-      <details className="group open:space-y-3" onToggle={(e) => e.currentTarget.open && isNew && onRead(true)}>
+  return <article className={`rounded-lg border p-4 flex items-start gap-3 transition-colors bg-slate-950/70 ${isNew ? "border-slate-300" : "border-slate-700 hover:border-slate-500"} ${raw.handled ? "opacity-60" : ""}`}>
+      <input type="checkbox" checked={selected} onChange={onSelect} aria-label={`${t(lang, "admin.select")} #${toLocalizedDigits(raw.id, lang)}`} className={`mt-1 ${CHECKBOX}`} />
+      <details className="group open:space-y-3 flex-1 min-w-0"onToggle={(e) => e.currentTarget.open && isNew && onRead(true)}>
       <summary className="admin-row cursor-pointer list-none [&::-webkit-details-marker]:hidden group-open:pb-3 group-open:border-b border-slate-800">
         <IconArt name="chevron-down" size="xs" still className="-rotate-90 rtl:rotate-90 group-open:rotate-0 transition-transform" />
         <span className="truncate text-center px-2.5 py-0.5 rounded-lg bg-slate-200 text-slate-950 text-xs font-bold">{badge}</span>
@@ -75,10 +76,7 @@ const AdminRecord = ({ record: { raw, view }, lang, onRead, onPriority, onNote, 
             <IconArt name="check" size="xs" still />
             {t(lang, "admin.handled")}
           </button>}
-        <button type="button" onClick={() => confirming ? onDelete() : setConfirming(true)} onBlur={() => setConfirming(false)} className={`${ACTION} ${confirming ? "border-red-600 bg-red-600 text-red-50 font-bold" : IDLE}`}>
-          <IconArt name="trash" size="xs" still />
-          <span className={`inline-flex ${HOLD_WIDTH}`} data-alt={t(lang, confirming ? "admin.delete" : "admin.confirm_delete")}>{t(lang, confirming ? "admin.confirm_delete" : "admin.delete")}</span>
-        </button>
+        <ConfirmDelete lang={lang} base={ACTION} idle={IDLE} onConfirm={onDelete} />
       </div>
       </details>
     </article>;

@@ -256,6 +256,7 @@ tailwind.config = {
   .wordmark{font-family:'Vazirmatn',Tahoma,sans-serif; font-weight:900; letter-spacing:-.02em;}
 </style>
 <link href="/products/shared/porterra.css" rel="stylesheet">
+<link href="/products/shared/demo.css" rel="stylesheet">
 </head>
 <body class="overflow-x-hidden">
 
@@ -432,17 +433,17 @@ tailwind.config = {
 
               <!-- panel: dashboard -->
               <div id="panel-dash" class="rel-panel relative aspect-[1500/833] overflow-hidden">
-                <img src="/products/porterra/images/hero-dashboard.webp" alt="داشبورد پُرتـِـرا" class="absolute inset-0 w-full h-full object-cover object-top" loading="lazy">
+                <img src="/products/porterra/images/hero-dashboard.webp?v=2" alt="داشبورد پُرتـِـرا" class="absolute inset-0 w-full h-full object-cover object-top" loading="lazy">
               </div>
 
               <!-- panel: universal search -->
               <div id="panel-orders" class="rel-panel hidden relative aspect-[1500/833] overflow-hidden bg-white">
-                <img src="/products/porterra/images/hero-search.webp" alt="جست‌وجوی پُرتـِـرا" class="absolute inset-0 w-full h-full object-contain object-top" loading="lazy">
+                <img src="/products/porterra/images/hero-search.webp?v=2" alt="جست‌وجوی پُرتـِـرا" class="absolute inset-0 w-full h-full object-contain object-top" loading="lazy">
               </div>
 
               <!-- panel: analysis / risk -->
               <div id="panel-inventory" class="rel-panel hidden relative aspect-[1500/833] overflow-hidden bg-white">
-                <img src="/products/porterra/images/hero-analysis.webp" alt="تحلیل پُرتـِـرا" class="absolute inset-0 w-full h-full object-cover object-top" loading="lazy">
+                <img src="/products/porterra/images/hero-analysis.webp?v=2" alt="تحلیل پُرتـِـرا" class="absolute inset-0 w-full h-full object-cover object-top" loading="lazy">
               </div>
 
             </div>
@@ -695,9 +696,18 @@ tailwind.config = {
       </div>
 
       <div class="reveal card p-7" style="background:#f5f6fb">
-        <form id="demoForm" class="space-y-4" data-contact-form>
-          <a href="/?proposal=porterra" class="btn btn-primary w-full justify-center">ارسال درخواست</a>
-        </form>
+        <div class="demo-card h-full">
+          <h3>دموی رایگان در سه گام</h3>
+          <ol>
+            <li><b>۱</b><span><strong>ثبت درخواست</strong>فرم کوتاه را در سایت پرسال پر کنید.</span></li>
+            <li><b>۲</b><span><strong>تماس کارشناس</strong>در کمتر از ۲۴ ساعت کاری با شما هماهنگ می‌کنیم.</span></li>
+            <li><b>۳</b><span><strong>دموی رایگان</strong>پُرتـِـرا را متناسب با سازمان خود ببینید.</span></li>
+          </ol>
+          <div class="demo-actions">
+            <a href="/?proposal=porterra" class="btn btn-primary">ثبت درخواست دمو</a>
+            <a href="tel:09941684873" class="btn btn-ghost">تماس تلفنی</a>
+          </div>
+        </div>
       </div>
     </div>
   </div>

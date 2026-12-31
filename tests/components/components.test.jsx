@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen, fireEvent, waitFor, cleanup } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, cleanup, act } from '@testing-library/react';
 
 import { AiAssistantModal } from '../../src/components/AiAssistantModal';
 import { ReplyText } from '../../src/components/ReplyText';
@@ -9,6 +9,9 @@ import { CatalogModal } from '../../src/components/CatalogModal';
 import { DataCharts } from '../../src/components/DataCharts';
 import { Footer } from '../../src/components/Footer';
 import { Header } from '../../src/components/Header';
+import { AppMenu } from '../../src/components/AppMenu';
+import { Screensaver } from '../../src/components/Screensaver';
+import { AppStatus } from '../../src/components/AppStatus';
 import { KeyboardShortcutsModal } from '../../src/components/KeyboardShortcutsModal';
 import { PBMonogramLogo } from '../../src/components/PBMonogramLogo';
 import { IconArt } from '../../src/components/IconArt';
@@ -109,6 +112,44 @@ describe('components render', () => {
       />
     );
     expect(screen.getAllByRole('button').length).toBeGreaterThan(0);
+  });
+
+  it('AppMenu replaces the browser menu on a mouse, but not on links', () => {
+    const original = window.matchMedia;
+    window.matchMedia = () => ({ matches: true });
+    render(<><a href="/">link</a><AppMenu lang="en" theme="light" sound="on" onReload={noop} onToggleTheme={noop} onToggleSound={noop} /></>);
+    expect(fireEvent.contextMenu(screen.getByRole('link'))).toBe(true);
+    expect(screen.queryByRole('menu')).toBeNull();
+    expect(fireEvent.contextMenu(document.body)).toBe(false);
+    expect(screen.getAllByRole('menuitem')).toHaveLength(5);
+    window.matchMedia = original;
+  });
+
+  it('Screensaver starts after two idle minutes in the installed app, five on the website', () => {
+    vi.useFakeTimers();
+    const original = window.matchMedia;
+    for (const installed of [false, true]) {
+      window.matchMedia = () => ({ matches: installed });
+      const { container, unmount } = render(<Screensaver lang="en" active />);
+      act(() => vi.advanceTimersByTime(installed ? 119000 : 299000));
+      expect(container.querySelector('[data-screensaver]')).toBeNull();
+      act(() => vi.advanceTimersByTime(1000));
+      expect(container.querySelector('[data-screensaver]')).not.toBeNull();
+      fireEvent.keyDown(window, { key: 'a' });
+      expect(container.querySelector('[data-screensaver]')).toBeNull();
+      unmount();
+    }
+    window.matchMedia = original;
+    vi.useRealTimers();
+  });
+
+  it('AppStatus reports a dropped connection', () => {
+    const seen = vi.fn();
+    window.addEventListener('pbs:toast', seen);
+    render(<AppStatus lang="en" theme="light" />);
+    fireEvent(window, new Event('offline'));
+    expect(seen.mock.calls[0][0].detail).toBe('You are offline');
+    window.removeEventListener('pbs:toast', seen);
   });
 
   it('Footer renders with links and telemetry panel', () => {
@@ -279,6 +320,12 @@ describe('modals render when open (and stay closed otherwise)', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
     expect(screen.getByText('Person 5')).toBeTruthy();
     expect(screen.queryByText('Person 25')).toBeNull();
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Select all' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Delete (25)' }));
+    expect(fetch).toHaveBeenCalledTimes(2);
+    fireEvent.click(screen.getByRole('button', { name: 'Click again to delete (25)' }));
+    await waitFor(() => expect(JSON.parse(fetch.mock.calls.at(-1)[1].body)).toMatchObject({ action: 'delete', table: 'leads' }));
+    expect(JSON.parse(fetch.mock.calls.at(-1)[1].body).ids).toHaveLength(25);
     vi.unstubAllGlobals();
   });
 

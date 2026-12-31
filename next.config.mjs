@@ -5,7 +5,7 @@ const porterraPdf = '/products/porterra/porterra.pdf';
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   allowedDevOrigins: ['10.0.*.*'],
-  headers: async () => ['/:file(.*\\.(?:mp4|webp|png|jpg|jpeg|svg|woff2))', '/vendor/:path*'].map((source) => ({
+  headers: async () => ['/:file(.*\\.(?:mp4|webp|png|jpg|jpeg|svg|woff2))', '/vendor/:path*', '/products/:file(.*\\.(?:js|css|json|pdf|webm|lottie))'].map((source) => ({
     source,
     headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }],
   })),

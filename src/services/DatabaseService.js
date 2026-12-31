@@ -125,6 +125,11 @@ const insert = (table, row) => {
   return id;
 };
 
+const each = (sql, ids, ...values) => {
+  const statement = open().prepare(sql);
+  db.transaction(() => ids.forEach((id) => statement.run(...values, id)))();
+};
+
 export const DatabaseService = {
   saveLead: (lead) => insert('leads', lead),
   saveChat: (chat) => insert('chats', chat),
@@ -132,10 +137,10 @@ export const DatabaseService = {
   list: (table) => open().prepare(`SELECT * FROM ${TABLES.includes(table) ? table : 'leads'} ORDER BY id DESC LIMIT ?`).all(table === 'chats' ? MAX_LISTED_CHATS : -1),
   takenSlots: () => open().prepare("SELECT meeting_date || ' ' || meeting_time FROM leads WHERE form = 'booking' AND meeting_date >= date('now')").pluck().all(),
   setHandled: (table, id, handled) => open().prepare(`UPDATE ${table === 'catalog_requests' ? table : 'leads'} SET handled = ? WHERE id = ?`).run(handled ? 1 : 0, id),
-  setRead: (table, id, read) => TABLES.includes(table) && open().prepare(`UPDATE ${table} SET is_read = ? WHERE id = ?`).run(read ? 1 : 0, id),
+  setRead: (table, ids, read) => TABLES.includes(table) && each(`UPDATE ${table} SET is_read = ? WHERE id = ?`, ids, read ? 1 : 0),
   setPriority: (table, id, priority) => TABLES.includes(table) && open().prepare(`UPDATE ${table} SET priority = ? WHERE id = ?`).run(priority, id),
   setNote: (table, id, note) => TABLES.includes(table) && open().prepare(`UPDATE ${table} SET note = ? WHERE id = ?`).run(note || null, id),
-  remove: (table, id) => TABLES.includes(table) && open().prepare(`DELETE FROM ${table} WHERE id = ?`).run(id),
+  remove: (table, ids) => TABLES.includes(table) && each(`DELETE FROM ${table} WHERE id = ?`, ids),
   recipients: () => open().prepare('SELECT * FROM recipients ORDER BY id').all().map((row) => ({ ...row, events: row.events.split(',').filter(Boolean) })),
   saveRecipient: ({ name, email, events, active }) => open().prepare('INSERT INTO recipients (name, email, events, active) VALUES (?, ?, ?, ?) ON CONFLICT(email) DO UPDATE SET name = excluded.name, events = excluded.events, active = excluded.active').run(name || null, email, events.join(','), active ? 1 : 0),
   removeRecipient: (id) => open().prepare('DELETE FROM recipients WHERE id = ?').run(id),

@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { pickLang, t, withText } from "../lib/lang";
+import { pickLang, t, toLocalizedDigits, withText } from "../lib/lang";
 import { IconArt } from "./IconArt";
 import { PBMonogramLogo } from "./PBMonogramLogo";
 import { ShareButton } from "./ShareButton";
@@ -57,17 +57,25 @@ const Header = ({
   lite,
   onToggleLite,
   textScale,
-  onToggleTextSize
+  onToggleTextSize,
+  isNarrow,
+  sound,
+  onToggleSound
 }) => {
   const install = useInstall();
+  const [isMoreOpen, setIsMoreOpen] = useState(false);
+  const moreRef = useRef(null);
   const [isThemeMenuOpen, setIsThemeMenuOpen] = useState(false);
   const [isBgMenuOpen, setIsBgMenuOpen] = useState(false);
   const themeMenuRef = useRef(null);
   const bgMenuRef = useRef(null);
   useEffect(() => {
-    if (!isThemeMenuOpen && !isBgMenuOpen) return;
+    if (!isThemeMenuOpen && !isBgMenuOpen && !isMoreOpen) return;
     const handleOutsideClick = (e) => {
       const target = e.target;
+      if (isMoreOpen && moreRef.current && !moreRef.current.contains(target)) {
+        setIsMoreOpen(false);
+      }
       if (isThemeMenuOpen && themeMenuRef.current && !themeMenuRef.current.contains(target)) {
         setIsThemeMenuOpen(false);
       }
@@ -77,10 +85,11 @@ const Header = ({
     };
     const handleKeyDown = (e) => {
       if (e.key === "Escape") {
-        const menu = (isThemeMenuOpen ? themeMenuRef : bgMenuRef).current;
+        const menu = (isThemeMenuOpen ? themeMenuRef : isBgMenuOpen ? bgMenuRef : moreRef).current;
         if (menu?.contains(document.activeElement)) menu.querySelector("button").focus();
         setIsThemeMenuOpen(false);
         setIsBgMenuOpen(false);
+        if (!isThemeMenuOpen && !isBgMenuOpen) setIsMoreOpen(false);
       }
     };
     document.addEventListener("mousedown", handleOutsideClick);
@@ -89,8 +98,17 @@ const Header = ({
       document.removeEventListener("mousedown", handleOutsideClick);
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [isThemeMenuOpen, isBgMenuOpen]);
+  }, [isThemeMenuOpen, isBgMenuOpen, isMoreOpen]);
   const utilityBtnClass = `h-[30px] min-w-[32px] lg:min-w-[66px] px-1.5 sm:px-2.5 rounded-lg border transition cursor-pointer text-[11px] flex items-center justify-center gap-1.5 font-sans font-semibold shrink-0 whitespace-nowrap ${theme === "light" ? "bg-slate-100 border-slate-300 text-slate-800 hover:bg-slate-200 hover:border-slate-400 shadow-xs" : "bg-slate-900/90 border-slate-800 text-slate-200 hover:text-white hover:border-slate-600"}`;
+  const languageButton = <button
+    type="button"
+    onClick={() => setLang(pickLang(lang, "en", "fa"))}
+    className={utilityBtnClass}
+    title={t(lang, "header.switch_language")}
+  >
+      <IconArt name="globe" size="xs" still className="hidden sm:block opacity-85" />
+      <span lang={pickLang(lang, "en", "fa")} className="font-mono text-[11px] font-bold">{t(lang, "app.switch_label")}</span>
+    </button>;
   return <header className={`shrink-0 z-40 backdrop-blur-xl border-b transition-colors relative ${theme === "light" ? "bg-white/95 border-slate-300 shadow-sm text-slate-900" : "bg-[#0e1015]/95 border-slate-800 shadow-[0_4px_25px_rgba(0,0,0,0.7)] text-slate-100"}`}>
 
       <div
@@ -145,6 +163,25 @@ const Header = ({
             </div>
 
 
+            {isNarrow && languageButton}
+
+            <div ref={moreRef} className="sm:contents">
+            <button
+    type="button"
+    onClick={() => {
+      setIsMoreOpen((prev) => !prev);
+      setIsThemeMenuOpen(false);
+      setIsBgMenuOpen(false);
+    }}
+    aria-expanded={isMoreOpen}
+    aria-label={t(lang, "header.more")}
+    title={t(lang, "header.more")}
+    className={`sm:hidden ${utilityBtnClass}`}
+  >
+              <span aria-hidden="true" className="text-base leading-none">⋯</span>
+            </button>
+            <div className={`sm:contents ${isMoreOpen ? `os-packet-in absolute top-full end-2 mt-2 z-50 flex items-center gap-1 rounded-lg border p-2 shadow-2xl ${theme === "light" ? "bg-white border-slate-300" : "bg-slate-950 border-slate-700"}` : "hidden"}`}>
+
             {install && <button type="button" onClick={install} className={utilityBtnClass} title={t(lang, "install.button")} aria-label={t(lang, "install.button")}>
               <IconArt name="download" size="xs" still className="opacity-85" />
               <span className="hidden xl:inline text-[11px] font-bold">{t(lang, "install.button")}</span>
@@ -178,14 +215,18 @@ const Header = ({
             </button>
 
 
+            {!isNarrow && languageButton}
+
             <button
     type="button"
-    onClick={() => setLang(pickLang(lang, "en", "fa"))}
+    data-sound-toggle
+    onClick={onToggleSound}
+    aria-pressed={sound === "off"}
     className={utilityBtnClass}
-    title={t(lang, "header.switch_language")}
+    title={t(lang, sound === "off" ? "header.sound_on" : "header.sound_off")}
+    aria-label={t(lang, sound === "off" ? "header.sound_on" : "header.sound_off")}
   >
-              <IconArt name="globe" size="xs" still className="hidden sm:block opacity-85" />
-              <span lang={pickLang(lang, "en", "fa")} className="font-mono text-[11px] font-bold">{t(lang, "app.switch_label")}</span>
+              <IconArt name={sound === "off" ? "muted" : "sound"} size="xs" still className="opacity-85" />
             </button>
 
 
@@ -206,7 +247,7 @@ const Header = ({
             </button>
 
 
-            <div className="relative" ref={themeMenuRef}>
+            <div className="sm:relative" ref={themeMenuRef}>
               <button
     type="button"
     onClick={() => {
@@ -229,7 +270,7 @@ const Header = ({
   >
                   <div className={`px-2 py-1.5 mb-1 border-b text-[10px] font-mono uppercase tracking-wider flex items-center justify-between ${theme === "light" ? "border-slate-200 text-slate-500" : "border-slate-800 text-slate-400"}`}>
                     <span>{t(lang, "header.system_color_palette")}</span>
-                    <span>{COLOR_THEMES.length}</span>
+                    <span>{toLocalizedDigits(COLOR_THEMES.length, lang)}</span>
                   </div>
 
                   <div className="space-y-1">
@@ -263,7 +304,7 @@ const Header = ({
             </div>
 
 
-            <div className="relative" ref={bgMenuRef}>
+            <div className="sm:relative" ref={bgMenuRef}>
               <button
     type="button"
     onClick={() => {
@@ -286,7 +327,7 @@ const Header = ({
   >
                   <div className={`px-2 py-1.5 mb-1 border-b text-[10px] font-mono uppercase tracking-wider flex items-center justify-between ${theme === "light" ? "border-slate-200 text-slate-500" : "border-slate-800 text-slate-400"}`}>
                     <span>{t(lang, "header.system_canvas_pattern")}</span>
-                    <span>{BACKGROUND_PATTERNS.length}</span>
+                    <span>{toLocalizedDigits(BACKGROUND_PATTERNS.length, lang)}</span>
                   </div>
 
                   <div className="space-y-1">
@@ -318,6 +359,8 @@ const Header = ({
   })}
                   </div>
                 </Menu>
+            </div>
+            </div>
             </div>
 
 

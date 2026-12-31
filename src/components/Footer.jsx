@@ -100,7 +100,7 @@ const Footer = ({
                 </div>
                 <div className="flex items-center gap-2">
                   <IconArt name="call" size="xs" />
-                  <a href={`tel:${CONTACT.localPhone}`} dir="ltr" className={`transition-colors ${isLight ? "hover:text-slate-950" : "hover:text-white"}`}>{CONTACT.localPhone} ({CONTACT.extension})</a>
+                  <a href={`tel:${CONTACT.localPhone}`} dir="ltr" className={`transition-colors ${isLight ? "hover:text-slate-950" : "hover:text-white"}`}>{toLocalizedDigits(`${CONTACT.localPhone} (${CONTACT.extension})`, lang)}</a>
                 </div>
                 <div className="flex items-center gap-2">
                   <IconArt name="mail" size="xs" />
@@ -155,7 +155,7 @@ const Footer = ({
     }}
     className={`flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded-lg border text-[11px] transition-colors cursor-pointer ${isLight ? "bg-white hover:bg-slate-200 border-slate-300 text-slate-800 hover:text-slate-950 shadow-xs" : "bg-slate-900 hover:bg-slate-800 border-slate-700 text-slate-300 hover:text-white"}`}
   >
-            <span className="font-bold whitespace-nowrap"><span className="hidden sm:inline">PERSOL </span>TERMINAL</span>
+            <span className="font-bold whitespace-nowrap"><span className="hidden sm:inline">PBS </span>TERMINAL</span>
             {isExpanded ? <IconArt name="chevron-down" size="xs" still /> : <IconArt name="chevron-up" size="xs" still />}
           </button>
 
@@ -189,7 +189,7 @@ const Footer = ({
           </div>
 
           <p className="hidden lg:block text-[11px] text-slate-400">
-            © {new Date().getFullYear()} {t(lang, "footer.persol_group")}
+            © {pickLang(lang, new Date().toLocaleDateString("fa-IR", { year: "numeric" }), new Date().getFullYear())} {t(lang, "footer.persol_group")}
           </p>
         </div>
 
@@ -207,7 +207,7 @@ const Footer = ({
               <IconArt name="chevron-up" size="xs" still />
             </button>
             <span dir="ltr" className="text-[10px] font-mono tabular-nums font-bold text-slate-400 tracking-tight">
-              {String(slideControls.index + 1).padStart(2, "0")}/{String(slideControls.total).padStart(2, "0")}
+              {toLocalizedDigits(`${String(slideControls.index + 1).padStart(2, "0")}/${String(slideControls.total).padStart(2, "0")}`, lang)}
             </span>
             <span role="status" className="sr-only">{`${t(lang, "a11y.slide")} ${toLocalizedDigits(slideControls.index + 1, lang)} / ${toLocalizedDigits(slideControls.total, lang)}`}</span>
             <button
@@ -237,7 +237,7 @@ const Footer = ({
           <button
     onClick={onOpenCatalogModal}
     aria-label={t(lang, "footer.catalog")}
-    className={`min-h-8 min-w-8 justify-center py-1 px-2.5 rounded-lg border text-[11px] sm:min-h-0 flex items-center gap-1 transition-colors cursor-pointer ${isLight ? "bg-white hover:bg-slate-200 border-slate-300 text-slate-800" : "bg-slate-900 hover:bg-slate-800 border-slate-800 text-slate-300"}`}
+    className={`min-h-8 min-w-8 justify-center py-1 px-2.5 rounded-lg border text-[11px] sm:min-h-0 hidden sm:flex items-center gap-1 transition-colors cursor-pointer ${isLight ? "bg-white hover:bg-slate-200 border-slate-300 text-slate-800" : "bg-slate-900 hover:bg-slate-800 border-slate-800 text-slate-300"}`}
   >
             <IconArt name="download" size="xs" still className={`${isLight ? "text-slate-600" : "text-slate-400"}`} />
             <span className="hidden sm:inline">{t(lang, "footer.catalog")}</span>

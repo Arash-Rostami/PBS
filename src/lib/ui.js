@@ -19,3 +19,4 @@ export const EXIT_MS = 200;
 export const ENTER_MS = 280;
 export const HOLD_WIDTH = "flex-col items-center after:content-[attr(data-alt)] after:invisible after:h-0 after:overflow-hidden";
 export const motionMs = (ms) => window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ? 0 : ms;
+export const CHECKBOX = 'w-4 h-4 shrink-0 cursor-pointer accent-[var(--theme-accent)]';

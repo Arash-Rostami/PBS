@@ -191,6 +191,22 @@ describe('POST /api/admin', () => {
     expect(DatabaseService.list('catalog_requests').some((row) => row.id === id)).toBe(false);
   });
 
+  it('marks and deletes several records at once, rejecting a bad list', async () => {
+    vi.stubEnv('ADMIN_KEY', 'correct-long-key');
+    for (const email of ['bulk1@b.co', 'bulk2@b.co']) DatabaseService.saveCatalogRequest({ email, phone: null });
+    const ids = DatabaseService.list('catalog_requests').slice(0, 2).map((row) => row.id);
+    const act = (body) => {
+      const request = jsonRequest('http://localhost/api/admin', { key: 'correct-long-key', table: 'catalog_requests', ...body });
+      request.headers.set('x-forwarded-for', `10.5.0.${++ip}`);
+      return adminPOST(request);
+    };
+    for (const bad of [[], ['1 OR 1=1'], [1.5]]) expect((await act({ action: 'delete', ids: bad })).status).toBe(400);
+    await act({ action: 'read', ids, read: true });
+    expect(DatabaseService.list('catalog_requests').filter((row) => ids.includes(row.id)).map((row) => row.is_read)).toEqual([1, 1]);
+    await act({ action: 'delete', ids });
+    expect(DatabaseService.list('catalog_requests').some((row) => ids.includes(row.id))).toBe(false);
+  });
+
   it('keeps a signed one-hour session and rejects a tampered or expired one', async () => {
     vi.stubEnv('ADMIN_KEY', 'correct-long-key');
     const cookie = (await post('correct-long-key')).headers.get('set-cookie');

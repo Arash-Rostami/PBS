@@ -149,6 +149,14 @@ const SHAPES = {
       <path d="M6 19h36M15 5v8M33 5v8" />
       <rect className="art-pop" x="26" y="27" width="9" height="9" rx="2" fill="currentColor" />
     </>,
+  sound: <>
+      <path d="M6 18h8l12-10v32L14 30H6z" {...SOFT} />
+      <path d="M32 18q5 6 0 12M37 12q10 12 0 24" />
+    </>,
+  muted: <>
+      <path d="M6 18h8l12-10v32L14 30H6z" {...SOFT} />
+      <path d="M32 18l12 12M44 18L32 30" />
+    </>,
   video: <>
       <rect x="4" y="12" width="28" height="24" rx="5" {...SOFT} />
       <path d="M32 21l12-7v20l-12-7" />

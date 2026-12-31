@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { MODAL_PANEL, SUBMIT } from "../lib/ui";
+import { CHECKBOX, MODAL_PANEL, SUBMIT } from "../lib/ui";
+import { ConfirmDelete } from "./ConfirmDelete";
 import { IconArt } from "./IconArt";
 import { t, toLocalizedDigits } from "../lib/lang";
 import { filterRecords, present, toCsv, PRIORITIES, RANGES, SORTS, STATES } from "../lib/adminRecords";
@@ -44,6 +45,7 @@ const AdminModal = ({ isOpen, onClose, lang }) => {
   const [filters, setFilters] = useState(prefs.filters);
   const [size, setSize] = useState(prefs.size);
   const [page, setPage] = useState(1);
+  const [selected, setSelected] = useState(() => new Set());
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const searchRef = useRef(null);
@@ -130,6 +132,7 @@ const AdminModal = ({ isOpen, onClose, lang }) => {
   const filtered = Boolean(filters.query || kind || filters.range !== "all" || state !== "all" || filters.priority !== "all");
   const filter = (change) => {
     opened.current.clear();
+    setSelected(new Set());
     setFilters((current) => ({ ...current, ...change }));
     setPage(1);
   };
@@ -139,6 +142,16 @@ const AdminModal = ({ isOpen, onClose, lang }) => {
   };
   const pages = Math.max(1, Math.ceil(visible.length / size));
   const current = Math.min(page, pages);
+  const chosen = visible.map(({ raw }) => raw.id).filter((id) => selected.has(id));
+  const toggle = (id) => setSelected((current) => {
+    const next = new Set(current);
+    if (!next.delete(id)) next.add(id);
+    return next;
+  });
+  const bulk = async (change) => {
+    chosen.forEach((id) => opened.current.add(`${tab}-${id}`));
+    if (await request({ table: tab, ids: chosen, ...change })) setSelected(new Set());
+  };
   const exportCsv = () => {
     const url = URL.createObjectURL(new Blob([toCsv(visible, lang)], { type: "text/csv;charset=utf-8" }));
     Object.assign(document.createElement("a"), { href: url, download: `pbs-${tab}-${new Date().toLocaleDateString("en-CA")}.csv` }).click();
@@ -223,12 +236,25 @@ const AdminModal = ({ isOpen, onClose, lang }) => {
             {filtered && <button type="button" onClick={() => filter(NO_FILTERS)} className="text-xs text-slate-200 underline underline-offset-4 cursor-pointer">{t(lang, "admin.clear")}</button>}
             <span className="ms-auto text-xs text-slate-400">{toLocalizedDigits(visible.length, lang)} / {toLocalizedDigits(records.length, lang)}</span>
           </div>
+          {visible.length > 0 && <div className="flex flex-wrap items-center gap-2 shrink-0 px-4">
+            <label className="flex items-center gap-3 me-auto text-xs text-slate-200 cursor-pointer">
+              <input type="checkbox" checked={chosen.length === visible.length} onChange={() => setSelected(new Set(chosen.length === visible.length ? [] : visible.map(({ raw }) => raw.id)))} className={CHECKBOX} />
+              {t(lang, "admin.select_all")}{chosen.length > 0 && ` (${toLocalizedDigits(chosen.length, lang)})`}
+            </label>
+            {chosen.length > 0 && <>
+              <Chip onClick={() => bulk({ action: "read", read: true })} disabled={loading}><span className="flex items-center gap-1.5"><IconArt name="check-circle" still />{t(lang, "admin.mark_read")}</span></Chip>
+              <Chip onClick={() => bulk({ action: "read", read: false })} disabled={loading}><span className="flex items-center gap-1.5"><IconArt name="mail" still />{t(lang, "admin.mark_unread")}</span></Chip>
+              <ConfirmDelete lang={lang} disabled={loading} base="flex items-center gap-1.5 px-3.5 py-2 rounded-lg border text-[13px] cursor-pointer" idle="border-slate-700 bg-slate-900 text-slate-200 hover:text-white" suffix={` (${toLocalizedDigits(chosen.length, lang)})`} onConfirm={() => bulk({ action: "delete" })} />
+            </>}
+          </div>}
           <FieldError message={error} />
           <div key={`${tab}-${current}`} className="flex-1 min-h-0 overflow-y-auto space-y-3 pe-1">
             {visible.slice((current - 1) * size, current * size).map((record) => <AdminRecord
                 key={`${tab}-${record.raw.id}`}
                 record={record}
                 lang={lang}
+                selected={selected.has(record.raw.id)}
+                onSelect={() => toggle(record.raw.id)}
                 onRead={(read) => {
                   opened.current.add(`${tab}-${record.raw.id}`);
                   request({ action: "read", table: tab, id: record.raw.id, read });

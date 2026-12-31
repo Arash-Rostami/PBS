@@ -70,7 +70,7 @@ const HomeView = ({
           <div className={`space-y-3.5 sm:space-y-4 ${lite ? "md:col-span-7" : "md:col-span-6 lg:col-span-5"}`}>
             
 
-            <div className="hero-eyebrow-badge inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-slate-800/80 border border-slate-600 text-slate-200 text-[11px] font-mono">
+            <div className="hero-eyebrow-badge hidden sm:inline-flexitems-center gap-2 px-2.5 py-1 rounded-lg bg-slate-800/80 border border-slate-600 text-slate-200 text-[11px] font-mono">
               <IconArt name="sparkles" size="xs" className="animate-pulse" />
               <span>{t(lang, "home.pioneering_digital_transformation_enterprise")}</span>
             </div>
@@ -99,12 +99,12 @@ const HomeView = ({
           </div>
 
 
-          <div className={`space-y-2.5 ${lite ? "md:col-span-5" : "md:col-span-6 lg:col-span-7"}`}>
+          <div className={`space-y-2.5 ${lite ? "md:col-span-5" : "order-first md:order-none md:col-span-6 lg:col-span-7"}`}>
             {lite ? <>
               <BiometricSecurityBadge lang={lang} />
               <AiInteractionRing lang={lang} onRingClick={onOpenAiPortal} />
               <button type="button" onClick={onToggleLite} className="sm:hidden w-full px-2.5 py-1.5 rounded-lg border bg-slate-900/80 text-slate-200 border-slate-700 text-[11px] font-bold cursor-pointer">{t(lang, "videos.full")}</button>
-            </> : <HeroVideos lang={lang} play={lite === false} onLite={onToggleLite} />}
+            </> : <HeroVideos lang={lang} play={lite === false} />}
           </div>
         </div>
       </section>

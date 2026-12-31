@@ -156,7 +156,7 @@ const SlideCarousel = ({ children, theme }) => {
     dir="ltr"
     className="text-[10px] font-mono tabular-nums font-bold text-slate-400 tracking-tight"
   >
-            {String(safeIndex + 1).padStart(2, "0")}/{String(slides.length).padStart(2, "0")}
+            {toLocalizedDigits(`${String(safeIndex + 1).padStart(2, "0")}/${String(slides.length).padStart(2, "0")}`, lang)}
           </span>
 
           <SlideArrow lang={lang} theme={theme} label="a11y.next_slide" keyHint="↓" icon="chevron-down" nudge="group-hover:translate-y-1" off={safeIndex === slides.length - 1} onClick={nextSlide} />

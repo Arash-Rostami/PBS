@@ -41,6 +41,11 @@
     "boot_ready": "[SYSTEM READY] Welcome.",
     "reload": "Reload Active Tab Content",
     "reload_short": "Reload",
+    "back": "Back",
+    "update_ready": "A new version is ready",
+    "update_now": "Refresh",
+    "update_later": "Later",
+    "forward": "Forward",
     "resync": "RE-SYNCING SIGNAL...",
     "signal_status": "ONLINE",
     "assistant_status": "AI ASSISTANT",
@@ -800,6 +805,9 @@
     "mobile_screen_app_frame": "Mobile Screen App Frame View",
     "expanded_dashboard_view": "Expanded Dashboard View",
     "switch_language": "Switch Language",
+    "more": "More options",
+    "sound_off": "Mute sound",
+    "sound_on": "Turn sound on",
     "legacy_site": "Legacy",
     "text_size": "Text size",
     "light": "Light",
@@ -1118,7 +1126,9 @@
   },
   "toast": {
     "sent": "Your request was sent",
-    "theme": "Theme changed"
+    "theme": "Theme changed",
+    "offline": "You are offline",
+    "online": "Back online"
   },
   "install": {
     "button": "Install app",
@@ -1205,6 +1215,8 @@
     "untitled": "No readable text",
     "mark_read": "Mark read",
     "mark_unread": "Mark unread",
+    "select": "Select",
+    "select_all": "Select all",
     "clear": "Clear filters",
     "pages": "Pagination",
     "first": "First page",

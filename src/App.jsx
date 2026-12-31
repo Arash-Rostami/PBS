@@ -32,6 +32,12 @@ import { toView, viewMeta, viewUrl, VIEW_IDS } from "./lib/views";
 import { BACKGROUND_PATTERNS } from "./data/backgroundPatterns";
 import { useAnimatedPresence } from "./hooks/useAnimatedPresence";
 import { usePreference } from "./hooks/usePreference";
+import { useStartupChime } from "./hooks/useStartupChime";
+import { useAppFeel } from "./hooks/useAppFeel";
+import { AppMenu } from "./components/AppMenu";
+import { Screensaver } from "./components/Screensaver";
+import { AppStatus } from "./components/AppStatus";
+import { SOUND_KEY } from "./lib/sound";
 import { ENTER_MS, EXIT_MS, motionMs } from "./lib/ui";
 const BOOT_STEPS = [["boot_modules", 25], ["boot_agents", 45], ["boot_telemetry", 65], ["boot_ui", 85], ["boot_ready", 100]];
 function App({ initialView = "" }) {
@@ -86,7 +92,11 @@ function App({ initialView = "" }) {
   const [isNarrow, setIsNarrow] = useState(false);
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 639px)");
-    const update = () => setIsNarrow(mq.matches);
+    const update = () => {
+      setIsNarrow(mq.matches);
+      setIsSidebarDocked(!mq.matches);
+      setIsSidebarHovered(false);
+    };
     update();
     mq.addEventListener("change", update);
     return () => mq.removeEventListener("change", update);
@@ -107,6 +117,10 @@ function App({ initialView = "" }) {
       setLite(false);
     }
   }, []);
+  const [sound, setSound] = usePreference(SOUND_KEY,"on", (value) => value === "on" || value === "off");
+  const toggleSound = () => setSound(sound === "on" ? "off" : "on");
+  useStartupChime(!isBooting && lite !== null, sound === "on");
+  useAppFeel();
   useEffect(() => {
     document.documentElement.dir = t(lang, "app.dir");
     document.documentElement.lang = lang;
@@ -114,6 +128,7 @@ function App({ initialView = "" }) {
   useEffect(() => {
     document.documentElement.setAttribute("data-color-theme", colorTheme);
     document.documentElement.classList.toggle("light-theme", theme === "light");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "light" ? "#ffffff" : "#0e1015");
   }, [colorTheme, theme]);
   useEffect(() => {
     const { swatch, secondaryHex } = getColorThemeOption(colorTheme);
@@ -248,7 +263,7 @@ function App({ initialView = "" }) {
       data-color-theme={colorTheme}
       className={`${lite === null ? "invisible " : ""}fixed inset-0 flex flex-col items-center justify-center p-6 font-mono z-[100] ${isBootClosing ? "animate-fadeOut" : ""} ${theme === "light" ? "light-theme bg-[#f1f3f7] text-slate-900" : "bg-slate-950 text-slate-300"}`}
     >
-        <div className="w-full max-w-md space-y-6 os-packet-in">
+        <div className={`w-full max-w-md space-y-6 ${isBootClosing ? "launch-zoom" : "os-packet-in"}`}>
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <div className="icon-tile w-10 h-10 animate-pulse">
@@ -381,7 +396,7 @@ function App({ initialView = "" }) {
     inert={isBooting}
     dir={t(lang, "app.dir")}
     data-color-theme={colorTheme}
-    className={`${lite === null ? "invisible " : ""}h-screen w-screen overflow-hidden flex flex-col font-sans selection:bg-slate-300 selection:text-slate-900 relative antialiased transition-colors ${theme === "light" ? "light-theme bg-[#f1f3f7] text-slate-900" : "bg-[#0e1015] text-[#e2e8f0]"}`}
+    className={`${lite === null ? "invisible " : ""}app-shell ${initialView || isBooting ? "" : "app-launch "}h-dvh w-screen overflow-hidden flex flex-col font-sans selection:bg-slate-300 selection:text-slate-900 relative antialiased transition-colors ${theme === "light" ? "light-theme bg-[#f1f3f7] text-slate-900" : "bg-[#0e1015] text-[#e2e8f0]"}`}
   >
 
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:start-2 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-slate-200 focus:text-slate-950 focus:text-sm focus:font-bold">{t(lang, "a11y.skip")}</a>
@@ -390,6 +405,12 @@ function App({ initialView = "" }) {
 
       <Toaster />
 
+      <Screensaver lang={lang} active={!isBooting} />
+
+      <AppStatus lang={lang} theme={theme} />
+
+      <AppMenu lang={lang} theme={theme} sound={sound} onReload={handleRefreshCurrentTab} onToggleTheme={() => switchTheme(theme === "dark" ? "light" : "dark")} onToggleSound={toggleSound} />
+
       <SlideControlsSetter.Provider value={setSlideControls}>
 
       <Header
@@ -397,6 +418,9 @@ function App({ initialView = "" }) {
     setCurrentTab={handleTabChange}
     lite={lite}
     onToggleLite={toggleLite}
+    isNarrow={isNarrow}
+    sound={sound}
+    onToggleSound={toggleSound}
     lang={lang}
     setLang={setLang}
     theme={theme}
@@ -417,7 +441,7 @@ function App({ initialView = "" }) {
   />
 
 
-      <div className="flex-1 min-h-0 flex overflow-hidden relative">
+      <div className="app-stage flex-1 min-h-0 flex overflow-hidden relative">
 
 
         <div
@@ -427,7 +451,10 @@ function App({ initialView = "" }) {
   >
           <TerminalSideDock
     currentTab={currentTab}
-    onSelectTab={handleTabChange}
+    onSelectTab={(tab) => {
+      if (isNarrow) setIsSidebarHovered(false);
+      handleTabChange(tab);
+    }}
     lang={lang}
     theme={theme}
     isDocked={isSidebarDocked}
@@ -467,7 +494,7 @@ function App({ initialView = "" }) {
               <StatusLed />
               <div dir="ltr" className="flex items-center gap-2">
                 <span lang="en" className="font-bold tracking-wider">
-                  PERSOL://STAGE/{currentTab.toUpperCase()}
+                  <span className="hidden sm:inline">PERSOL://STAGE/</span>{currentTab.toUpperCase()}
                 </span>
                 <span className="hidden sm:block w-px h-4 bg-[rgba(var(--theme-glow-rgb),0.15)]" />
                 <span className="hidden sm:inline opacity-60">{t(lang, `app.routes.${currentTab}`)}</span>
@@ -477,7 +504,13 @@ function App({ initialView = "" }) {
 
 
             <div dir="ltr" className="flex items-center gap-2.5 sm:gap-3">
-              {lang === "en" ? <>{ribbonHomeEnd}{ribbonHomeEnd && ribbonDivider}{ribbonStatus}</> : <>{ribbonStatus}{ribbonHomeEnd && ribbonDivider}{ribbonHomeEnd}</>}
+              {lang === "en" && ribbonHomeEnd}
+              <div className="hidden sm:contents">
+                {lang === "en" && ribbonHomeEnd && ribbonDivider}
+                {ribbonStatus}
+                {lang !== "en" && ribbonHomeEnd && ribbonDivider}
+              </div>
+              {lang !== "en" && ribbonHomeEnd}
             </div>
           </div>
 

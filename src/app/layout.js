@@ -9,6 +9,8 @@ export const metadata = {
   description: t('en', 'app.description'),
 };
 
+export const viewport = { viewportFit: 'cover', themeColor: '#ffffff' };
+
 const DARK_FIRST = "try{if(localStorage.getItem('persol_theme')==='dark')document.documentElement.classList.add('dark-first')}catch(e){}";
 
 export default function RootLayout({ children }) {

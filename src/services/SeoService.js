@@ -6,6 +6,7 @@ import { SITE_URL, VIEW_IDS, viewMeta, viewUrl } from '../lib/views';
 
 const LOGO = '/products/shared/logos/pbs.png';
 const TOUCH_ICON = '/products/shared/logos/pbs-touch.png';
+const MASKABLE_ICON = '/products/shared/logos/pbs-maskable.png';
 const SERVICE_VIEWS = ['web-apps', 'ai-solutions', 'bi-solutions', 'bpm-solutions'];
 
 const absolute = (url) => new URL(url, SITE_URL).href;
@@ -45,6 +46,7 @@ export const SeoService = {
       metadataBase: new URL(SITE_URL),
       applicationName: t('fa', 'app.brand'),
       icons: { icon: LOGO, apple: TOUCH_ICON },
+      appleWebApp: { title: t('fa', 'app.brand') },
       robots: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large' },
       verification: { google: process.env.GOOGLE_SITE_VERIFICATION || undefined, other: bing ? { 'msvalidate.01': bing } : undefined },
     };
@@ -77,11 +79,12 @@ export const SeoService = {
     start_url: '/',
     shortcuts: [['book', '/?view=contact'], ['assistant', '/?assistant']].map(([key, url]) => ({ name: t('fa', `install.${key}`), url, icons: [{ src: LOGO, sizes: '512x512', type: 'image/png' }] })),
     display: 'standalone',
+    display_override: ['window-controls-overlay'],
     lang: 'fa',
     dir: 'rtl',
     background_color: '#f1f3f7',
     theme_color: '#f1f3f7',
-    icons: [{ src: LOGO, sizes: '512x512', type: 'image/png' }],
+    icons: [{ src: LOGO, sizes: '512x512', type: 'image/png' }, { src: MASKABLE_ICON, sizes: '512x512', type: 'image/png', purpose: 'maskable' }],
   }),
 
   llmsText() {

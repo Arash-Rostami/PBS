@@ -808,6 +808,65 @@ button:disabled:not(:has(.animate-spin)) {
   to { opacity: 0; }
 }
 
+@keyframes launchDown { from { opacity: 0; transform: translateY(-100%); } }
+@keyframes launchUp { from { opacity: 0; transform: translateY(100%); } }
+@keyframes launchSettle { from { opacity: 0; transform: scale(0.96); } }
+@keyframes launchZoom { to { opacity: 0; transform: scale(1.12); } }
+.app-launch > header { animation: launchDown var(--dur-window) var(--ease-enter) backwards; }
+.app-launch > footer { animation: launchUp var(--dur-window) var(--ease-enter) backwards; }
+.app-launch > .app-stage { animation: launchSettle var(--dur-window) var(--ease-enter) backwards; }
+@keyframes saverX { from { translate: calc(9rem - 50vw) 0; } to { translate: calc(50vw - 9rem) 0; } }
+@keyframes saverY { from { translate: 0 calc(8rem - 50vh); } to { translate: 0 calc(50vh - 8rem); } }
+.saver-in { animation: fadeIn 2.4s ease-in-out backwards; }
+.saver-x { animation: saverX 53s ease-in-out -12s infinite alternate; }
+.saver-y { animation: saverY 37s ease-in-out -26s infinite alternate; }
+.launch-zoom { animation: launchZoom var(--dur-exit) var(--ease-exit) forwards; }
+
+html, body {
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app-shell > header,
+.app-shell > footer,
+.app-shell aside {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.app-shell img,
+.app-shell > header a,
+.app-shell aside a {
+  -webkit-user-drag: none;
+}
+
+@media (display-mode: standalone), (display-mode: window-controls-overlay) {
+  .app-shell :is(button, a, [role="button"]) { cursor: default; }
+}
+
+.app-shell :is(button, [role="button"]):active:not(:disabled) {
+  scale: 0.95;
+}
+
+@media (display-mode: window-controls-overlay) {
+  .app-shell > header {
+    -webkit-app-region: drag;
+    app-region: drag;
+    padding-left: env(titlebar-area-x, 0px);
+    padding-right: calc(100% - env(titlebar-area-x, 0px) - env(titlebar-area-width, 100%));
+  }
+
+  .app-shell > header :is(a, button, [role="group"], div.absolute.z-50) {
+    -webkit-app-region: no-drag;
+    app-region: no-drag;
+  }
+}
+
+.app-shell {
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
 .os-backdrop-in,
 .os-backdrop-out {
   backdrop-filter: blur(8px);
@@ -879,7 +938,7 @@ button:disabled:not(:has(.animate-spin)) {
 }
 
 .glide-on > .glide-mark {
-  visibility: visible;
+  visibility: inherit;
 }
 
 .glide-on > .glide-mark[data-ready] {

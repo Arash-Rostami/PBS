@@ -9,6 +9,7 @@ const reply = (body, status = 200) => NextResponse.json(body, { status, headers:
 
 const COOKIE = 'pbs_admin';
 const SESSION_SECONDS = 60 * 60;
+const MAX_BULK = 5000;
 const same = (a, b) => timingSafeEqual(digest(a), digest(b));
 const sign = (expiry, secret) => `${expiry}.${createHmac('sha256', secret).update(String(expiry)).digest('hex')}`;
 const hasSession = (request, secret) => {
@@ -22,7 +23,7 @@ const withCookie = (response, value, maxAge) => {
 };
 
 export const AdminService = {
-  handle({ key, action, table, id, handled, read, priority, note, name, email, events, active }, request) {
+  handle({ key, action, table, id, ids, handled,read, priority, note, name, email, events, active }, request) {
     const expected = process.env.ADMIN_KEY;
     if (!expected) return reply({ error: 'Admin is not configured' }, 503);
     if (action === 'logout') return withCookie(reply({}), '', 0);
@@ -36,9 +37,10 @@ export const AdminService = {
       if (!Number.isInteger(id)) return reply({ error: 'Invalid request' }, 400);
       DatabaseService.removeRecipient(id);
     } else if (action) {
-      if (!TABLES.includes(table) || !Number.isInteger(id)) return reply({ error: 'Invalid request' }, 400);
-      if (action === 'delete') DatabaseService.remove(table, id);
-      else if (action === 'read') DatabaseService.setRead(table, id, read === true);
+      const targets = ['read', 'delete'].includes(action) && Array.isArray(ids) ? ids : [id];
+      if (!TABLES.includes(table) || !targets.length || targets.length > MAX_BULK || !targets.every(Number.isInteger)) return reply({ error: 'Invalid request' }, 400);
+      if (action === 'delete') DatabaseService.remove(table, targets);
+      else if (action === 'read') DatabaseService.setRead(table, targets, read === true);
       else if (action === 'priority' && [0, 1, 2].includes(priority)) DatabaseService.setPriority(table, id, priority);
       else if (action === 'note' && typeof note === 'string' && note.length <= 2000) DatabaseService.setNote(table, id, note.trim());
       else if (action === 'handle' && table !== 'chats') DatabaseService.setHandled(table, id, handled === true);
