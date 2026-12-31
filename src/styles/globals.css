@@ -815,12 +815,32 @@ button:disabled:not(:has(.animate-spin)) {
 .app-launch > header { animation: launchDown var(--dur-window) var(--ease-enter) backwards; }
 .app-launch > footer { animation: launchUp var(--dur-window) var(--ease-enter) backwards; }
 .app-launch > .app-stage { animation: launchSettle var(--dur-window) var(--ease-enter) backwards; }
-@keyframes saverX { from { translate: calc(9rem - 50vw) 0; } to { translate: calc(50vw - 9rem) 0; } }
-@keyframes saverY { from { translate: 0 calc(8rem - 50vh); } to { translate: 0 calc(50vh - 8rem); } }
+@keyframes saverX { from { translate: calc(var(--saver-mx, 9rem) - var(--saver-w, 100vw) / 2) 0; } to { translate: calc(var(--saver-w, 100vw) / 2 - var(--saver-mx, 9rem)) 0; } }
+@keyframes saverY { from { translate: 0 calc(var(--saver-my, 8rem) - var(--saver-h, 100vh) / 2); } to { translate: 0 calc(var(--saver-h, 100vh) / 2 - var(--saver-my, 8rem)); } }
+.saver-room { container-type: size; --saver-w: 100cqw; --saver-h: 100cqh; --saver-mx: 7rem; --saver-my: 7rem; }
 .saver-in { animation: fadeIn 2.4s ease-in-out backwards; }
 .saver-x { animation: saverX 53s ease-in-out -12s infinite alternate; }
 .saver-y { animation: saverY 37s ease-in-out -26s infinite alternate; }
 .launch-zoom { animation: launchZoom var(--dur-exit) var(--ease-exit) forwards; }
+.is-idle .app-shell *:not([data-screensaver], [data-screensaver] *) { animation-play-state: paused !important; }
+@keyframes phoneIn { from { opacity: 0; translate: 0 2.5rem; scale: 0.94; } }
+.phone-in { animation: phoneIn var(--dur-window) var(--ease-enter) backwards; }
+.camera-bump { --body: #222a3a; --rim: #475569; transform-style: preserve-3d; transform: translateZ(9px); background: linear-gradient(145deg, var(--rim), var(--body) 45%); box-shadow: inset 0 2px 1px rgba(255, 255, 255, 0.2), inset 0 -2px 3px rgba(0, 0, 0, 0.25); }
+.light-theme .camera-bump { --body: #dbe1ea; --rim: #f8fafc; }
+.camera-side { background: var(--body); border: 1px solid var(--rim); }
+.camera-side:nth-child(4) { box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3); }
+.camera-lens, .camera-flash { border-radius: 9999px; transform: translateZ(5px); }
+.camera-lens {
+  background: radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.85) 0 5%, transparent 9%), radial-gradient(circle at 64% 68%, rgba(120, 90, 220, 0.55) 0 6%, transparent 16%), radial-gradient(circle, #000 0 22%, #14264f 34%, #05070c 50%, #1f2430 62%, #000 70%, var(--rim) 76%, var(--body) 88%, var(--rim));
+  box-shadow: 0 1px 0 var(--rim), 0 3px 0 var(--body), 0 5px 8px rgba(0, 0, 0, 0.35), inset 0 3px 6px rgba(0, 0, 0, 0.8), inset 0 -2px 3px rgba(255, 255, 255, 0.2);
+}
+.camera-flash { background: radial-gradient(circle, #fffbe6 0 20%, #f5d77a 45%, #8a7a4a 75%, #3b4252); box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.5); }
+@keyframes phoneSpin { from { transform: rotateY(-360deg); } }
+.phone-spin { animation: phoneSpin 1.2s cubic-bezier(0.45, 0, 0.25, 1); }
+.phone-still * { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .phone-in, .phone-spin { animation: none; }
+}
 
 html, body {
   overscroll-behavior: none;

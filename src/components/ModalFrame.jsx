@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { useAnimatedPresence } from "../hooks/useAnimatedPresence";
 import { useEscapeKey } from "../hooks/useEscapeKey";
+import { usePauseVideos } from "../hooks/usePauseVideos";
 import { dialogRef } from "../lib/a11y";
 
 export const ModalFrame = ({
@@ -16,6 +17,7 @@ export const ModalFrame = ({
   if (isOpen) last.current = { children, panelClassName };
   const shown = isOpen ? { children, panelClassName } : last.current;
   useEscapeKey(Boolean(isOpen), onClose);
+  usePauseVideos(Boolean(isOpen));
   if (!shouldRender || !shown) return null;
   return (
     <div

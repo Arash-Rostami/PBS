@@ -3,7 +3,7 @@ import { RobotArt } from "./HomeArt";
 import { CtaBand } from "../CtaBand";
 import { IconArt } from "../IconArt";
 
-const ROLE_ICONS = ["projects", "network", "code", "ai-solutions", "bpm-solutions", "trend", "database", "call", "partnership"];
+const ROLE_ICONS = ["projects", "network", "users", "ai-solutions", "code", "bpm-solutions", "trend", "database", "call", "partnership"];
 
 function HomeTeam({ lang, setCurrentTab, onOpenProposalModal }) {
   return <section className="w-full space-y-4">

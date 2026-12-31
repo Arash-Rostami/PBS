@@ -1,13 +1,15 @@
 import { useState, useRef, useEffect } from "react";
 import { pickLang, t, toLocalizedDigits, withText } from "../lib/lang";
 import { IconArt } from "./IconArt";
+import { Glide } from "./Glide";
 import { PBMonogramLogo } from "./PBMonogramLogo";
 import { ShareButton } from "./ShareButton";
 import { useInstall } from "../hooks/useInstall";
 import { useAnimatedPresence } from "../hooks/useAnimatedPresence";
 import { COLOR_THEMES } from "../data/colorThemes";
 import { BACKGROUND_PATTERNS } from "../data/backgroundPatterns";
-import { COMPACT_BUTTON } from "../lib/ui";
+import { COMPACT_BUTTON, TILE } from "../lib/ui";
+const TileLabel = ({ children }) => <span className="hidden xl:block">{children}</span>;
 const PatternPreviewGlyph = ({ id }) => {
   return <svg
     viewBox="0 0 24 24"
@@ -99,15 +101,15 @@ const Header = ({
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [isThemeMenuOpen, isBgMenuOpen, isMoreOpen]);
-  const utilityBtnClass = `h-[30px] min-w-[32px] lg:min-w-[66px] px-1.5 sm:px-2.5 rounded-lg border transition cursor-pointer text-[11px] flex items-center justify-center gap-1.5 font-sans font-semibold shrink-0 whitespace-nowrap ${theme === "light" ? "bg-slate-100 border-slate-300 text-slate-800 hover:bg-slate-200 hover:border-slate-400 shadow-xs" : "bg-slate-900/90 border-slate-800 text-slate-200 hover:text-white hover:border-slate-600"}`;
+  const utilityBtnClass = `${TILE} rounded-lg border transition cursor-pointer font-sans font-semibold ${theme === "light" ? "bg-slate-100 border-slate-300 text-slate-800 hover:bg-slate-200 hover:border-slate-400 shadow-xs" : "bg-slate-900/90 border-slate-800 text-slate-200 hover:text-white hover:border-slate-600"}`;
   const languageButton = <button
     type="button"
     onClick={() => setLang(pickLang(lang, "en", "fa"))}
     className={utilityBtnClass}
     title={t(lang, "header.switch_language")}
   >
-      <IconArt name="globe" size="xs" still className="hidden sm:block opacity-85" />
-      <span lang={pickLang(lang, "en", "fa")} className="font-mono text-[11px] font-bold">{t(lang, "app.switch_label")}</span>
+      <IconArt name="globe" size="xs" still className="hidden xl:block opacity-85" />
+      <span lang={pickLang(lang, "en", "fa")} className="font-mono font-bold">{t(lang, "app.switch_label")}</span>
     </button>;
   return <header className={`shrink-0 z-40 backdrop-blur-xl border-b transition-colors relative ${theme === "light" ? "bg-white/95 border-slate-300 shadow-sm text-slate-900" : "bg-[#0e1015]/95 border-slate-800 shadow-[0_4px_25px_rgba(0,0,0,0.7)] text-slate-100"}`}>
 
@@ -148,17 +150,18 @@ const Header = ({
           <div className="flex items-center gap-1 md:gap-2">
 
 
-            <div role="group" aria-label={t(lang, "a11y.device_view")} className={`hidden sm:flex items-center h-[30px] p-0.5 rounded-lg border text-[11px] shrink-0 ${theme === "light" ? "bg-slate-100 border-slate-300" : "bg-slate-900/90 border-slate-800"}`}>
+            <div role="group" aria-label={t(lang, "a11y.device_view")} className={`relative hidden sm:flex items-center rounded-lg border shrink-0 ${theme === "light" ? "bg-slate-100 border-slate-300" : "bg-slate-900/90 border-slate-800"}`}>
+              <Glide className={theme === "light" ? "bg-slate-300 border-slate-400" : "bg-slate-700 border-slate-500"} />
               {DEVICE_MODES.map(([mode, icon, label, hint]) => <button
     key={mode}
     type="button"
     onClick={() => setDeviceMode(mode)}
     aria-pressed={deviceMode === mode}
-    className={`h-full min-w-[56px] px-2 rounded-lg flex items-center justify-center gap-1 transition cursor-pointer ${deviceMode === mode ? theme === "light" ? "bg-slate-300 text-slate-900 font-bold border border-slate-400" : "bg-slate-700 text-white border border-slate-500 font-bold" : theme === "light" ? "text-slate-600 hover:text-slate-900" : "text-slate-400 hover:text-white"}`}
+    className={`${TILE} !h-[30px] rounded-lg transition cursor-pointer ${deviceMode === mode ? theme === "light" ? "bg-slate-300 text-slate-900 font-bold border border-slate-400" : "bg-slate-700 text-white border border-slate-500 font-bold" : theme === "light" ? "text-slate-600 hover:text-slate-900" : "text-slate-400 hover:text-white"}`}
     title={t(lang, hint)}
   >
                 <IconArt name={icon} size="xs" still />
-                <span className="text-[11px] font-mono">{label}</span>
+                <TileLabel>{label}</TileLabel>
               </button>)}
             </div>
 
@@ -184,7 +187,7 @@ const Header = ({
 
             {install && <button type="button" onClick={install} className={utilityBtnClass} title={t(lang, "install.button")} aria-label={t(lang, "install.button")}>
               <IconArt name="download" size="xs" still className="opacity-85" />
-              <span className="hidden xl:inline text-[11px] font-bold">{t(lang, "install.button")}</span>
+              <TileLabel>{t(lang, "header.tile.install")}</TileLabel>
             </button>}
 
             <ShareButton view={currentTab} lang={lang} className={utilityBtnClass} />
@@ -193,14 +196,14 @@ const Header = ({
             <div className="hidden sm:block">
               <button type="button" onClick={onToggleLite} aria-pressed={lite === true} className={utilityBtnClass} title={t(lang, lite ? "videos.full" : "videos.lite")} aria-label={t(lang, lite ? "videos.full" : "videos.lite")}>
                 {lite ? <IconArt name="video" size="xs" still className="opacity-85" /> : <IconArt name="zap" size="xs" still className="opacity-85" />}
-                <span className="hidden xl:inline text-[11px] font-bold">{t(lang, lite ? "videos.full" : "videos.lite")}</span>
+                <TileLabel>{t(lang, lite ? "header.tile.full" : "header.tile.lite")}</TileLabel>
               </button>
             </div>
 
             <div className="hidden sm:block">
               <a href="https://persolbs.com/" target="_blank" rel="noopener noreferrer" className={utilityBtnClass} title={t(lang, "header.legacy_site")} aria-label={t(lang, "header.legacy_site")}>
                 <IconArt name="external" size="xs" still className="opacity-85" />
-                <span className="hidden xl:inline text-[11px] font-bold">{t(lang, "header.legacy_site")}</span>
+                <TileLabel>{t(lang, "header.tile.legacy")}</TileLabel>
               </a>
             </div>
 
@@ -211,7 +214,8 @@ const Header = ({
     className={utilityBtnClass}
     title={t(lang, "header.text_size")}
   >
-              <span className="font-mono text-[11px] font-bold">{textScale === "large" ? "A" : "A+"}</span>
+              <span className="font-mono text-xs font-bold">{textScale === "large" ? "A" : "A+"}</span>
+              <TileLabel>{t(lang, "header.tile.text")}</TileLabel>
             </button>
 
 
@@ -227,6 +231,7 @@ const Header = ({
     aria-label={t(lang, sound === "off" ? "header.sound_on" : "header.sound_off")}
   >
               <IconArt name={sound === "off" ? "muted" : "sound"} size="xs" still className="opacity-85" />
+              <TileLabel>{t(lang, "header.tile.sound")}</TileLabel>
             </button>
 
 
@@ -239,10 +244,10 @@ const Header = ({
   >
               {theme === "dark" ? <>
                   <IconArt name="sun" size="xs" still className="opacity-85" />
-                  <span className="hidden lg:inline text-[11px] font-bold">{t(lang, "header.light")}</span>
+                  <TileLabel>{t(lang, "header.light")}</TileLabel>
                 </> : <>
                   <IconArt name="moon" size="xs" still className="opacity-85" />
-                  <span className="hidden lg:inline text-[11px] font-bold">{t(lang, "header.dark")}</span>
+                  <TileLabel>{t(lang, "header.dark")}</TileLabel>
                 </>}
             </button>
 
@@ -260,9 +265,7 @@ const Header = ({
     aria-label={t(lang, "header.select_site_color_theme")}
   >
                 <IconArt name="palette" size="xs" still className="opacity-85" />
-                <span className="hidden lg:inline text-[11px] font-bold">
-                  {t(lang, "header.theme")}
-                </span>
+                <TileLabel>{t(lang, "header.tile.theme")}</TileLabel>
               </button>
 
               <Menu open={isThemeMenuOpen}
@@ -317,9 +320,7 @@ const Header = ({
     aria-label={t(lang, "header.select_system_canvas_background")}
   >
                 <IconArt name="layers" size="xs" still className="opacity-85" />
-                <span className="hidden lg:inline text-[11px] font-bold">
-                  {t(lang, "header.canvas")}
-                </span>
+                <TileLabel>{t(lang, "header.canvas")}</TileLabel>
               </button>
 
               <Menu open={isBgMenuOpen}
@@ -371,7 +372,7 @@ const Header = ({
     className={COMPACT_BUTTON}
   >
               <IconArt name="bot" size="xs" still className="text-slate-900" />
-              <span className="hidden lg:inline">{t(lang, "header.ai_portal")}</span>
+              <TileLabel>{t(lang, "header.tile.ai")}</TileLabel>
             </button>
           </div>
         </div>

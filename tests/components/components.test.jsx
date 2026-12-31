@@ -12,6 +12,7 @@ import { Header } from '../../src/components/Header';
 import { AppMenu } from '../../src/components/AppMenu';
 import { Screensaver } from '../../src/components/Screensaver';
 import { AppStatus } from '../../src/components/AppStatus';
+import { PhoneFrame } from '../../src/components/PhoneFrame';
 import { KeyboardShortcutsModal } from '../../src/components/KeyboardShortcutsModal';
 import { PBMonogramLogo } from '../../src/components/PBMonogramLogo';
 import { IconArt } from '../../src/components/IconArt';
@@ -141,6 +142,36 @@ describe('components render', () => {
     }
     window.matchMedia = original;
     vi.useRealTimers();
+  });
+
+  it('PhoneFrame goes home from the home bar and shows the site QR', () => {
+    const onSelectTab = vi.fn();
+    render(<PhoneFrame lang="en" theme="light" onSelectTab={onSelectTab}><div>screen</div></PhoneFrame>);
+    fireEvent.click(screen.getByRole('button', { name: 'Terminal Dashboard' }));
+    expect(onSelectTab).toHaveBeenLastCalledWith('home');
+    expect(screen.getByAltText('persolbs.com QR')).toBeTruthy();
+  });
+
+  it('PhoneFrame opens the camera on request only and releases it on close', async () => {
+    const stop = vi.fn();
+    const getUserMedia = vi.fn().mockResolvedValue({ getTracks: () => [{ stop }] });
+    Object.defineProperty(navigator, 'mediaDevices', { value: { getUserMedia }, configurable: true });
+    render(<PhoneFrame lang="en" theme="light" onSelectTab={noop}><div>screen</div></PhoneFrame>);
+    expect(getUserMedia).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'Camera' }));
+    await waitFor(() => expect(getUserMedia).toHaveBeenCalledWith({ video: { facingMode: 'user', width: { ideal: 640 } } }));
+    await act(async () => {});
+    fireEvent.click(screen.getByRole('button', { name: 'Close camera' }));
+    expect(stop).toHaveBeenCalled();
+    delete navigator.mediaDevices;
+  });
+
+  it('PhoneFrame power key sleeps the phone screen until it is tapped', () => {
+    render(<PhoneFrame lang="en" theme="light" onSelectTab={noop}><div>screen</div></PhoneFrame>);
+    expect(screen.queryByRole('button', { name: 'Wake the screen' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Turn off screen' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Wake the screen' }));
+    expect(screen.queryByRole('button', { name: 'Wake the screen' })).toBeNull();
   });
 
   it('AppStatus reports a dropped connection', () => {

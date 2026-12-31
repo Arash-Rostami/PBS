@@ -15,5 +15,7 @@ const FA_DIGITS = '۰۱۲۳۴۵۶۷۸۹';
 
 export const pickLang = (lang, faText, enText) => (lang === 'fa' ? faText : enText);
 
+export const shortTime = (lang, date) => date.toLocaleTimeString(pickLang(lang, 'fa-IR', 'en-GB'), { hour: '2-digit', minute: '2-digit' });
+
 export const toLocalizedDigits = (value, lang) =>
   lang !== 'fa' ? value : String(value).replace(/\d/g, (d) => FA_DIGITS[Number(d)]);

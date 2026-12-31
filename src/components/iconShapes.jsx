@@ -162,6 +162,10 @@ const SHAPES = {
       <path d="M32 21l12-7v20l-12-7" />
       <circle className="art-blink-light" cx="12" cy="20" r="2.5" fill="currentColor" />
     </>,
+  camera: <>
+      <path d="M6 18q0-4 4-4h6l3-5h10l3 5h6q4 0 4 4v18q0 4-4 4H10q-4 0-4-4z" />
+      <circle cx="24" cy="26" r="8" {...SOFT} />
+    </>,
   download: <>
       <path d="M8 32v6q0 4 4 4h24q4 0 4-4v-6" />
       {arrow("M24 6v24M14 21l10 10 10-10", 0, 4)}

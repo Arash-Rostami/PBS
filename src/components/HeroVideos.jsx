@@ -23,7 +23,7 @@ const HeroVideos = ({ lang, play }) => {
   const tab = (key) => key === "persol" || key === "ai" ? t(lang, `videos.tab_${key}`) : name(key);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPaused(true);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData) setPaused(true);
   }, []);
 
   useEffect(() => {

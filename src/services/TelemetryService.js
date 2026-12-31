@@ -1,13 +1,19 @@
 import os from 'os';
 
 let cachedServerGeo = null;
+let geoLookup = null;
+let geoLookupAt = 0;
 const SERVER_GEO_TTL_MS = 15 * 60 * 1000;
 
-async function getServerGeo() {
-  if (cachedServerGeo && Date.now() - cachedServerGeo.fetchedAt < SERVER_GEO_TTL_MS) {
-    return cachedServerGeo;
+function getServerGeo() {
+  if (!geoLookup || Date.now() - geoLookupAt >= SERVER_GEO_TTL_MS) {
+    geoLookupAt = Date.now();
+    geoLookup = lookupServerGeo();
   }
+  return geoLookup;
+}
 
+async function lookupServerGeo() {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 3000);
   try {

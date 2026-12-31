@@ -1,4 +1,3 @@
-import { useState, useEffect } from "react";
 import { t } from "../lib/lang";
 import { IconArt } from "../components/IconArt";
 import { AiInteractionRing } from "../components/AiInteractionRing";
@@ -11,6 +10,7 @@ import { HomeWhy } from "../components/home/HomeWhy";
 import { HomeStory } from "../components/home/HomeStory";
 import { HomeTeam } from "../components/home/HomeTeam";
 import { CtaButtons } from "../components/CtaBand";
+import { TypedText } from "../components/TypedText";
 const HomeView = ({
   lang,
   setCurrentTab,
@@ -19,45 +19,6 @@ const HomeView = ({
   lite,
   onToggleLite
 }) => {
-  const [typedSubtitle, setTypedSubtitle] = useState("");
-  const [typedDesc, setTypedDesc] = useState("");
-  useEffect(() => {
-    const subStr = t(lang, "home.hero_subtitle");
-    const descStr = t(lang, "home.hero_desc");
-    let cancelled = false;
-    let subIndex = 1;
-    let descIndex = 4;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setTypedSubtitle(subStr);
-      setTypedDesc(descStr);
-      return;
-    }
-    setTypedSubtitle(subStr.slice(0, subIndex));
-    setTypedDesc(descStr.slice(0, descIndex));
-    const subInterval = setInterval(() => {
-      if (cancelled) return;
-      if (subIndex < subStr.length) {
-        subIndex++;
-        setTypedSubtitle(subStr.slice(0, subIndex));
-      } else {
-        clearInterval(subInterval);
-      }
-    }, 20);
-    const descInterval = setInterval(() => {
-      if (cancelled) return;
-      if (descIndex < descStr.length) {
-        descIndex += 3;
-        setTypedDesc(descStr.slice(0, descIndex));
-      } else {
-        clearInterval(descInterval);
-      }
-    }, 14);
-    return () => {
-      cancelled = true;
-      clearInterval(subInterval);
-      clearInterval(descInterval);
-    };
-  }, [lang]);
   return <SlideCarousel>
 
       <section className="relative w-full">
@@ -70,7 +31,7 @@ const HomeView = ({
           <div className={`space-y-3.5 sm:space-y-4 ${lite ? "md:col-span-7" : "md:col-span-6 lg:col-span-5"}`}>
             
 
-            <div className="hero-eyebrow-badge hidden sm:inline-flexitems-center gap-2 px-2.5 py-1 rounded-lg bg-slate-800/80 border border-slate-600 text-slate-200 text-[11px] font-mono">
+            <div className="hero-eyebrow-badge hidden sm:inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-slate-800/80 border border-slate-600 text-slate-200 text-[11px] font-mono">
               <IconArt name="sparkles" size="xs" className="animate-pulse" />
               <span>{t(lang, "home.pioneering_digital_transformation_enterprise")}</span>
             </div>
@@ -83,13 +44,13 @@ const HomeView = ({
 
             <h2 data-full={t(lang, "home.hero_subtitle")} className="grid text-xs sm:text-sm lg:text-base font-bold text-slate-300 min-h-[1.35rem] after:content-[attr(data-full)] after:invisible after:[grid-area:1/1] after:pe-2">
               <span className="sr-only">{t(lang, "home.hero_subtitle")}</span>
-              <span aria-hidden="true" className="[grid-area:1/1]">{typedSubtitle}{typedSubtitle !== t(lang, "home.hero_subtitle") && <span className="animate-pulse ms-1 inline-block w-1 h-4 bg-slate-300 align-middle" />}</span>
+              <span aria-hidden="true" className="[grid-area:1/1]"><TypedText text={t(lang, "home.hero_subtitle")} start={1} step={1} ms={20} caret={<span className="animate-pulse ms-1 inline-block w-1 h-4 bg-slate-300 align-middle" />} /></span>
             </h2>
 
 
             <p data-full={t(lang, "home.hero_desc")} className="grid text-xs sm:text-[13px] text-slate-300 leading-relaxed hover-electric-vibrate max-w-2xl font-sans min-h-[2.75rem] after:content-[attr(data-full)] after:invisible after:[grid-area:1/1]">
               <span className="sr-only">{t(lang, "home.hero_desc")}</span>
-              <span aria-hidden="true" className="[grid-area:1/1]">{typedDesc}</span>
+              <span aria-hidden="true" className="[grid-area:1/1]"><TypedText text={t(lang, "home.hero_desc")} start={4} step={3} ms={14} /></span>
             </p>
 
 

@@ -2,11 +2,24 @@ import { NextResponse } from 'next/server';
 
 const MAX_BODY_CHARS = 100 * 1024;
 
+async function readLimited(request, maxBytes) {
+  const chunks = [];
+  let size = 0;
+  for await (const chunk of request.body ?? []) {
+    size += chunk.byteLength;
+    if (size > maxBytes) {
+      throw new Error('Request body is too large');
+    }
+    chunks.push(chunk);
+  }
+  return Buffer.concat(chunks).toString('utf8');
+}
+
 async function parseJsonBody(request, maxLength = MAX_BODY_CHARS) {
   if (Number(request.headers.get('content-length')) > maxLength * 4) {
     throw new Error('Request body is too large');
   }
-  const raw = await request.text();
+  const raw = await readLimited(request, maxLength * 4);
   if (!raw) {
     throw new Error('Request body is required');
   }

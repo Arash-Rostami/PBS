@@ -35,7 +35,8 @@ self.addEventListener("fetch", (event) => {
   const { request } = event;
   const url = new URL(request.url);
   if (request.method !== "GET" || request.headers.has("range") || !cacheable(url)) return;
-  const network = () => fetch(request).then((response) => save(request, response));
+  const keep = !(request.mode === "navigate" && url.search);
+  const network = () => fetch(request).then((response) => keep ? save(request, response) : response);
   event.respondWith(url.pathname.startsWith(HASHED)
     ? cached(request).then((hit) => hit || network())
     : network().catch(async () => (await cached(request)) || (request.mode === "navigate" && await cached("/")) || Response.error()));

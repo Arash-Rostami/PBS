@@ -25,8 +25,10 @@ const AppStatus = ({ lang, theme }) => {
   useEffect(() => {
     if (process.env.NODE_ENV !== "production") return;
     let first = "";
+    let checkedAt = 0;
     const check = async () => {
-      if (document.hidden) return;
+      if (document.hidden || Date.now() - checkedAt < 60000) return;
+      checkedAt = Date.now();
       const current = await build().catch(() => "");
       if (!first) first = current;
       else if (current && current !== first) setUpdated(true);

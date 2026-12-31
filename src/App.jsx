@@ -10,7 +10,7 @@ import { TerminalSideDock } from "./components/TerminalSideDock";
 import { AiAssistantModal } from "./components/AiAssistantModal";
 import { ProposalModal } from "./components/ProposalModal";
 import { CatalogModal } from "./components/CatalogModal";
-import { AdminModal } from "./components/AdminModal";
+import dynamic from "next/dynamic";
 import { KeyboardShortcutsModal } from "./components/KeyboardShortcutsModal";
 import { DeviceModeContext, LangContext, SlideControlsSetter } from "./components/SlideCarousel";
 import { CatalogContext } from "./components/ProductShowcase";
@@ -37,8 +37,10 @@ import { useAppFeel } from "./hooks/useAppFeel";
 import { AppMenu } from "./components/AppMenu";
 import { Screensaver } from "./components/Screensaver";
 import { AppStatus } from "./components/AppStatus";
+import { PhoneFrame } from "./components/PhoneFrame";
 import { SOUND_KEY } from "./lib/sound";
 import { ENTER_MS, EXIT_MS, motionMs } from "./lib/ui";
+const AdminModal = dynamic(() => import("./components/AdminModal").then((m) => m.AdminModal), { ssr: false });
 const BOOT_STEPS = [["boot_modules", 25], ["boot_agents", 45], ["boot_telemetry", 65], ["boot_ui", 85], ["boot_ready", 100]];
 function App({ initialView = "" }) {
   const [isBooting, setIsBooting] = useState(!initialView);
@@ -86,7 +88,6 @@ function App({ initialView = "" }) {
     document.documentElement.style.fontSize = textScale === "large" ? "112.5%" : "";
   }, [textScale]);
   const [deviceMode, setDeviceMode] = useState("expanded");
-  const [isPhoneLandscape, setIsPhoneLandscape] = useState(false);
   const [slideControls, setSlideControls] = useState(null);
   const [isSidebarDocked, setIsSidebarDocked] = useState(true);
   const [isNarrow, setIsNarrow] = useState(false);
@@ -142,6 +143,7 @@ function App({ initialView = "" }) {
   const [isProposalOpen, setIsProposalOpen] = useState(false);
   const [proposalService, setProposalService] = useState("");
   const [isAdminOpen, setIsAdminOpen] = useState(false);
+  const adminUsed = useRef(false);
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     setIsAdminOpen(params.has("admin"));
@@ -529,49 +531,14 @@ function App({ initialView = "" }) {
               </div>}
 
 
-            {deviceMode === "mobile" ? <div className="relative h-full overflow-hidden p-3 sm:p-4 flex items-center justify-center">
-                <button
-      type="button"
-      onClick={() => setIsPhoneLandscape((prev) => !prev)}
-      className={`absolute top-2 start-2 z-40 p-1.5 rounded-lg border transition-colors cursor-pointer ${theme === "light" ? "bg-white/90 hover:bg-slate-200 border-slate-300 text-slate-700" : "bg-slate-900/90 hover:bg-slate-800 border-slate-700 text-slate-300"}`}
-      title={t(lang, "a11y.device_view")}
-      aria-label={t(lang, "a11y.device_view")}
-    >
-                  <IconArt name="smartphone" size="xs" still className={isPhoneLandscape ? "rotate-90" : ""} />
-                </button>
-                <div className={`w-full my-auto h-full animate-fadeIn ${isPhoneLandscape ? "max-w-[820px] max-h-[460px]" : "max-w-md max-h-[820px]"}`}>
-                  <div className={`relative h-full rounded-[40px] border-[6px] p-2.5 sm:p-3.5 overflow-hidden transition-colors duration-(--dur-enter) flex flex-col ${theme === "light" ? "border-slate-300 bg-[#f8fafc] shadow-2xl ring-1 ring-slate-300" : "border-slate-800 bg-[#12151c] shadow-[0_0_50px_rgba(226,232,240,0.12)] ring-1 ring-slate-700/60"}`}>
-
-                    <div aria-hidden="true" className={`flex items-center justify-between px-3.5 pt-1 pb-2.5 text-[11px] font-mono border-b mb-2.5 rounded-lg transition-colors shrink-0 ${theme === "light" ? "text-slate-700 border-slate-200 bg-slate-200/70" : "text-slate-300 border-slate-800 bg-slate-900/80"}`}>
-                      <div dir="ltr" className="flex items-center gap-1.5 font-bold">
-                        <span>PBS</span>
-                        <StatusLed />
-                      </div>
-                      <div className="w-20 h-4 bg-slate-950 rounded-full border border-slate-800 flex items-center justify-center gap-1">
-                        <div className="w-2 h-2 rounded-full bg-slate-400" />
-                        <div className="w-1.5 h-1.5 rounded-full bg-slate-800" />
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <IconArt name="wifi" size="xs" />
-                        <IconArt name="battery" size="xs" />
-                      </div>
-                    </div>
-
-
-                    <div
+            {deviceMode === "mobile" ? <PhoneFrame lang={lang} theme={theme} lite={lite === true} view={currentTab} onSelectTab={handleTabChange}>
+                <div
     key={`mobile-${currentTab}-${stageRefreshKey}`}
     className={`flex-1 min-h-0 flex flex-col overflow-hidden relative mobile-app-stage ${isGlitching ? "terminal-glitch-out" : isStabilizing ? "terminal-glitch-in" : ""}`}
   >
-                      {stageView}
-                    </div>
-
-
-                    <div className="pt-4 pb-1 flex justify-center">
-                      <div className="w-32 h-1 rounded-full bg-slate-300/60 shadow-[0_0_10px_rgba(226,232,240,0.6)]" />
-                    </div>
-                  </div>
+                  {stageView}
                 </div>
-              </div> : (
+              </PhoneFrame> : (
 
     <div
       key={`expanded-${currentTab}-${stageRefreshKey}`}
@@ -627,11 +594,11 @@ function App({ initialView = "" }) {
     lang={lang}
   />
 
-      <AdminModal
+      {(adminUsed.current ||= isAdminOpen) && <AdminModal
     isOpen={isAdminOpen && !isBooting}
     onClose={() => setIsAdminOpen(false)}
     lang={lang}
-  />
+  />}
 
       <KeyboardShortcutsModal
     isOpen={isShortcutsOpen}

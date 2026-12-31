@@ -1,9 +1,10 @@
-import { useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 
 const ACTIVE = '[aria-pressed="true"], [aria-current="page"]';
 
 const Glide = ({ className }) => {
   const ref = useRef(null);
+  const latest = useRef(null);
   useLayoutEffect(() => {
     const mark = ref.current;
     const box = mark.parentElement;
@@ -22,11 +23,15 @@ const Glide = ({ className }) => {
       box.classList.add("glide-on");
       requestAnimationFrame(() => mark.setAttribute("data-ready", ""));
     };
+    latest.current = place;
     place();
-    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(place);
-    observer?.observe(box);
-    return () => observer?.disconnect();
   });
+  useEffect(() => {
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(() => latest.current());
+    observer.observe(ref.current.parentElement);
+    return () => observer.disconnect();
+  }, []);
   return <span ref={ref} aria-hidden="true" className={`glide-mark rounded-lg border ${className}`} />;
 };
 
